@@ -1,0 +1,135 @@
+// Root user has full permissions
+
+// Linux is case-sensitive
+// Everything is a file in Linux
+// Empty directories are allowed
+
+
+
+## Basics 
+
+uname -a        // shows system information (kernel, OS, architecture)
+
+whoami          // shows current logged-in user
+hostname        // shows system hostname
+
+pwd             // prints current working directory
+ls              // list files and directories
+ls -l           // long listing format
+ls -a           // shows hidden files
+ls -lah         // long + all + human readable sizes
+
+cd dirName      // change directory
+cd ..           // move one directory up
+cd ~            // go to home directory
+cd /            // go to root directory
+
+clear           // clears terminal screen
+history         // shows previously executed commands
+
+##F ile & Directory Commands
+
+mkdir dirName           // create directory
+mkdir -p a/b/c          // create nested directories
+
+rmdir dirName           // delete empty directory
+rm file.txt             // delete file
+rm -r dirName           // delete directory recursively
+rm -rf dirName          // force delete (⚠ dangerous)
+
+cp src dest             // copy file
+cp -r src dest          // copy directory recursively
+
+mv oldName newName      // rename file
+mv file.txt /path/      // move file
+
+touch file.txt          // create empty file
+stat file.txt           // detailed file info
+file file.txt           // shows file type
+
+
+## File Permissions & Ownership
+
+ls -l                   // shows file permissions
+
+chmod 777 file.txt      // full permissions
+chmod 644 file.txt      // rw-r--r--
+chmod +x script.sh      // make file executable
+
+chown user file.txt     // change owner
+chown user:group file   // change owner & group
+
+// r = read, w = write, x = execute
+// permissions apply to user, group, others
+
+## Process & System Monitoring
+
+ps               // shows running processes
+ps aux           // detailed process list
+
+top              // live system monitoring
+htop             // enhanced top (if installed)
+
+kill PID         // terminate process
+kill -9 PID      // force kill process
+
+uptime           // system running time
+free -h          // memory usage
+df -h            // disk usage
+du -sh dirName   // directory size
+
+
+## Networking Commands
+
+ip a             // show IP addresses
+ping google.com  // check network connectivity
+
+curl url         // fetch data from URL
+wget url         // download file
+
+ss -tuln         // open ports
+
+
+## Networking Commands
+
+ip a             // show IP addresses
+ping google.com  // check network connectivity
+
+curl url         // fetch data from URL
+wget url         // download file
+
+ss -tuln         // open ports
+
+
+## Package Management (Ubuntu/Debian)
+
+sudo apt update              // update package list
+sudo apt upgrade             // upgrade packages
+sudo apt install pkgName     // install package
+sudo apt remove pkgName      // remove package
+
+
+## Environment & Variables
+
+env                 // show environment variables
+echo $PATH          // show PATH variable
+export VAR=value    // set environment variable
+
+
+## Disk & Mount
+
+lsblk           // list block devices
+mount           // mounted file systems
+umount /path    // unmount device
+
+
+## Compression & Archiving
+
+tar -cvf a.tar dir/        // create tar
+tar -xvf a.tar             // extract tar
+
+zip file.zip file.txt      // zip file
+unzip file.zip             // unzip file
+
+gzip file.txt              // compress
+gunzip file.txt.gz         // decompress

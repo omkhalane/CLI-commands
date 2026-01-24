@@ -1,0 +1,123 @@
+git -v // to check git version
+
+git config --global user.name "EnterUsernameHere" // to set username on local device
+git config --global user.email "yourmail@domain" // to set email on local device
+
+// username and email can be set and changed
+// we can set username and email , which does does not matches our giit and github credentials
+// in case of office laptops , we cannot change username or email
+
+// to check the username and email , follow below commands
+git coinfig user.name || git config --global user.name
+git coinfig user.email || git config --global user.email
+
+git init // to create a local git repo
+         // always default branch is master
+
+git init --initial-branch=branchName // to make a coustum btranch
+
+// branch is always created when you do the first commit
+
+git status       // to check the tracked and untracked files
+git status -v    // v means verbose , -v attribute gives detailed info about status of files
+git status -s    // s means short , -s attribute gives short info about status of files , ?? means in non staging area and A in staging area
+
+git add filename.extension // use to bring file from non staging area to staging area
+                           // in staging area git is not tracking te file but is aware of the content present in the file
+
+git add .    // use to bring all files present in workspace in staging area (only non empty directory)
+
+git rm --cached fileNames      // to bring files from staging area to non staging area (opposite of git add)
+                               // ex. git rm --cached f1.txt ex2. git rm --cached f1.txt index.html f3.md
+
+git commit                             // to track the file
+git commit -m "EnterMessageHere"       // commit with message
+git commit -a -m "EnterMessageHere"    // to commit a modified file which is already tracked
+git commit --amend                     // to modify previous commit
+git commit --amend --no-edit           // to modify previous commit without modifying commit message
+git commit -s -m "EntterMessageHere"   // signed off commit , commit done by senior or code reviewer that he has checked and verified the code
+git commitr --allow-empty -m "EnterMessageHere"    // empty commit ; used when we have test or run CI pipelines , wehen we have to run the pipelkines without creating a file
+
+git log                 // to check the commits
+git log -n number       // to see only previous n number of commits (if number is 3 then it will only show previous 3 commits)
+git log -p              // gives detailed info about what modification or addition is done to which file in that commit
+git log --pretty=short/full/fuller       // short gives short info of commit (author & message),
+                                         // full gives author ,commit done by and message ,
+                                         // fuller gives all and author timestamp and commit timestamp
+git log --pretty=oneline                 // gives only commit id and message
+git log --pretty=format:"FormatAttributes"       // We can format output of git log
+                                             // %h gives hash code valuesof commit id
+                                             // %s gives commit message
+                                             // %an gives author name 
+                                             // %ae gives author email
+git log --since="Attribute"     // Attributes are 
+                                // one week ago ; gives commit of 1 weeks ago
+                                // yesterday
+                                // one month ago
+git log --since="YYYY-MM-DD"  --until="YYYY-MM-DD" // commits of specific time period
+git log --n 3 --pretty=short // we can add both in one command
+
+git log --author="AuthorName" // To chheck the commits done by a specific author 
+git log --grep="SearchKeyword" // to search by a ketword in a commit 
+
+// commits are stored in .git/object
+// commit contains author name and email , time stamp and snapshot of perevious commits
+// commit is created with reference to previous commit
+// commit id is generated and all this info is stored in it
+// commit id is encrypted and created using SHA1 technique (secure Hashing Algorithm 1)
+
+
+// head is pointer to latest commit , we can change position of head
+
+rm -rf .git/     // to remove local git repo
+
+// do not create nested local git repo
+// for ex , in /code/version control/Git Module/MyWebApp , if done git init in Git Module folder and also done git init in MyWebApp , this will create push and pull errors
+// if git git init is done in both My App And MyWebApp , then this is not nested , so no problem
+
+// git does not track empty folder , if want to track a folder make a file in it
+
+
+
+// git reset allows to do unstage a file , undo a commit and to delete a commit
+// if c1 c2 c3 are ordered commits ; if want to delete commit c3 selet commit id c2 ; if c2 then select c1 ..... 
+git reset --soft  CommitID  // Puts the commit in staging area 
+git reset --mixed CommitID  // this is default option , puts the commit in non staging area 
+git reset --hard  CommitID  // deletes the commit 
+
+// git revert  undoo's a commi by creating a new commit 
+git revert CommitID
+
+// when we are working in a collabrative or piublic environment
+// there are two option to undo a commit , omne is git reset and  other is git revert and the most ideal thing is to use is git revert because whe we are working in a collabrative environement , we want the history of changes to be preserved  so we use git revert 
+// git reset always modifys the commit history 
+
+git branch // gives information about local branches present 
+git checkout BranchName // to switch the branch 
+git switch BranchName   // to switch the branch
+git branch -d BranchName // to delete a branch 
+
+// git merging 
+// go to branch in which we have to merge of other branch
+git merge BranchName // ex, if we have two braches master and f1 ; we have implemented a fetaure in f1 an it works well and we want to put it in master ; go to master branch run git merge f1
+
+git cherry-pick CommitID // to merge a specific commit in branch 
+
+git branch -r // to check remote branches
+git clone [link] // to clone remote repo 
+
+git fetch // to update origin/master branch , if new commits are done , then do git merge to update local master branch
+git switch master
+git merge origin/master
+// now local master and origin master are at sync
+
+git fetch --prune
+git fetch --all
+git fetch origin
+
+
+
+
+git pull // to update origin master and local master branch , if new commits atre done 
+         // it auto merges to local master branch 
+

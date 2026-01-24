@@ -1,0 +1,148 @@
+// gh works best with SSH
+// gh simplifies GitHub workflows via terminal
+
+## Basics
+
+gh --version        // check gh cli version
+gh version          // same as above
+
+gh help             // show help
+gh help command     // help for specific command
+
+
+##  Authentication
+
+gh auth login       // authenticate with GitHub
+gh auth logout      // logout from GitHub
+gh auth status      // check auth status
+gh auth refresh     // refresh authentication token
+
+// gh uses OAuth or SSH
+// required before using most gh commands
+
+
+##  Repository Commands
+
+gh repo create              // create new repository
+gh repo create name         // create repo with name
+gh repo clone owner/repo   // clone repository
+gh repo fork               // fork a repository
+
+gh repo view                // view repo details
+gh repo view --web          // open repo in browser
+
+gh repo list                // list repositories
+gh repo delete              // delete repository
+
+gh repo sync                // sync fork with upstream
+gh repo rename              // rename repository
+
+
+##  Issue Commands
+
+gh issue create             // create issue
+gh issue list               // list issues
+gh issue view ISSUE_ID      // view issue
+gh issue close ISSUE_ID     // close issue
+gh issue reopen ISSUE_ID    // reopen issue
+gh issue edit ISSUE_ID      // edit issue
+gh issue delete ISSUE_ID    // delete issue
+
+
+
+##  Pull Request (PR) Commands
+
+gh pr create                // create pull request
+gh pr list                  // list PRs
+gh pr view PR_ID            // view PR
+gh pr checkout PR_ID        // checkout PR locally
+gh pr merge PR_ID           // merge PR
+gh pr close PR_ID           // close PR
+gh pr reopen PR_ID          // reopen PR
+gh pr edit PR_ID            // edit PR
+
+
+// gh pr merge supports merge, squash, rebase
+
+
+##  Workflow & Actions
+
+gh workflow list            // list workflows
+gh workflow view NAME       // view workflow
+gh workflow run NAME        // manually trigger workflow
+gh workflow enable NAME     // enable workflow
+gh workflow disable NAME    // disable workflow
+
+gh run list                 // list workflow runs
+gh run view RUN_ID          // view run details
+gh run watch RUN_ID         // watch run live
+gh run cancel RUN_ID        // cancel run
+gh run rerun RUN_ID         // rerun workflow
+
+
+##  Release Commands
+
+gh release create TAG       // create release
+gh release list             // list releases
+gh release view TAG         // view release
+gh release upload TAG FILE  // upload asset
+gh release delete TAG       // delete release
+gh release download TAG     // download release assets
+
+
+##  Gist Commands
+
+gh gist create FILE         // create gist
+gh gist list                // list gists
+gh gist view GIST_ID        // view gist
+gh gist edit GIST_ID        // edit gist
+gh gist delete GIST_ID      // delete gist
+
+
+##  SSH & Keys
+
+gh ssh-key add FILE         // add SSH key to GitHub
+gh ssh-key list             // list SSH keys
+
+
+##  Alias & Config
+
+gh alias set NAME COMMAND   // create alias
+gh alias list               // list aliases
+gh alias delete NAME        // delete alias
+
+gh config set key value     // set config
+gh config get key           // get config
+gh config list              // list config
+
+
+##  Extensions
+gh extension list           // list installed extensions
+gh extension install REPO   // install extension
+gh extension upgrade        // upgrade extensions
+gh extension remove NAME    // remove extension
+
+
+// gh extensions are community plugins
+
+
+##  API & Advanced
+
+gh api ENDPOINT             // call GitHub API
+gh api user                 // fetch user info
+
+// gh api is used for automation & scripting
+
+
+##  Browse & Open
+
+gh browse                   // open repo in browser
+gh browse --settings        // open repo settings
+
+
+##  Cache
+
+gh cache list               // list caches
+gh cache delete KEY         // delete cache
+
+
