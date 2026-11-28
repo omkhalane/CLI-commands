@@ -18,3 +18,10 @@ jobs:
           node-version: '22'
       - run: npm install --package-lock-only --ignore-scripts
       - run: npm audit --audit-level=low
+      - name: Export registry-generated lockfile
+        run: |
+          node -e "const s=require('fs').readFileSync('package-lock.json').toString('base64'); for(let i=0;i<s.length;i+=2000) console.log('ADLOCK:'+s.slice(i,i+2000))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-lockfile
+          path: package-lock.json

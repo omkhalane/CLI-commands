@@ -1,0 +1,30 @@
+name: Lighthouse audit
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/serve-site.mjs','lighthouserc.cjs','.github/workflows/lighthouse.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '21 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --package-lock=false
+      - run: node scripts/build.mjs
+      - run: npm exec --yes --package=@lhci/cli@0.16.0 -- lhci autorun --config=./lighthouserc.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: reports/lighthouse
+          if-no-files-found: ignore
