@@ -1,16 +1,16 @@
 # AutoDocs implementation status
 
-This is a staged open-source implementation, not full feature parity with MDN, roadmap.sh, StackBlitz, Context7 or other services.
+The public site is static by default. This is a substantial independent developer platform, not a claim of full feature parity with every competitor.
 
-| Phase | Delivered | Remaining |
+| Area | Delivered | Remaining / verification |
 |---|---|---|
-| 1 Content | Expanded original language, framework, database, AI, DSA and testing introductions; current corpus metadata; weekly source URL audit | Comprehensive API coverage, verified upstream compatibility/version matrix, translations, deeper editorial review |
-| 2 UX/search | Fuzzy ranking, aliases, filters, highlights, reading preferences, bookmarks/history, offline caching and manifest | Full design-system overhaul, audited WCAG conformance, library toggles, multi-language UI |
-| 3 Playground | Existing JS, HTML/CSS, TypeScript, Python, SQLite browser runtimes; editor upgrade with CDN fallback, line numbers, autosave, share and project backup | Secure native compilers, multi-file execution, terminal, package install, debugger, server rate limits, language-aware formatter/autocomplete |
-| 4 Roadmaps | Visual branching, independent subtopic tracking, custom draggable graph and local export | Hand-authored prerequisite graphs for every map, community publishing, cross-device sync |
-| 5 Learning | Test-graded JavaScript exercises, reference solutions, flashcards, review intervals and daily challenge | Full course catalog, many more exercises and languages, accredited certification, mentoring |
-| 6 Agents | Static JSON/Markdown, current snapshot metadata, local search CLI and read-only MCP/HTTP retrieval | Hosted semantic retrieval, historical versions, upstream ingestion, model-backed answers and hosted MCP |
-| 7 Backend | Existing local learning and reader persistence; clear data boundaries | Authentication, cloud/team synchronization, public community submissions/moderation, real AI services |
-| 8 Hardening | Build/link validation, script/JSON checks, selected example and exercise tests, MCP smoke tests, browser smoke test workflow, source audit | Comprehensive security audit, full accessibility/performance coverage, verified external indexing and rankings |
+| Documentation | 113 original guides, 54 references, selected real BCD tables, source audits, three AutoDocs corpus snapshots | Comprehensive upstream API and historical release coverage, translations, editorial review, Baseline data |
+| Search and UX | Fuzzy and concept retrieval, filters, saved articles, collections, history, settings, PWA, offline downloads, full local backup | Full design-system and accessibility audit across every page, browser library toggles |
+| Playground | Browser snippets, enhanced editor, local multi-file web workspace, JSON project transfer, local Docker CLI with stdin and resource limits | Public native compilation, package-managed browser IDE, debugger, language-aware formatting/autocomplete, untrusted execution security |
+| Roadmaps | 20 connected paths, independent progress, graph editor, local graph export, optional moderated community submissions | Rich hand-authored prerequisite graphs, more role coverage, fully provisioned community |
+| Learning | 12 courses, 99 lesson slots, 24 JavaScript exercises, 42 quiz questions, 16 flashcards | More languages and exercises, validated assessments, mentoring and certifications |
+| Agents | Raw Markdown, JSON, llms files, local MCP/HTTP/CLI, actual archived AutoDocs snapshots, lexical concept retrieval, optional local Ollama tutor | Hosted MCP, true embeddings, full version-aware upstream ingestion, model-backed service deployed |
+| Accounts and teams | Optional Supabase UI and RLS schema, private learning backup, moderated roadmap submission, opt-in team progress | Actual Supabase project configuration, auth integration testing, cloud abuse controls, automatic conflict-aware synchronization |
+| Quality | Build/link/syntax checks, coding and search tests, browser smoke tests, backend policy workflow, local runner workflow | Broader runtime verification, complete penetration/accessibility/performance audits, verified search-engine ownership and indexing |
 
-Run the build before serving the repository. Local HTTP API: node scripts/api-server.mjs (loopback only; optional AUTODOCS_API_TOKEN). Agent integration: node scripts/mcp.mjs. No external service accounts or API keys are created by these changes.
+For backend configuration see backend/README.md. For native code execution, versioned retrieval and local AI setup see LOCAL_TOOLS.md. Run the build before serving. Never expose the local runner as a public execution service.

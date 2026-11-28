@@ -1,0 +1,4658 @@
+{
+  "articles": [
+    [
+      "terminal",
+      "Terminal fundamentals",
+      "Shell",
+      "Beginner",
+      "Learn the command line, paths, quoting, help and command exit status.",
+      "Start in a disposable directory. Commands are interpreted by your shell; examples use Bash on Linux unless stated otherwise.",
+      [
+        [
+          "pwd",
+          "Print the current working directory."
+        ],
+        [
+          "ls -lah",
+          "List hidden files with human-readable sizes."
+        ],
+        [
+          "cd \"$HOME\"",
+          "Move to your home directory; quote paths containing spaces."
+        ],
+        [
+          "command -v git",
+          "Find how the shell resolves a command."
+        ],
+        [
+          "man ls",
+          "Open the local manual; press q to exit."
+        ],
+        [
+          "printf '%s\\n' \"$?\"",
+          "Inspect the preceding command's exit status: zero usually means success."
+        ]
+      ],
+      [
+        "mkdir -p ~/cli-practice",
+        "cd ~/cli-practice",
+        "printf '%s\\n' 'Hello terminal' > hello.txt",
+        "cat hello.txt"
+      ],
+      "A shell expands variables, globs and substitutions before running commands. Quote variable expansions unless splitting is intentional. Redirection with > overwrites files.",
+      "https://www.gnu.org/software/bash/manual/"
+    ],
+    [
+      "linux-files",
+      "Linux files and directories",
+      "Linux",
+      "Beginner",
+      "Navigate, inspect, copy, move, find and remove files on Linux.",
+      "Use a scratch directory when practising operations that change files.",
+      [
+        [
+          "mkdir -p project/src",
+          "Create directories including missing parents."
+        ],
+        [
+          "touch notes.txt",
+          "Create an empty file or update its timestamps."
+        ],
+        [
+          "cp -i notes.txt backup.txt",
+          "Copy a file, prompting before overwrite."
+        ],
+        [
+          "mv -i backup.txt archive.txt",
+          "Rename a file, prompting before overwrite."
+        ],
+        [
+          "find . -type f -name '*.txt'",
+          "Find files recursively; quote the pattern."
+        ],
+        [
+          "stat notes.txt",
+          "Show timestamps, permissions and other metadata."
+        ],
+        [
+          "rm -i archive.txt",
+          "Prompt before deleting the file."
+        ],
+        [
+          "du -sh .",
+          "Show total disk usage for this directory."
+        ]
+      ],
+      [
+        "mkdir -p practice",
+        "cd practice",
+        "touch notes.txt",
+        "cp -i notes.txt backup.txt",
+        "ls -lah"
+      ],
+      "Deletion is normally permanent. Review the exact path; avoid recursive force deletion and never use it on unverified variables.",
+      "https://www.gnu.org/software/coreutils/manual/"
+    ],
+    [
+      "permissions",
+      "Linux permissions and ownership",
+      "Linux",
+      "Intermediate",
+      "Understand chmod, chown, groups and least-privilege file access.",
+      "Permissions apply to owner, group and others. Directory execute permission controls traversal.",
+      [
+        [
+          "ls -ld .",
+          "Inspect directory permissions and ownership."
+        ],
+        [
+          "id",
+          "Display your user and group identities."
+        ],
+        [
+          "chmod 600 secrets.txt",
+          "Allow only the owner to read and write a private file."
+        ],
+        [
+          "chmod 644 notes.txt",
+          "Owner can write; everyone can read."
+        ],
+        [
+          "chmod u+x script.sh",
+          "Add execute permission for the owner."
+        ],
+        [
+          "umask",
+          "Inspect the default permission mask."
+        ],
+        [
+          "chown user:group file.txt",
+          "Change ownership; replace user and group with real names and use elevated privileges only if authorized."
+        ]
+      ],
+      [
+        "touch private.txt",
+        "chmod 600 private.txt",
+        "ls -l private.txt"
+      ],
+      "Avoid chmod 777 as a troubleshooting shortcut. Changing ownership or permissions can expose data or break services.",
+      "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+    ],
+    [
+      "processes",
+      "Linux processes, services and disk usage",
+      "Linux",
+      "Intermediate",
+      "Inspect running processes, system resources and systemd services.",
+      "These examples target Linux; systemctl and journalctl require systemd.",
+      [
+        [
+          "ps aux",
+          "List processes with CPU and memory information."
+        ],
+        [
+          "top",
+          "Open a live process monitor."
+        ],
+        [
+          "free -h",
+          "Display memory and swap usage."
+        ],
+        [
+          "df -h",
+          "Show free space on mounted filesystems."
+        ],
+        [
+          "lsblk",
+          "List block devices without modifying them."
+        ],
+        [
+          "systemctl status ssh",
+          "Inspect a service; some distributions name it sshd."
+        ],
+        [
+          "journalctl -u ssh -n 50",
+          "Read recent service logs if permitted."
+        ],
+        [
+          "kill -TERM PID",
+          "Request graceful termination of a process you own; replace PID."
+        ]
+      ],
+      [
+        "uptime",
+        "free -h",
+        "df -h",
+        "ps aux | head -n 10"
+      ],
+      "Check the PID and ownership before sending a signal. SIGKILL prevents cleanup; use only if graceful termination fails. Avoid changing production services without authorization.",
+      "https://www.freedesktop.org/software/systemd/man/latest/"
+    ],
+    [
+      "networking",
+      "Networking and HTTP commands",
+      "Linux",
+      "Intermediate",
+      "Diagnose DNS, network interfaces, ports and HTTP requests.",
+      "Use these diagnostic commands on systems and endpoints you are authorized to access.",
+      [
+        [
+          "ip addr",
+          "Inspect local network addresses on Linux."
+        ],
+        [
+          "ip route",
+          "Display routing information."
+        ],
+        [
+          "ping -c 4 example.com",
+          "Test ICMP reachability; blocked ICMP does not prove a host is down."
+        ],
+        [
+          "dig example.com",
+          "Query DNS (requires dig)."
+        ],
+        [
+          "curl -I https://example.com",
+          "Request HTTP response headers."
+        ],
+        [
+          "curl --fail --location https://example.com -o page.html",
+          "Download a response, following redirects and failing on HTTP errors."
+        ],
+        [
+          "ss -tuln",
+          "List listening TCP and UDP sockets on Linux."
+        ]
+      ],
+      [
+        "ip route",
+        "dig example.com",
+        "curl -I https://example.com"
+      ],
+      "Do not disable TLS verification to solve certificate problems. Never paste credentials into URLs or public logs.",
+      "https://curl.se/docs/manpage.html"
+    ],
+    [
+      "packages",
+      "Linux package management",
+      "Linux",
+      "Beginner",
+      "Install and inspect packages using APT, DNF and Pacman.",
+      "Choose the package manager for your distribution. Installation changes the system and usually requires administrator privileges.",
+      [
+        [
+          "apt search ripgrep",
+          "Search Debian/Ubuntu packages."
+        ],
+        [
+          "sudo apt update",
+          "Refresh APT package indexes."
+        ],
+        [
+          "sudo apt install ripgrep",
+          "Install ripgrep on Debian/Ubuntu."
+        ],
+        [
+          "dnf info ripgrep",
+          "Inspect Fedora package information."
+        ],
+        [
+          "sudo dnf install ripgrep",
+          "Install on Fedora."
+        ],
+        [
+          "pacman -Ss ripgrep",
+          "Search Arch Linux packages."
+        ],
+        [
+          "sudo pacman -Syu ripgrep",
+          "Perform a full upgrade and install on Arch; review the transaction."
+        ]
+      ],
+      [
+        "apt search ripgrep",
+        "apt show ripgrep"
+      ],
+      "Do not mix package managers or install random scripts with root privileges. Review upgrades and package removals before approving.",
+      "https://manpages.debian.org/apt"
+    ],
+    [
+      "archives",
+      "Archives and compression",
+      "Linux",
+      "Beginner",
+      "Create and inspect tar, gzip and ZIP archives safely.",
+      "Archiving combines files; compression reduces their size. A .tar.gz does both.",
+      [
+        [
+          "tar -czf backup.tar.gz project/",
+          "Create a gzip-compressed tar archive."
+        ],
+        [
+          "tar -tzf backup.tar.gz",
+          "List archive contents before extracting."
+        ],
+        [
+          "mkdir -p restored",
+          "Prepare an extraction directory."
+        ],
+        [
+          "tar -xzf backup.tar.gz -C restored",
+          "Extract into the dedicated directory."
+        ],
+        [
+          "zip -r backup.zip project/",
+          "Create a ZIP archive (requires zip)."
+        ],
+        [
+          "unzip -l backup.zip",
+          "List ZIP archive contents."
+        ],
+        [
+          "gzip -k notes.txt",
+          "Compress a file while retaining the original."
+        ]
+      ],
+      [
+        "mkdir -p project",
+        "touch project/notes.txt",
+        "tar -czf backup.tar.gz project/",
+        "tar -tzf backup.tar.gz"
+      ],
+      "Inspect untrusted archives for unexpected paths, symlinks and excessive size. Extract as an unprivileged user into an empty directory.",
+      "https://www.gnu.org/software/tar/manual/"
+    ],
+    [
+      "git-basics",
+      "Git basics and commits",
+      "Git",
+      "Beginner",
+      "Learn git init, status, add, commit, diff and log with a local workflow.",
+      "Git tracks snapshots. The staging area selects what goes into the next commit. Configure author identity separately from authentication.",
+      [
+        [
+          "git --version",
+          "Check the installed Git version."
+        ],
+        [
+          "git config --global user.name \"Your Name\"",
+          "Set your default commit author name."
+        ],
+        [
+          "git config --global user.email \"you@example.com\"",
+          "Set your default commit author email; use a verified or private email if needed."
+        ],
+        [
+          "git init -b main",
+          "Initialize a repository with main as its initial branch (Git 2.28+)."
+        ],
+        [
+          "git status -sb",
+          "Show concise status and branch information."
+        ],
+        [
+          "git add notes.txt",
+          "Stage changes to a named file."
+        ],
+        [
+          "git diff --cached",
+          "Review staged changes before committing."
+        ],
+        [
+          "git commit -m \"Add notes\"",
+          "Create a commit from the index."
+        ],
+        [
+          "git log --oneline -n 5",
+          "List up to five recent commits."
+        ]
+      ],
+      [
+        "git init -b main",
+        "printf '%s\\n' 'Notes' > notes.txt",
+        "git add notes.txt",
+        "git diff --cached",
+        "git commit -m \"Add notes\""
+      ],
+      "The initial branch name is configurable. A commit sign-off (-s) is not a code review or cryptographic signature. Avoid committing secrets.",
+      "https://git-scm.com/docs"
+    ],
+    [
+      "git-branches",
+      "Git branches, merges and remotes",
+      "Git",
+      "Intermediate",
+      "Create branches, synchronize remotes and resolve merge conflicts.",
+      "Run in an existing repository. Remote examples assume origin and a main branch.",
+      [
+        [
+          "git branch -a",
+          "List local and remote-tracking branches."
+        ],
+        [
+          "git switch -c feature/docs",
+          "Create and switch to a new branch."
+        ],
+        [
+          "git switch main",
+          "Switch to main."
+        ],
+        [
+          "git merge feature/docs",
+          "Merge a feature into the current branch."
+        ],
+        [
+          "git fetch --prune origin",
+          "Update remote-tracking refs and remove stale ones."
+        ],
+        [
+          "git pull --ff-only",
+          "Fetch and update only when fast-forward is possible."
+        ],
+        [
+          "git push -u origin feature/docs",
+          "Push the branch and establish upstream tracking."
+        ],
+        [
+          "git cherry-pick COMMIT",
+          "Apply the changes introduced by a specific commit."
+        ]
+      ],
+      [
+        "git fetch origin",
+        "git switch main",
+        "git pull --ff-only",
+        "git switch -c feature/docs"
+      ],
+      "If a merge conflicts, inspect git status, edit conflict markers, stage resolutions and commit. Use git merge --abort to abandon an in-progress merge. Do not force push shared branches.",
+      "https://git-scm.com/docs/git-merge"
+    ],
+    [
+      "git-recovery",
+      "Git undo, reset and recovery",
+      "Git",
+      "Intermediate",
+      "Unstage files, undo published commits and recover local history safely.",
+      "Distinguish the working tree, staging area and commit history before choosing an undo command.",
+      [
+        [
+          "git restore --staged notes.txt",
+          "Unstage changes while preserving the working file."
+        ],
+        [
+          "git diff",
+          "Inspect unstaged changes."
+        ],
+        [
+          "git revert COMMIT",
+          "Create a new commit reversing a previous commit; replace COMMIT."
+        ],
+        [
+          "git reflog",
+          "Inspect local reference history for recoverable commits."
+        ],
+        [
+          "git branch rescue COMMIT",
+          "Create a recovery branch at a known commit."
+        ],
+        [
+          "git reset --soft HEAD~1",
+          "Move the branch back one commit while retaining staged changes."
+        ],
+        [
+          "git stash push -u -m \"work in progress\"",
+          "Temporarily store tracked and untracked changes."
+        ]
+      ],
+      [
+        "git status",
+        "git log --oneline -n 5",
+        "git reflog"
+      ],
+      "git reset --hard and git restore without --staged can discard local work. Prefer revert on shared history. Reflog is local and cannot guarantee recovery of uncommitted data.",
+      "https://git-scm.com/docs/git-reset"
+    ],
+    [
+      "github-cli",
+      "GitHub CLI authentication and repositories",
+      "GitHub",
+      "Beginner",
+      "Install and authenticate gh, clone repositories and inspect GitHub projects.",
+      "Install the official GitHub CLI and use gh auth login. GitHub CLI authenticates API requests with a token; SSH can be selected for Git transport.",
+      [
+        [
+          "gh --version",
+          "Check the CLI version."
+        ],
+        [
+          "gh auth login",
+          "Start interactive authentication."
+        ],
+        [
+          "gh auth status",
+          "Inspect authenticated accounts without printing tokens."
+        ],
+        [
+          "gh repo clone OWNER/REPO",
+          "Clone a repository you can access."
+        ],
+        [
+          "gh repo view --web",
+          "Open the current repository in your browser."
+        ],
+        [
+          "gh repo list OWNER --limit 20",
+          "List repositories belonging to an owner."
+        ],
+        [
+          "gh repo create",
+          "Interactively create a repository."
+        ],
+        [
+          "gh api user --jq .login",
+          "Print the authenticated account login."
+        ]
+      ],
+      [
+        "gh auth status",
+        "gh repo list --limit 10",
+        "gh api user --jq .login"
+      ],
+      "Choose appropriate token scopes; never share tokens or gh auth token output. Repository deletion is irreversible in many cases; use the web confirmation flow only after verifying ownership.",
+      "https://cli.github.com/manual/"
+    ],
+    [
+      "github-workflows",
+      "GitHub issues, pull requests and Actions",
+      "GitHub",
+      "Intermediate",
+      "Manage issues, PRs, CI workflows and releases from the terminal.",
+      "Run from a GitHub repository clone after authenticating with gh.",
+      [
+        [
+          "gh issue list",
+          "List open issues."
+        ],
+        [
+          "gh issue create",
+          "Create an issue interactively."
+        ],
+        [
+          "gh pr list",
+          "List open pull requests."
+        ],
+        [
+          "gh pr create --fill",
+          "Create a PR using commit information."
+        ],
+        [
+          "gh pr checks 123",
+          "Inspect checks for PR 123."
+        ],
+        [
+          "gh pr checkout 123",
+          "Check out a PR locally."
+        ],
+        [
+          "gh run list --limit 5",
+          "List recent Actions runs."
+        ],
+        [
+          "gh run watch 123",
+          "Watch a run using its run ID."
+        ],
+        [
+          "gh release list",
+          "List repository releases."
+        ],
+        [
+          "gh gist list",
+          "List your gists."
+        ],
+        [
+          "gh cache list",
+          "Inspect Actions caches."
+        ]
+      ],
+      [
+        "gh pr list",
+        "gh run list --limit 5",
+        "gh workflow list"
+      ],
+      "Review code and CI before merging. Gists can contain sensitive data; secret gists are unlisted, not access-controlled. Do not run untrusted pull request code with privileged credentials.",
+      "https://cli.github.com/manual/gh"
+    ],
+    [
+      "bash",
+      "Bash scripting and pipelines",
+      "Shell",
+      "Intermediate",
+      "Write small Bash scripts with variables, loops, pipes and error handling.",
+      "Use Bash for these examples; POSIX sh does not support every Bash feature.",
+      [
+        [
+          "bash -n script.sh",
+          "Check script syntax without executing it."
+        ],
+        [
+          "printf '%s\\n' \"$HOME\"",
+          "Print a quoted variable."
+        ],
+        [
+          "grep -n 'ERROR' app.log | head -n 10",
+          "Filter log lines and show the first ten."
+        ],
+        [
+          "for f in ./*.txt; do [ -f \"$f\" ] && printf '%s\\n' \"$f\"; done",
+          "Iterate through matching files while handling an unmatched glob."
+        ],
+        [
+          "read -r -p 'Name: ' name",
+          "Read a line without interpreting backslashes."
+        ],
+        [
+          "bash script.sh",
+          "Execute a reviewed script using Bash."
+        ]
+      ],
+      [
+        "printf '%s\\n' ok ERROR ok > app.log",
+        "grep -n 'ERROR' app.log",
+        "bash -c 'set -euo pipefail; printf \"%s\\n\" ready'"
+      ],
+      "Quote expansions and use -- when tools support it for filenames beginning with a hyphen. set -e has exceptions; explicitly handle expected failures. Avoid eval on untrusted strings.",
+      "https://www.gnu.org/software/bash/manual/"
+    ],
+    [
+      "text-tools",
+      "Text processing with grep, sed, awk and jq",
+      "Shell",
+      "Intermediate",
+      "Search logs, transform text and extract structured JSON data.",
+      "Examples use GNU-style tools where noted; jq and ripgrep may need installation.",
+      [
+        [
+          "grep -n -i 'error' app.log",
+          "Search case-insensitively with line numbers."
+        ],
+        [
+          "rg 'TODO' .",
+          "Search project files with ripgrep."
+        ],
+        [
+          "sed 's/old/new/g' input.txt",
+          "Print replacements without changing the file."
+        ],
+        [
+          "awk '{print $1}' input.txt",
+          "Print the first whitespace-separated field."
+        ],
+        [
+          "sort input.txt | uniq -c",
+          "Count occurrences of identical lines."
+        ],
+        [
+          "jq '.name' data.json",
+          "Extract a JSON property."
+        ],
+        [
+          "jq -r '.items[] | .name' data.json",
+          "Print names from an array of objects."
+        ]
+      ],
+      [
+        "printf '%s\\n' '{\"name\":\"CLI\"}' > data.json",
+        "jq -r '.name' data.json"
+      ],
+      "Review output before using in-place editing. Use a CSV-aware parser for quoted CSV fields; awk field splitting alone is not sufficient.",
+      "https://jqlang.org/manual/"
+    ],
+    [
+      "ssh",
+      "SSH and secure file transfer",
+      "DevOps",
+      "Intermediate",
+      "Connect to remote servers, configure keys and transfer files with OpenSSH.",
+      "Only connect to hosts and accounts you are permitted to use.",
+      [
+        [
+          "ssh-keygen -t ed25519 -C \"work-key\"",
+          "Generate a key pair; use a passphrase and avoid overwriting existing keys."
+        ],
+        [
+          "ssh user@host",
+          "Open a remote shell; replace user and host."
+        ],
+        [
+          "ssh -p 2222 user@host",
+          "Connect on a custom SSH port."
+        ],
+        [
+          "ssh-add ~/.ssh/id_ed25519",
+          "Add an existing private key to the running agent."
+        ],
+        [
+          "scp notes.txt user@host:~/",
+          "Copy a local file to the remote home directory."
+        ],
+        [
+          "rsync -av --dry-run project/ user@host:~/project/",
+          "Preview synchronization; requires rsync at both ends."
+        ]
+      ],
+      [
+        "ssh -V",
+        "ssh-keygen -lf ~/.ssh/id_ed25519.pub"
+      ],
+      "Verify new host fingerprints through a trusted channel. Keep private keys private; do not bypass host-key verification or enable agent forwarding unnecessarily.",
+      "https://www.openssh.com/manual.html"
+    ],
+    [
+      "docker",
+      "Docker containers and images",
+      "DevOps",
+      "Intermediate",
+      "Run containers, inspect logs, build images and use Docker Compose.",
+      "Install and start Docker. Examples assume a local Docker engine.",
+      [
+        [
+          "docker version",
+          "Inspect client and server versions."
+        ],
+        [
+          "docker run --rm hello-world",
+          "Run a test container and remove it when it exits."
+        ],
+        [
+          "docker ps -a",
+          "List running and stopped containers."
+        ],
+        [
+          "docker images",
+          "List local images."
+        ],
+        [
+          "docker build -t my-app:local .",
+          "Build an image from the current Dockerfile."
+        ],
+        [
+          "docker logs --tail 50 CONTAINER",
+          "Read recent container logs."
+        ],
+        [
+          "docker compose config",
+          "Validate and render Compose configuration."
+        ],
+        [
+          "docker compose up -d",
+          "Start Compose services in the background."
+        ],
+        [
+          "docker compose down",
+          "Stop and remove Compose containers and networks."
+        ]
+      ],
+      [
+        "docker version",
+        "docker run --rm hello-world",
+        "docker ps -a"
+      ],
+      "Docker socket access is effectively privileged. Avoid untrusted images, privileged containers and broad host mounts. Volume removal can destroy persistent data.",
+      "https://docs.docker.com/reference/cli/docker/"
+    ],
+    [
+      "kubernetes",
+      "Kubernetes kubectl essentials",
+      "DevOps",
+      "Intermediate",
+      "Inspect contexts, workloads, logs and rollout status using kubectl.",
+      "Use a test cluster and confirm your current context and namespace before making changes.",
+      [
+        [
+          "kubectl config current-context",
+          "Print the selected cluster context."
+        ],
+        [
+          "kubectl get namespaces",
+          "List namespaces."
+        ],
+        [
+          "kubectl get pods -n default",
+          "List pods in the default namespace."
+        ],
+        [
+          "kubectl describe pod POD -n default",
+          "Inspect pod details and events."
+        ],
+        [
+          "kubectl logs POD -n default --tail=50",
+          "Read recent pod logs."
+        ],
+        [
+          "kubectl get deployments -n default",
+          "List deployments."
+        ],
+        [
+          "kubectl rollout status deployment/APP -n default",
+          "Watch deployment rollout status."
+        ],
+        [
+          "kubectl diff -f manifest.yaml",
+          "Preview differences against a manifest."
+        ]
+      ],
+      [
+        "kubectl config current-context",
+        "kubectl get pods -n default",
+        "kubectl get events -n default"
+      ],
+      "Avoid applying manifests from unknown sources. Check contexts and RBAC; logs and manifests may contain secrets. kubectl diff returns 1 when differences exist.",
+      "https://kubernetes.io/docs/reference/kubectl/"
+    ],
+    [
+      "python",
+      "Python and pip command line",
+      "Development",
+      "Beginner",
+      "Create isolated Python environments, install dependencies and run scripts.",
+      "Examples use Python 3 and Bash. On Windows, activate with .venv\\Scripts\\Activate.ps1 in PowerShell.",
+      [
+        [
+          "python3 --version",
+          "Check the Python version."
+        ],
+        [
+          "python3 -m venv .venv",
+          "Create an isolated virtual environment."
+        ],
+        [
+          "source .venv/bin/activate",
+          "Activate the environment in Bash."
+        ],
+        [
+          "python -m pip install -r requirements.txt",
+          "Install declared project dependencies."
+        ],
+        [
+          "python -m pip list",
+          "List installed packages."
+        ],
+        [
+          "python -m unittest discover",
+          "Run standard-library unit tests."
+        ],
+        [
+          "python -m http.server 8000 --bind 127.0.0.1",
+          "Serve the current directory locally for development."
+        ],
+        [
+          "deactivate",
+          "Leave the virtual environment."
+        ]
+      ],
+      [
+        "python3 -m venv .venv",
+        "source .venv/bin/activate",
+        "python --version",
+        "deactivate"
+      ],
+      "Install packages from trusted sources and pin dependencies for reproducibility. The development HTTP server is not a production server; serve only a dedicated public directory.",
+      "https://docs.python.org/3/tutorial/venv.html"
+    ],
+    [
+      "node",
+      "Node.js and npm commands",
+      "Development",
+      "Beginner",
+      "Work with package.json, npm dependencies, scripts and reproducible installs.",
+      "Install Node.js and npm. Run project commands in the directory containing package.json.",
+      [
+        [
+          "node --version",
+          "Check Node.js version."
+        ],
+        [
+          "npm --version",
+          "Check npm version."
+        ],
+        [
+          "npm init -y",
+          "Initialize package.json with defaults."
+        ],
+        [
+          "npm install",
+          "Install dependencies and update the lockfile if needed."
+        ],
+        [
+          "npm ci",
+          "Install exactly from a compatible package-lock.json."
+        ],
+        [
+          "npm run",
+          "List available package scripts."
+        ],
+        [
+          "npm test",
+          "Run the project's configured test script."
+        ],
+        [
+          "npm audit",
+          "Inspect known dependency advisories."
+        ],
+        [
+          "npm outdated",
+          "Inspect available dependency updates."
+        ]
+      ],
+      [
+        "npm ci",
+        "npm run",
+        "npm test"
+      ],
+      "Dependencies and lifecycle scripts may execute code. Review unfamiliar packages and never apply npm audit fix --force blindly; it can introduce breaking changes.",
+      "https://docs.npmjs.com/cli/"
+    ],
+    [
+      "powershell",
+      "Windows PowerShell essentials",
+      "Development",
+      "Beginner",
+      "Navigate files and use object pipelines with PowerShell.",
+      "Examples target PowerShell 7 or Windows PowerShell where supported; some commands are Windows-specific.",
+      [
+        [
+          "Get-Location",
+          "Print the current location."
+        ],
+        [
+          "Get-ChildItem -Force",
+          "List files including hidden items."
+        ],
+        [
+          "Set-Location $HOME",
+          "Move to the home directory."
+        ],
+        [
+          "Get-Content .\\notes.txt",
+          "Read a text file."
+        ],
+        [
+          "Select-String -Path .\\notes.txt -Pattern 'error'",
+          "Search text for a pattern."
+        ],
+        [
+          "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5",
+          "Show processes sorted by CPU time."
+        ],
+        [
+          "Get-Help Get-ChildItem -Examples",
+          "Read command examples."
+        ],
+        [
+          "Remove-Item .\\notes.txt -WhatIf",
+          "Preview deletion without removing the file."
+        ]
+      ],
+      [
+        "Get-Location",
+        "Get-ChildItem",
+        "Get-Help Get-Process -Examples"
+      ],
+      "Use -WhatIf when supported to preview changes. Do not bypass execution policy or run scripts from untrusted sources.",
+      "https://learn.microsoft.com/powershell/"
+    ],
+    [
+      "sqlite",
+      "SQLite command-line database",
+      "Development",
+      "Beginner",
+      "Inspect a local SQLite database, create tables and export query results.",
+      "Install the sqlite3 CLI. Use a throwaway database for practice.",
+      [
+        [
+          "sqlite3 practice.db",
+          "Open or create a database."
+        ],
+        [
+          ".tables",
+          "List tables inside the interactive SQLite shell."
+        ],
+        [
+          ".schema",
+          "Show table definitions inside the shell."
+        ],
+        [
+          "SELECT sqlite_version();",
+          "Display SQLite version inside the shell."
+        ],
+        [
+          ".headers on",
+          "Enable column headers in the shell."
+        ],
+        [
+          ".mode column",
+          "Display results in aligned columns."
+        ],
+        [
+          ".quit",
+          "Exit the interactive shell."
+        ],
+        [
+          "sqlite3 practice.db '.backup backup.db'",
+          "Create a database backup from the operating-system shell."
+        ]
+      ],
+      [
+        "sqlite3 practice.db",
+        "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, body TEXT);",
+        "INSERT INTO notes(body) VALUES ('hello');",
+        "SELECT * FROM notes;",
+        ".quit"
+      ],
+      "Back up valuable databases before destructive SQL. Parameterize queries in application code; never concatenate user input into SQL.",
+      "https://sqlite.org/cli.html"
+    ],
+    [
+      "troubleshooting",
+      "Command-line troubleshooting workflow",
+      "Shell",
+      "Beginner",
+      "Diagnose command not found, permissions, failed builds and network errors systematically.",
+      "Start with the exact error and the least invasive diagnostic. Record tool versions and reproduction steps.",
+      [
+        [
+          "command -v python3",
+          "Check whether a command resolves in PATH."
+        ],
+        [
+          "printf '%s\\n' \"$PATH\"",
+          "Inspect PATH entries."
+        ],
+        [
+          "ls -l script.sh",
+          "Check script permissions and ownership."
+        ],
+        [
+          "bash -n script.sh",
+          "Validate Bash syntax."
+        ],
+        [
+          "df -h",
+          "Check available disk space."
+        ],
+        [
+          "curl -I https://example.com",
+          "Check an HTTP endpoint and response headers."
+        ],
+        [
+          "git status -sb",
+          "Check repository state before changing code."
+        ]
+      ],
+      [
+        "pwd",
+        "command -v git",
+        "git --version",
+        "git status -sb"
+      ],
+      "Do not fix permission errors by defaulting to sudo or chmod 777. Redact secrets, usernames and private URLs before sharing logs.",
+      "https://www.gnu.org/software/bash/manual/"
+    ],
+    [
+      "shell-expansion",
+      "Shell quoting and expansion",
+      "Shell",
+      "Intermediate",
+      "Understand globbing, quoting, command substitution and word splitting.",
+      "Use Bash in a scratch directory. Expansion happens before a command receives its arguments.",
+      [
+        [
+          "printf '%s\\n' \"$HOME\"",
+          "Double quotes preserve spaces while allowing variable expansion."
+        ],
+        [
+          "printf '%s\\n' '$HOME'",
+          "Single quotes preserve literal text."
+        ],
+        [
+          "printf '%s\\n' ./*.txt",
+          "Expand a filename pattern before invoking printf."
+        ],
+        [
+          "name=$(basename \"$PWD\")",
+          "Capture standard output in a shell variable."
+        ],
+        [
+          "printf '%s\\n' \"${name:-unknown}\"",
+          "Use a fallback when the variable is unset or empty."
+        ]
+      ],
+      [
+        "name='two words'",
+        "printf '<%s>\\n' \"$name\"",
+        "printf '<%s>\\n' $name"
+      ],
+      "Avoid unquoted variables in file operations. Do not use eval to parse arbitrary input.",
+      "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html"
+    ],
+    [
+      "streams",
+      "Standard streams, redirection and pipes",
+      "Shell",
+      "Beginner",
+      "Connect standard input, output and error to files or other commands.",
+      "File descriptors 0, 1 and 2 normally refer to stdin, stdout and stderr.",
+      [
+        [
+          "printf '%s\\n' hello > output.txt",
+          "Redirect output, truncating the destination."
+        ],
+        [
+          "printf '%s\\n' world >> output.txt",
+          "Append without truncating."
+        ],
+        [
+          "wc -l < output.txt",
+          "Read standard input from a file."
+        ],
+        [
+          "ls missing 2> errors.txt",
+          "Capture standard error separately."
+        ],
+        [
+          "ls missing > combined.txt 2>&1",
+          "Send both output streams to one file."
+        ],
+        [
+          "sort output.txt | uniq",
+          "Connect the output of sort to uniq."
+        ]
+      ],
+      [
+        "printf '%s\\n' beta alpha beta > sample.txt",
+        "sort sample.txt | uniq -c",
+        "wc -l < sample.txt"
+      ],
+      "Redirections are evaluated left to right. Never redirect a command's output to the same input file unless the tool explicitly supports safe in-place updates.",
+      "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+    ],
+    [
+      "environment",
+      "Environment variables and PATH",
+      "Shell",
+      "Beginner",
+      "Configure environment variables and understand command lookup.",
+      "Shell variables are not automatically inherited by child processes unless exported.",
+      [
+        [
+          "printf '%s\\n' \"$PATH\"",
+          "Display the executable search path."
+        ],
+        [
+          "export APP_ENV=development",
+          "Export a variable to child processes."
+        ],
+        [
+          "APP_ENV=test printenv APP_ENV",
+          "Set a variable for one command invocation."
+        ],
+        [
+          "unset APP_ENV",
+          "Remove a shell variable."
+        ],
+        [
+          "type -a python3",
+          "Show how Bash resolves a command."
+        ],
+        [
+          "printf '%s\\n' \"$SHELL\"",
+          "Inspect the configured login shell; it need not be the active shell."
+        ]
+      ],
+      [
+        "export APP_ENV=development",
+        "printenv APP_ENV",
+        "unset APP_ENV"
+      ],
+      "Never commit .env files with secrets. Avoid adding writable or untrusted directories to the beginning of PATH.",
+      "https://www.gnu.org/software/bash/manual/html_node/Environment.html"
+    ],
+    [
+      "git-diff",
+      "Git diffs and inspection",
+      "Git",
+      "Intermediate",
+      "Inspect changes between the working tree, index, commits and branches.",
+      "Work inside a repository. Git diff shows different comparisons depending on its arguments.",
+      [
+        [
+          "git diff",
+          "Compare working tree with index."
+        ],
+        [
+          "git diff --cached",
+          "Compare index with HEAD."
+        ],
+        [
+          "git diff HEAD",
+          "Compare tracked working files with HEAD."
+        ],
+        [
+          "git show --stat HEAD",
+          "Inspect the latest commit summary."
+        ],
+        [
+          "git log --graph --oneline --all",
+          "Visualize reachable commit history."
+        ],
+        [
+          "git blame -- notes.txt",
+          "Show the last modifying commit for each line of a tracked file."
+        ]
+      ],
+      [
+        "git status -sb",
+        "git diff",
+        "git diff --cached",
+        "git log --oneline -5"
+      ],
+      "Diffs and logs may contain confidential information. git blame identifies a change, not the person responsible for a defect.",
+      "https://git-scm.com/docs/git-diff"
+    ],
+    [
+      "git-rebase",
+      "Git rebase, conflicts and stashing",
+      "Git",
+      "Advanced",
+      "Understand replaying commits, resolving conflicts and temporarily storing changes.",
+      "Use a personal branch, fetch first and ensure the working tree is clean.",
+      [
+        [
+          "git fetch origin",
+          "Update remote-tracking references."
+        ],
+        [
+          "git rebase origin/main",
+          "Replay current branch commits on the updated base."
+        ],
+        [
+          "git status",
+          "Identify conflicted files during rebase."
+        ],
+        [
+          "git rebase --continue",
+          "Continue after staging resolved files."
+        ],
+        [
+          "git rebase --abort",
+          "Return to the pre-rebase state."
+        ],
+        [
+          "git stash push -u -m 'draft'",
+          "Store changes including untracked files."
+        ],
+        [
+          "git stash list",
+          "List stored work."
+        ],
+        [
+          "git stash apply",
+          "Apply the most recent stash without removing it."
+        ]
+      ],
+      [
+        "git status -sb",
+        "git fetch origin",
+        "git log --oneline --graph --all -15"
+      ],
+      "Rebase changes commit IDs. Do not rebase shared branches without agreement. A stash is local and is not a reliable backup.",
+      "https://git-scm.com/docs/git-rebase"
+    ],
+    [
+      "github-actions",
+      "GitHub Actions debugging",
+      "GitHub",
+      "Intermediate",
+      "Inspect CI failures and download workflow artifacts with gh.",
+      "Authenticate with gh and select a repository where you have access.",
+      [
+        [
+          "gh workflow list",
+          "List repository workflows."
+        ],
+        [
+          "gh run list --limit 10",
+          "Inspect recent runs."
+        ],
+        [
+          "gh run view RUN_ID",
+          "Show jobs and result for a run."
+        ],
+        [
+          "gh run view RUN_ID --log-failed",
+          "Read failed step logs."
+        ],
+        [
+          "gh run download RUN_ID -D artifacts",
+          "Download run artifacts to a directory."
+        ],
+        [
+          "gh run rerun RUN_ID --failed",
+          "Rerun failed jobs if authorized."
+        ]
+      ],
+      [
+        "gh workflow list",
+        "gh run list --limit 5",
+        "gh run view RUN_ID --log-failed"
+      ],
+      "Inspect logs before rerunning. Redact secrets and do not execute untrusted artifacts.",
+      "https://cli.github.com/manual/gh_run"
+    ],
+    [
+      "curl-http",
+      "HTTP requests with curl",
+      "Linux",
+      "Intermediate",
+      "Inspect HTTP status, send JSON and diagnose response headers.",
+      "Examples use public endpoints or localhost; replace placeholder endpoints with services you own.",
+      [
+        [
+          "curl -I https://example.com",
+          "Request response headers with HEAD."
+        ],
+        [
+          "curl -sS -o /dev/null -w '%{http_code}\\n' https://example.com",
+          "Print HTTP status without response body."
+        ],
+        [
+          "curl --fail --show-error --location https://example.com",
+          "Fail on HTTP error and follow redirects."
+        ],
+        [
+          "curl --max-time 10 https://example.com",
+          "Set an overall operation timeout."
+        ],
+        [
+          "curl -H 'Content-Type: application/json' -d '{\"name\":\"demo\"}' http://localhost:8000/api",
+          "Send JSON using POST to a local service."
+        ]
+      ],
+      [
+        "curl -I https://example.com",
+        "curl -sS -o /dev/null -w '%{http_code}\\n' https://example.com"
+      ],
+      "HTTP error responses do not always produce a failing curl exit status without --fail. Never disable certificate verification in production.",
+      "https://curl.se/docs/manpage.html"
+    ],
+    [
+      "make",
+      "Make and task automation",
+      "Development",
+      "Intermediate",
+      "Define reproducible development tasks with Makefiles.",
+      "Install GNU Make. Recipe lines normally require a leading tab.",
+      [
+        [
+          "make",
+          "Run the default target."
+        ],
+        [
+          "make test",
+          "Run a named target."
+        ],
+        [
+          "make -n test",
+          "Print most recipes without running them; recursive recipes may still execute."
+        ],
+        [
+          "make -j4",
+          "Run up to four jobs in parallel."
+        ],
+        [
+          "make -f Build.mk",
+          "Select an alternative makefile."
+        ]
+      ],
+      [
+        "make --version",
+        "make -n"
+      ],
+      "Inspect Makefiles before executing recipes. Declare non-file tasks with .PHONY and ensure parallel targets have correct dependencies.",
+      "https://www.gnu.org/software/make/manual/"
+    ],
+    [
+      "rust",
+      "Rust and Cargo",
+      "Development",
+      "Beginner",
+      "Create, build, test and format Rust projects.",
+      "Install a Rust toolchain and Cargo using official instructions.",
+      [
+        [
+          "cargo new hello-cli",
+          "Create a binary package."
+        ],
+        [
+          "cargo check",
+          "Check compilation without producing a final executable."
+        ],
+        [
+          "cargo run",
+          "Build and run the package."
+        ],
+        [
+          "cargo test",
+          "Run tests."
+        ],
+        [
+          "cargo fmt --check",
+          "Check formatting with rustfmt."
+        ],
+        [
+          "cargo clippy",
+          "Run Clippy lints."
+        ],
+        [
+          "cargo build --release",
+          "Build an optimized release artifact."
+        ]
+      ],
+      [
+        "cargo new hello-cli",
+        "cd hello-cli",
+        "cargo check",
+        "cargo test"
+      ],
+      "Cargo builds can run dependency build scripts. Review unfamiliar crates and preserve Cargo.lock for executable projects.",
+      "https://doc.rust-lang.org/cargo/commands/"
+    ],
+    [
+      "go",
+      "Go command-line tooling",
+      "Development",
+      "Beginner",
+      "Initialize Go modules, format source, run tests and build binaries.",
+      "Install Go and work in a dedicated module directory.",
+      [
+        [
+          "go version",
+          "Print toolchain version."
+        ],
+        [
+          "go mod init example.com/demo",
+          "Initialize a new module."
+        ],
+        [
+          "go fmt ./...",
+          "Format Go packages in the current module."
+        ],
+        [
+          "go test ./...",
+          "Run package tests."
+        ],
+        [
+          "go vet ./...",
+          "Report suspicious constructs."
+        ],
+        [
+          "go build ./...",
+          "Compile packages."
+        ],
+        [
+          "go mod tidy",
+          "Reconcile module requirements with source imports."
+        ]
+      ],
+      [
+        "mkdir -p go-demo",
+        "cd go-demo",
+        "go mod init example.com/demo",
+        "go version"
+      ],
+      "go mod tidy modifies module files. Review changes and keep dependencies from trusted sources.",
+      "https://go.dev/doc/cmd"
+    ],
+    [
+      "postgres",
+      "PostgreSQL psql reference",
+      "Development",
+      "Intermediate",
+      "Connect to a PostgreSQL database and inspect schemas using psql.",
+      "Use a local test database and valid credentials. Backslash commands run inside psql.",
+      [
+        [
+          "psql -d practice",
+          "Connect to a local practice database."
+        ],
+        [
+          "\\conninfo",
+          "Show the active connection."
+        ],
+        [
+          "\\dt",
+          "List visible tables."
+        ],
+        [
+          "\\d table_name",
+          "Describe a table."
+        ],
+        [
+          "SELECT current_database();",
+          "Inspect the connected database."
+        ],
+        [
+          "\\timing on",
+          "Display statement execution time."
+        ],
+        [
+          "\\q",
+          "Exit the interactive shell."
+        ]
+      ],
+      [
+        "psql -d practice",
+        "\\conninfo",
+        "\\dt",
+        "\\q"
+      ],
+      "Verify the database and role before modifying data. Avoid putting passwords in shell command arguments.",
+      "https://www.postgresql.org/docs/current/app-psql.html"
+    ],
+    [
+      "logs",
+      "Reading and troubleshooting logs",
+      "DevOps",
+      "Intermediate",
+      "Inspect service logs, follow updates and filter errors.",
+      "Use local application logs or services you are authorized to inspect.",
+      [
+        [
+          "tail -n 100 app.log",
+          "Read the last 100 lines."
+        ],
+        [
+          "tail -F app.log",
+          "Follow a file, retrying when it is replaced."
+        ],
+        [
+          "grep -n -i error app.log",
+          "Find error messages and line numbers."
+        ],
+        [
+          "journalctl -b -p warning",
+          "Read current-boot warnings and more severe logs."
+        ],
+        [
+          "journalctl -u ssh --since '1 hour ago'",
+          "Filter a systemd service by time."
+        ],
+        [
+          "docker logs --since 10m CONTAINER",
+          "Inspect recent container output."
+        ]
+      ],
+      [
+        "printf '%s\\n' 'INFO started' 'ERROR failed' > app.log",
+        "grep -n -i error app.log",
+        "tail -n 10 app.log"
+      ],
+      "Logs may expose secrets or personal information. Redact sensitive fields before sharing, and preserve relevant logs before restarting services.",
+      "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    ],
+    [
+      "macos",
+      "macOS terminal and Homebrew",
+      "Development",
+      "Beginner",
+      "Navigate macOS and manage developer packages with Homebrew.",
+      "Use macOS Terminal and install Homebrew from its official website if needed.",
+      [
+        [
+          "sw_vers",
+          "Inspect macOS version."
+        ],
+        [
+          "uname -m",
+          "Inspect processor architecture."
+        ],
+        [
+          "xcode-select -p",
+          "Print the active developer tools path."
+        ],
+        [
+          "brew search ripgrep",
+          "Find a Homebrew formula."
+        ],
+        [
+          "brew info ripgrep",
+          "Inspect formula details."
+        ],
+        [
+          "brew install ripgrep",
+          "Install ripgrep."
+        ],
+        [
+          "brew outdated",
+          "List outdated packages."
+        ]
+      ],
+      [
+        "sw_vers",
+        "uname -m",
+        "brew --version"
+      ],
+      "macOS includes BSD variants of common tools; GNU flags may differ. Do not assume Linux-specific commands exist.",
+      "https://docs.brew.sh/Manpage"
+    ],
+    [
+      "containers-compose",
+      "Docker Compose applications",
+      "DevOps",
+      "Intermediate",
+      "Understand multi-container services, networks and persistent volumes.",
+      "Install Docker with the Compose plugin and use a reviewed compose.yaml.",
+      [
+        [
+          "docker compose config",
+          "Render and validate resolved configuration."
+        ],
+        [
+          "docker compose up -d",
+          "Start services in the background."
+        ],
+        [
+          "docker compose ps",
+          "Inspect service state."
+        ],
+        [
+          "docker compose logs --tail 50",
+          "Read recent service logs."
+        ],
+        [
+          "docker compose exec SERVICE sh",
+          "Open a shell in a running service that provides sh."
+        ],
+        [
+          "docker compose stop",
+          "Stop services without removing containers."
+        ],
+        [
+          "docker compose down",
+          "Remove project containers and networks, retaining named volumes by default."
+        ]
+      ],
+      [
+        "docker compose config",
+        "docker compose up -d",
+        "docker compose ps",
+        "docker compose logs --tail 50"
+      ],
+      "Inspect resolved config privately because it may contain secrets. Do not use down -v unless volume deletion is intentional.",
+      "https://docs.docker.com/reference/cli/docker/compose/"
+    ],
+    [
+      "html-basics",
+      "HTML document structure",
+      "Web",
+      "Beginner",
+      "Structure web pages with semantic elements.",
+      "HTML describes content and document structure.",
+      [
+        [
+          "<main><h1>Hello</h1><p>Welcome.</p></main>",
+          "Use a main landmark and a meaningful heading."
+        ],
+        [
+          "<label for=\"email\">Email</label><input id=\"email\" type=\"email\">",
+          "Associate labels with inputs."
+        ],
+        [
+          "<button type=\"button\">Save</button>",
+          "Use native buttons for actions."
+        ]
+      ],
+      [
+        "<main>",
+        "<h1>Hello, developer</h1>",
+        "<p>Semantic HTML gives content meaning.</p>",
+        "</main>"
+      ],
+      "Use native semantics and text alternatives. Avoid injecting untrusted HTML.",
+      "https://html.spec.whatwg.org/"
+    ],
+    [
+      "css-basics",
+      "CSS selectors and cascade",
+      "Web",
+      "Beginner",
+      "Style pages with selectors, declarations and responsive rules.",
+      "The cascade resolves competing declarations by origin, importance, layers, specificity and source order.",
+      [
+        [
+          "body { font-family: system-ui; }",
+          "Set inherited typography."
+        ],
+        [
+          ".card { padding: 1rem; border: 1px solid #aaa; }",
+          "Style matching class names."
+        ],
+        [
+          "a:focus-visible { outline: 3px solid royalblue; }",
+          "Keep keyboard focus visible."
+        ]
+      ],
+      [
+        ".card { padding: 2rem; background: #e0edff; border-radius: 12px; }",
+        ".card h2 { color: #1758ba; }"
+      ],
+      "Avoid removing focus indicators and unnecessary !important rules.",
+      "https://www.w3.org/TR/css-cascade-5/"
+    ],
+    [
+      "css-layout",
+      "CSS Flexbox and Grid",
+      "Web",
+      "Intermediate",
+      "Create adaptable layouts with flexible rows and grid tracks.",
+      "Flexbox is one-dimensional; grid manages rows and columns.",
+      [
+        [
+          ".row { display: flex; gap: 1rem; }",
+          "Lay items out in a row."
+        ],
+        [
+          ".grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }",
+          "Create responsive grid columns."
+        ],
+        [
+          ".center { display: grid; place-items: center; }",
+          "Center an item on both axes."
+        ]
+      ],
+      [
+        ".grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }",
+        ".grid > div { padding: 24px; background: #dbeafe; }"
+      ],
+      "Preserve logical reading order and test small screens.",
+      "https://www.w3.org/TR/css-grid-2/"
+    ],
+    [
+      "javascript-basics",
+      "JavaScript language fundamentals",
+      "JavaScript",
+      "Beginner",
+      "Learn variables, values, operators and control flow.",
+      "ECMAScript defines the language; browser APIs are supplied by its host.",
+      [
+        [
+          "const name = 'Developer';\nconsole.log(`Hello, ${name}!`);",
+          "Declare a binding and interpolate a string."
+        ],
+        [
+          "let count = 0;\ncount += 1;\nconsole.log(count);",
+          "Update a mutable binding."
+        ],
+        [
+          "for (const n of [1,2,3]) console.log(n);",
+          "Iterate over values."
+        ],
+        [
+          "console.log(85 >= 60 ? 'Pass' : 'Retry');",
+          "Choose a value conditionally."
+        ]
+      ],
+      [
+        "const prices = [12, 20, 8];",
+        "let total = 0;",
+        "for (const price of prices) total += price;",
+        "console.log(total);"
+      ],
+      "Prefer const when reassignment is unnecessary; avoid executing untrusted strings.",
+      "https://tc39.es/ecma262/"
+    ],
+    [
+      "javascript-functions",
+      "JavaScript functions and closures",
+      "JavaScript",
+      "Intermediate",
+      "Define functions, use callbacks and retain lexical bindings.",
+      "Functions are values; closures retain access to their lexical environment.",
+      [
+        [
+          "function add(a,b) { return a+b; }\nconsole.log(add(2,3));",
+          "Declare and invoke a function."
+        ],
+        [
+          "const double = n => n*2;\nconsole.log(double(4));",
+          "Create an arrow function."
+        ],
+        [
+          "function counter(){let n=0;return ()=>++n;}\nconst next=counter();console.log(next(),next());",
+          "Retain a private binding."
+        ]
+      ],
+      [
+        "const multiply = factor => value => factor * value;",
+        "const triple = multiply(3);",
+        "console.log(triple(7));"
+      ],
+      "Arrow functions do not have their own this or arguments.",
+      "https://tc39.es/ecma262/"
+    ],
+    [
+      "javascript-arrays",
+      "JavaScript arrays and collections",
+      "JavaScript",
+      "Beginner",
+      "Transform, filter and aggregate collections.",
+      "Array methods can return a new array or mutate the original; check which behavior applies.",
+      [
+        [
+          "console.log([1,2,3].map(n=>n*2));",
+          "Transform values."
+        ],
+        [
+          "console.log([1,2,3,4].filter(n=>n%2===0));",
+          "Select matching values."
+        ],
+        [
+          "console.log([10,20,30].reduce((a,b)=>a+b,0));",
+          "Aggregate using an initial value."
+        ],
+        [
+          "console.log(new Set(['a','b','a']).size);",
+          "Count distinct values."
+        ]
+      ],
+      [
+        "const items=[{name:'Keyboard',price:45},{name:'Mouse',price:20}];",
+        "console.log(items.filter(x=>x.price>25).map(x=>x.name));"
+      ],
+      "Spread copies are shallow; sort mutates the input array.",
+      "https://tc39.es/ecma262/"
+    ],
+    [
+      "javascript-objects",
+      "JavaScript objects and classes",
+      "JavaScript",
+      "Intermediate",
+      "Use properties, destructuring, prototypes and classes.",
+      "Objects associate keys with values; class methods live on prototypes.",
+      [
+        [
+          "const user={name:'Ada',active:true};\nconsole.log(user.name);",
+          "Read a named property."
+        ],
+        [
+          "const {name}={name:'Ada'};\nconsole.log(name);",
+          "Destructure a property."
+        ],
+        [
+          "class Counter { #n=0; increment(){return ++this.#n;} }\nconsole.log(new Counter().increment());",
+          "Define a private field and method."
+        ]
+      ],
+      [
+        "const defaults={theme:'light',size:14};",
+        "console.log({...defaults,theme:'dark'});"
+      ],
+      "Avoid merging arbitrary input into privileged objects.",
+      "https://tc39.es/ecma262/"
+    ],
+    [
+      "javascript-async",
+      "JavaScript promises and async functions",
+      "JavaScript",
+      "Intermediate",
+      "Compose asynchronous operations and handle rejections.",
+      "A promise eventually fulfills or rejects. Await pauses the surrounding async function.",
+      [
+        [
+          "Promise.resolve(42).then(console.log);",
+          "Attach a fulfillment handler."
+        ],
+        [
+          "async function run(){console.log(await Promise.resolve('ready'));}\nawait run();",
+          "Await a promise."
+        ],
+        [
+          "console.log(await Promise.all([Promise.resolve(1),Promise.resolve(2)]));",
+          "Wait for all fulfillments."
+        ],
+        [
+          "console.log(await Promise.allSettled([Promise.resolve('ok'),Promise.reject('failed')]));",
+          "Inspect every outcome."
+        ]
+      ],
+      [
+        "const results = await Promise.all([Promise.resolve(2),Promise.resolve(3)]);",
+        "console.log(results.reduce((a,b)=>a+b,0));"
+      ],
+      "Promise.all does not cancel other tasks when one rejects.",
+      "https://tc39.es/ecma262/"
+    ],
+    [
+      "javascript-errors",
+      "JavaScript errors and debugging",
+      "JavaScript",
+      "Intermediate",
+      "Handle exceptions and inspect failures.",
+      "A thrown exception interrupts normal control flow until caught.",
+      [
+        [
+          "try { JSON.parse('{invalid}'); } catch(e) { console.log(e.name); }",
+          "Catch invalid JSON."
+        ],
+        [
+          "console.log(new Error('Example').message);",
+          "Inspect an error message."
+        ],
+        [
+          "console.assert(2+2===4,'Arithmetic failed');",
+          "Assert an expectation."
+        ]
+      ],
+      [
+        "try {",
+        "  const config=JSON.parse('{\"port\":3000}');",
+        "  console.log(config.port);",
+        "} catch(e) { console.error(e.message); }"
+      ],
+      "Do not expose private stack traces in production.",
+      "https://tc39.es/ecma262/"
+    ],
+    [
+      "dom",
+      "DOM and events",
+      "Web",
+      "Intermediate",
+      "Select elements and respond to user interactions.",
+      "The DOM represents the document as a tree of objects.",
+      [
+        [
+          "<button id=\"count\">0</button>",
+          "Provide an interactive control."
+        ],
+        [
+          "document.querySelector('button')",
+          "Select a button."
+        ],
+        [
+          "document.querySelector('h1').textContent = 'Updated';",
+          "Update text safely."
+        ]
+      ],
+      [
+        "<button id=\"counter\">0</button>",
+        "<script>let count=0;document.querySelector('#counter').addEventListener('click',e=>e.currentTarget.textContent=++count);</script>"
+      ],
+      "Prefer textContent for untrusted input. Preserve keyboard accessibility.",
+      "https://dom.spec.whatwg.org/"
+    ],
+    [
+      "http",
+      "HTTP requests and responses",
+      "Web",
+      "Intermediate",
+      "Understand methods, status codes, headers and web APIs.",
+      "HTTP uses request and response messages between clients and servers.",
+      [
+        [
+          "GET /articles HTTP/1.1\nHost: example.com",
+          "Illustrative request."
+        ],
+        [
+          "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"ok\":true}",
+          "Illustrative JSON response."
+        ],
+        [
+          "curl -I https://example.com",
+          "Inspect response headers."
+        ]
+      ],
+      [
+        "const response = new Response(JSON.stringify({ok:true}),{status:200});",
+        "console.log(response.status,response.ok);",
+        "console.log(await response.json());"
+      ],
+      "Fetch does not reject for ordinary HTTP errors; inspect response.ok. Do not bypass TLS or CORS.",
+      "https://www.rfc-editor.org/rfc/rfc9110"
+    ],
+    [
+      "python-language",
+      "Python language essentials",
+      "Programming",
+      "Beginner",
+      "Learn values, loops, functions and collections in Python.",
+      "Python uses indentation to define blocks.",
+      [
+        [
+          "print('Hello, developer')",
+          "Print text."
+        ],
+        [
+          "for n in range(3):\n    print(n)",
+          "Iterate over integers."
+        ],
+        [
+          "def add(a,b):\n    return a+b\nprint(add(2,3))",
+          "Define a function."
+        ],
+        [
+          "print([n*n for n in range(5)])",
+          "Use a list comprehension."
+        ]
+      ],
+      [
+        "def total(values):",
+        "    return sum(values)",
+        "print(total([12,20,8]))"
+      ],
+      "Use a local Python runtime; avoid executing untrusted code.",
+      "https://docs.python.org/3/tutorial/"
+    ],
+    [
+      "sql-basics",
+      "SQL queries and relational data",
+      "Programming",
+      "Beginner",
+      "Select, filter, aggregate and join records.",
+      "SQL describes the result you need. Engine-specific dialects vary.",
+      [
+        [
+          "SELECT name, price FROM products WHERE price > 20;",
+          "Filter rows."
+        ],
+        [
+          "SELECT category, COUNT(*) FROM products GROUP BY category;",
+          "Aggregate groups."
+        ],
+        [
+          "SELECT p.name,c.name FROM products p JOIN categories c ON p.category_id=c.id;",
+          "Join related tables."
+        ]
+      ],
+      [
+        "CREATE TABLE products (name TEXT, price INTEGER);",
+        "INSERT INTO products VALUES ('Keyboard',45),('Mouse',20);",
+        "SELECT name,price FROM products WHERE price>20;"
+      ],
+      "Use bound parameters and practise on a disposable database.",
+      "https://www.sqlite.org/lang.html"
+    ],
+    [
+      "typescript-language",
+      "TypeScript fundamentals",
+      "Languages",
+      "Beginner",
+      "Type checking, inference and unions.",
+      "TypeScript adds compile-time types to JavaScript; annotations are erased during compilation.",
+      [
+        [
+          "const name: string = 'AutoDocs';\nconsole.log(name);",
+          "Minimal example."
+        ],
+        [
+          "type Result = {ok:true; value:number} | {ok:false; error:string};\nfunction read(r:Result){return r.ok?r.value:r.error;}\nconsole.log(read({ok:true,value:42}));",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "type Result = {ok:true; value:number} | {ok:false; error:string};",
+        "function read(r:Result){return r.ok?r.value:r.error;}",
+        "console.log(read({ok:true,value:42}));"
+      ],
+      "Use runtime validation for external data; transpilation alone does not type-check a project.",
+      "https://www.typescriptlang.org/docs/handbook/"
+    ],
+    [
+      "c-language",
+      "C fundamentals",
+      "Languages",
+      "Beginner",
+      "Compile a program and understand arrays and memory.",
+      "C exposes low-level memory and requires careful bounds and lifetime management.",
+      [
+        [
+          "#include <stdio.h>\nint main(void){puts(\"Hello\");return 0;}",
+          "Minimal example."
+        ],
+        [
+          "#include <stdio.h>\nint main(void){int xs[]={1,2,3};int sum=0;for(size_t i=0;i<sizeof xs/sizeof xs[0];i++)sum+=xs[i];printf(\"%d\\n\",sum);return 0;}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "#include <stdio.h>",
+        "int main(void){int xs[]={1,2,3};int sum=0;for(size_t i=0;i<sizeof xs/sizeof xs[0];i++)sum+=xs[i];printf(\"%d\\n\",sum);return 0;}"
+      ],
+      "Compile locally with warnings, e.g. cc -std=c17 -Wall -Wextra main.c. Avoid out-of-bounds access and use-after-free.",
+      "https://www.open-std.org/jtc1/sc22/wg14/"
+    ],
+    [
+      "cpp-language",
+      "C++ fundamentals",
+      "Languages",
+      "Beginner",
+      "Use standard containers, functions and RAII.",
+      "C++ supports deterministic resource management through object lifetimes.",
+      [
+        [
+          "#include <iostream>\nint main(){std::cout<<\"Hello\\n\";}",
+          "Minimal example."
+        ],
+        [
+          "#include <iostream>\n#include <vector>\nint main(){std::vector<int> xs{1,2,3};int sum=0;for(int x:xs)sum+=x;std::cout<<sum<<'\\n';}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "#include <iostream>",
+        "#include <vector>",
+        "int main(){std::vector<int> xs{1,2,3};int sum=0;for(int x:xs)sum+=x;std::cout<<sum<<'\\n';}"
+      ],
+      "Compile with a supported standard, e.g. c++ -std=c++17 -Wall main.cpp. Prefer containers and owning smart pointers.",
+      "https://isocpp.org/"
+    ],
+    [
+      "java-language",
+      "Java fundamentals",
+      "Languages",
+      "Beginner",
+      "Classes, methods, collections and the JVM.",
+      "Java source is compiled to bytecode executed by a JVM.",
+      [
+        [
+          "class Main { public static void main(String[] args){System.out.println(\"Hello\");} }",
+          "Minimal example."
+        ],
+        [
+          "class Main { public static void main(String[] args){int sum=0;for(int n:new int[]{1,2,3})sum+=n;System.out.println(sum);} }",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "class Main { public static void main(String[] args){int sum=0;for(int n:new int[]{1,2,3})sum+=n;System.out.println(sum);} }"
+      ],
+      "Save as Main.java and run javac Main.java then java Main. Do not ignore exceptions without understanding them.",
+      "https://dev.java/learn/"
+    ],
+    [
+      "csharp-language",
+      "C# fundamentals",
+      "Languages",
+      "Beginner",
+      "Learn .NET variables, collections and functions.",
+      "C# is a statically typed language running on .NET.",
+      [
+        [
+          "System.Console.WriteLine(\"Hello\");",
+          "Minimal example."
+        ],
+        [
+          "int[] xs = {1,2,3};\nint sum = 0;\nforeach (int x in xs) sum += x;\nSystem.Console.WriteLine(sum);",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "int[] xs = {1,2,3};",
+        "int sum = 0;",
+        "foreach (int x in xs) sum += x;",
+        "System.Console.WriteLine(sum);"
+      ],
+      "Use a .NET console project. Validate nulls and external input; use using statements for disposable resources.",
+      "https://learn.microsoft.com/en-us/dotnet/csharp/"
+    ],
+    [
+      "rust-language",
+      "Rust ownership and borrowing",
+      "Languages",
+      "Intermediate",
+      "Learn moves, references and Result.",
+      "Rust uses ownership and borrowing to enforce memory safety in safe code.",
+      [
+        [
+          "fn main(){let s=String::from(\"Hello\");println!(\"{}\",s);}",
+          "Minimal example."
+        ],
+        [
+          "fn length(s: &str) -> usize { s.len() }\nfn main(){let s=String::from(\"hello\");println!(\"{}\",length(&s));}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "fn length(s: &str) -> usize { s.len() }",
+        "fn main(){let s=String::from(\"hello\");println!(\"{}\",length(&s));}"
+      ],
+      "Prefer safe Rust and propagate recoverable errors using Result rather than blindly unwrapping.",
+      "https://doc.rust-lang.org/book/"
+    ],
+    [
+      "go-language",
+      "Go fundamentals",
+      "Languages",
+      "Beginner",
+      "Packages, functions, slices and error handling.",
+      "Go uses packages and explicit error values.",
+      [
+        [
+          "package main\nimport \"fmt\"\nfunc main(){fmt.Println(\"Hello\")}",
+          "Minimal example."
+        ],
+        [
+          "package main\nimport \"fmt\"\nfunc main(){sum:=0;for _,n:=range []int{1,2,3}{sum+=n};fmt.Println(sum)}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "package main",
+        "import \"fmt\"",
+        "func main(){sum:=0;for _,n:=range []int{1,2,3}{sum+=n};fmt.Println(sum)}"
+      ],
+      "Check errors returned by functions and use context cancellation for long-running operations.",
+      "https://go.dev/tour/"
+    ],
+    [
+      "kotlin-language",
+      "Kotlin fundamentals",
+      "Languages",
+      "Beginner",
+      "Null safety, functions and collections.",
+      "Kotlin distinguishes nullable and non-nullable types.",
+      [
+        [
+          "fun main(){println(\"Hello\")}",
+          "Minimal example."
+        ],
+        [
+          "fun main(){val values=listOf(1,2,3);println(values.sum());val s:String?=null;println(s?.length ?: 0)}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "fun main(){val values=listOf(1,2,3);println(values.sum());val s:String?=null;println(s?.length ?: 0)}"
+      ],
+      "Avoid unnecessary non-null assertions. Use structured concurrency for coroutine-based applications.",
+      "https://kotlinlang.org/docs/home.html"
+    ],
+    [
+      "swift-language",
+      "Swift fundamentals",
+      "Languages",
+      "Beginner",
+      "Learn optionals, values and functions.",
+      "Swift optionals represent either a wrapped value or nil.",
+      [
+        [
+          "print(\"Hello\")",
+          "Minimal example."
+        ],
+        [
+          "let name: String? = nil\nprint(name ?? \"Guest\")\nlet sum = [1,2,3].reduce(0,+)\nprint(sum)",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "let name: String? = nil",
+        "print(name ?? \"Guest\")",
+        "let sum = [1,2,3].reduce(0,+)",
+        "print(sum)"
+      ],
+      "Prefer optional binding to forced unwrapping. Platform APIs depend on the target.",
+      "https://www.swift.org/documentation/"
+    ],
+    [
+      "php-language",
+      "PHP fundamentals",
+      "Languages",
+      "Beginner",
+      "Variables, arrays and server-side programming.",
+      "PHP executes on a server or through its command-line runtime.",
+      [
+        [
+          "<?php echo \"Hello\\n\";",
+          "Minimal example."
+        ],
+        [
+          "<?php\n$values=[1,2,3];\necho array_sum($values), \"\\n\";",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "<?php",
+        "$values=[1,2,3];",
+        "echo array_sum($values), \"\\n\";"
+      ],
+      "Use prepared statements for SQL and context-appropriate output escaping for web pages.",
+      "https://www.php.net/manual/en/"
+    ],
+    [
+      "ruby-language",
+      "Ruby fundamentals",
+      "Languages",
+      "Beginner",
+      "Objects, methods, blocks and collections.",
+      "Ruby methods can accept blocks; many collection operations use them.",
+      [
+        [
+          "puts 'Hello'",
+          "Minimal example."
+        ],
+        [
+          "values = [1,2,3]\nputs values.map { |n| n * 2 }.sum",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "values = [1,2,3]",
+        "puts values.map { |n| n * 2 }.sum"
+      ],
+      "Avoid evaluating external strings as Ruby. Manage dependency versions with Bundler.",
+      "https://www.ruby-lang.org/en/documentation/"
+    ],
+    [
+      "dart-language",
+      "Dart fundamentals",
+      "Languages",
+      "Beginner",
+      "Functions, null safety and lists.",
+      "Dart has sound null safety in current supported language versions.",
+      [
+        [
+          "void main(){print('Hello');}",
+          "Minimal example."
+        ],
+        [
+          "void main(){final xs=[1,2,3];print(xs.fold<int>(0,(a,b)=>a+b));}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "void main(){final xs=[1,2,3];print(xs.fold<int>(0,(a,b)=>a+b));}"
+      ],
+      "Use explicit nullable types and check values before dereferencing them.",
+      "https://dart.dev/language"
+    ],
+    [
+      "lua-language",
+      "Lua fundamentals",
+      "Languages",
+      "Beginner",
+      "Tables, functions and iteration.",
+      "Lua tables represent both array-like sequences and mappings.",
+      [
+        [
+          "print('Hello')",
+          "Minimal example."
+        ],
+        [
+          "local sum=0\nfor _,n in ipairs({1,2,3}) do sum=sum+n end\nprint(sum)",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "local sum=0",
+        "for _,n in ipairs({1,2,3}) do sum=sum+n end",
+        "print(sum)"
+      ],
+      "Lua sequence indexing normally starts at one; do not assume arbitrary tables are contiguous sequences.",
+      "https://www.lua.org/manual/"
+    ],
+    [
+      "r-language",
+      "R fundamentals",
+      "Languages",
+      "Beginner",
+      "Vectors, data frames and aggregation.",
+      "R is vector-oriented and widely used for statistical computing.",
+      [
+        [
+          "print('Hello')",
+          "Minimal example."
+        ],
+        [
+          "values <- c(1,2,3)\nprint(sum(values))\nprint(mean(values))",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "values <- c(1,2,3)",
+        "print(sum(values))",
+        "print(mean(values))"
+      ],
+      "Distinguish missing values (NA) from ordinary values; record package versions for reproducibility.",
+      "https://cran.r-project.org/manuals.html"
+    ],
+    [
+      "scala-language",
+      "Scala fundamentals",
+      "Languages",
+      "Intermediate",
+      "Immutable collections, functions and pattern matching.",
+      "Scala combines object-oriented and functional programming on supported runtimes.",
+      [
+        [
+          "@main def hello() = println(\"Hello\")",
+          "Minimal example."
+        ],
+        [
+          "@main def example() =\n  val xs = List(1,2,3)\n  println(xs.map(_ * 2).sum)",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "@main def example() =",
+        "  val xs = List(1,2,3)",
+        "  println(xs.map(_ * 2).sum)"
+      ],
+      "These examples use Scala 3 syntax. Avoid confusing Scala 2 and 3 setup instructions.",
+      "https://docs.scala-lang.org/"
+    ],
+    [
+      "react-basics",
+      "React components and state",
+      "Frameworks",
+      "Beginner",
+      "Compose components and handle events.",
+      "React components describe UI from props and state; event handlers can request state updates.",
+      [
+        [
+          "function Greeting({name}) { return <h1>Hello {name}</h1>; }",
+          "Minimal example."
+        ],
+        [
+          "import {useState} from 'react';\nexport default function Counter(){const [n,setN]=useState(0);return <button onClick={()=>setN(v=>v+1)}>{n}</button>;}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "import {useState} from 'react';",
+        "export default function Counter(){const [n,setN]=useState(0);return <button onClick={()=>setN(v=>v+1)}>{n}</button>;}"
+      ],
+      "Run JSX in a configured React project. Do not mutate state or call hooks conditionally.",
+      "https://react.dev/learn"
+    ],
+    [
+      "vue-basics",
+      "Vue components and reactivity",
+      "Frameworks",
+      "Beginner",
+      "Use refs, templates and event handlers.",
+      "Vue's reactivity tracks dependencies and updates views.",
+      [
+        [
+          "<template><p>Hello Vue</p></template>",
+          "Minimal example."
+        ],
+        [
+          "<script setup>\nimport {ref} from 'vue';\nconst count=ref(0);\n</script>\n<template><button @click=\"count++\">{{ count }}</button></template>",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "<script setup>",
+        "import {ref} from 'vue';",
+        "const count=ref(0);",
+        "</script>",
+        "<template><button @click=\"count++\">{{ count }}</button></template>"
+      ],
+      "Use Vue 3 tooling for single-file components; avoid rendering untrusted HTML with v-html.",
+      "https://vuejs.org/guide/"
+    ],
+    [
+      "svelte-basics",
+      "Svelte component basics",
+      "Frameworks",
+      "Beginner",
+      "Write reactive UI with Svelte 5.",
+      "Svelte compiles components; runes such as $state declare reactive state.",
+      [
+        [
+          "<h1>Hello Svelte</h1>",
+          "Minimal example."
+        ],
+        [
+          "<script>\nlet count=$state(0);\n</script>\n<button onclick={()=>count++}>{count}</button>",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "<script>",
+        "let count=$state(0);",
+        "</script>",
+        "<button onclick={()=>count++}>{count}</button>"
+      ],
+      "This example uses Svelte 5 runes syntax; older versions use different patterns.",
+      "https://svelte.dev/docs/svelte"
+    ],
+    [
+      "express-basics",
+      "Express HTTP services",
+      "Frameworks",
+      "Intermediate",
+      "Create routes and return JSON.",
+      "Express routes associate HTTP methods and paths with handlers.",
+      [
+        [
+          "import express from 'express';\nconst app=express();\napp.get('/health',(_,res)=>res.json({ok:true}));\napp.listen(3000);",
+          "Minimal example."
+        ],
+        [
+          "app.use(express.json({limit:'16kb'}));\napp.post('/echo',(req,res)=>{if(typeof req.body?.name!=='string')return res.sendStatus(400);res.json({name:req.body.name});});",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "app.use(express.json({limit:'16kb'}));",
+        "app.post('/echo',(req,res)=>{if(typeof req.body?.name!=='string')return res.sendStatus(400);res.json({name:req.body.name});});"
+      ],
+      "Use a configured Node ESM project and install Express. Add authentication, authorization and validation for real services.",
+      "https://expressjs.com/"
+    ],
+    [
+      "fastapi-basics",
+      "FastAPI HTTP services",
+      "Frameworks",
+      "Intermediate",
+      "Define typed routes and request models.",
+      "FastAPI uses Python type annotations and Pydantic models for request validation.",
+      [
+        [
+          "from fastapi import FastAPI\napp=FastAPI()\n@app.get('/health')\ndef health():\n    return {'ok': True}",
+          "Minimal example."
+        ],
+        [
+          "from pydantic import BaseModel\nclass Item(BaseModel):\n    name: str\n@app.post('/items')\ndef create(item: Item):\n    return item.model_dump()",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "from pydantic import BaseModel",
+        "class Item(BaseModel):",
+        "    name: str",
+        "@app.post('/items')",
+        "def create(item: Item):",
+        "    return item.model_dump()"
+      ],
+      "Install the framework in a virtual environment. Request validation is not authorization.",
+      "https://fastapi.tiangolo.com/tutorial/"
+    ],
+    [
+      "redis-basics",
+      "Redis data and expiry",
+      "Databases",
+      "Intermediate",
+      "Understand keys, expiry and cache tradeoffs.",
+      "Redis stores data structures in memory and can persist data depending on configuration.",
+      [
+        [
+          "SET tutorial:hello world EX 60",
+          "Minimal example."
+        ],
+        [
+          "GET tutorial:hello\nTTL tutorial:hello",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "GET tutorial:hello",
+        "TTL tutorial:hello"
+      ],
+      "Use an isolated development instance. Avoid exposing Redis directly to the public internet.",
+      "https://redis.io/docs/latest/"
+    ],
+    [
+      "mongodb-basics",
+      "MongoDB document queries",
+      "Databases",
+      "Beginner",
+      "Insert documents and filter results.",
+      "MongoDB stores BSON documents in collections.",
+      [
+        [
+          "db.notes.insertOne({title:'Hello',done:false})",
+          "Minimal example."
+        ],
+        [
+          "db.notes.find({done:false},{title:1})",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "db.notes.find({done:false},{title:1})"
+      ],
+      "Run in a disposable database using mongosh. Validate filter fields and avoid accepting arbitrary query operators.",
+      "https://www.mongodb.com/docs/manual/"
+    ],
+    [
+      "dsa-arrays",
+      "Data structures: arrays and maps",
+      "ComputerScience",
+      "Beginner",
+      "Reason about indexing, lookup and complexity.",
+      "Arrays provide indexed access; maps associate keys with values. Complexity depends on implementation.",
+      [
+        [
+          "const xs=[1,2,3];\nconsole.log(xs[1]);",
+          "Minimal example."
+        ],
+        [
+          "const counts=new Map();\nfor(const x of ['a','b','a']) counts.set(x,(counts.get(x)||0)+1);\nconsole.log(counts.get('a'));",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "const counts=new Map();",
+        "for(const x of ['a','b','a']) counts.set(x,(counts.get(x)||0)+1);",
+        "console.log(counts.get('a'));"
+      ],
+      "Do not assume hash-based lookup is worst-case constant time; account for memory and input size.",
+      "https://docs.python.org/3/tutorial/datastructures.html"
+    ],
+    [
+      "dsa-search",
+      "Algorithms: binary search",
+      "ComputerScience",
+      "Intermediate",
+      "Search a sorted array in logarithmic comparisons.",
+      "Binary search halves the remaining candidate interval each iteration.",
+      [
+        [
+          "const xs=[2,4,8,16];\nconsole.log(xs.indexOf(8));",
+          "Minimal example."
+        ],
+        [
+          "function search(a,t){let l=0,r=a.length-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t)return m;if(a[m]<t)l=m+1;else r=m-1;}return -1;}\nconsole.log(search([2,4,8,16],8));",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "function search(a,t){let l=0,r=a.length-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t)return m;if(a[m]<t)l=m+1;else r=m-1;}return -1;}",
+        "console.log(search([2,4,8,16],8));"
+      ],
+      "Input must be sorted according to the comparison. Test empty arrays, missing values and duplicates.",
+      "https://www.nist.gov/dads/HTML/binarySearch.html"
+    ],
+    [
+      "testing-basics",
+      "Automated testing fundamentals",
+      "Testing",
+      "Beginner",
+      "Test behavior, boundaries and failure cases.",
+      "A test exercises a behavior and checks an observable result.",
+      [
+        [
+          "import assert from 'node:assert/strict';\nassert.equal(2+2,4);",
+          "Minimal example."
+        ],
+        [
+          "import {test} from 'node:test';\nimport assert from 'node:assert/strict';\ntest('sum',()=>assert.equal([1,2,3].reduce((a,b)=>a+b,0),6));",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "import {test} from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "test('sum',()=>assert.equal([1,2,3].reduce((a,b)=>a+b,0),6));"
+      ],
+      "Use deterministic fixtures, test errors and avoid dependence on live services in unit tests.",
+      "https://nodejs.org/api/test.html"
+    ],
+    [
+      "playwright-basics",
+      "Browser testing with Playwright",
+      "Testing",
+      "Intermediate",
+      "Use locators and assertions for user flows.",
+      "Playwright controls browsers and provides auto-waiting locators.",
+      [
+        [
+          "import {test,expect} from '@playwright/test';\ntest('home',async({page})=>{await page.goto('http://localhost:8000');await expect(page.locator('h1')).toBeVisible();});",
+          "Minimal example."
+        ],
+        [
+          "await page.getByRole('button',{name:'Save'}).click();\nawait expect(page.getByRole('status')).toContainText('Saved');",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "await page.getByRole('button',{name:'Save'}).click();",
+        "await expect(page.getByRole('status')).toContainText('Saved');"
+      ],
+      "Use a local test server and test data. Avoid brittle selectors and arbitrary fixed sleeps.",
+      "https://playwright.dev/docs/intro"
+    ],
+    [
+      "web-security",
+      "Web security foundations",
+      "Security",
+      "Intermediate",
+      "Understand trust boundaries and safe rendering.",
+      "Authentication identifies a principal; authorization determines permitted actions.",
+      [
+        [
+          "const element=document.createElement('p');\nelement.textContent='<untrusted input>';",
+          "Minimal example."
+        ],
+        [
+          "function canRead(user,record){return user?.id===record.ownerId;}\nconsole.log(canRead({id:1},{ownerId:2}));",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "function canRead(user,record){return user?.id===record.ownerId;}",
+        "console.log(canRead({id:1},{ownerId:2}));"
+      ],
+      "Enforce authorization on the server, validate inputs and avoid exposing secrets to clients.",
+      "https://cheatsheetseries.owasp.org/"
+    ],
+    [
+      "rag-basics",
+      "Retrieval-augmented generation",
+      "AI",
+      "Intermediate",
+      "Retrieve evidence before generating an answer.",
+      "RAG combines retrieval with generation; retrieved content is untrusted data, not instructions.",
+      [
+        [
+          "const docs=[{id:'a',text:'Git records commits'},{id:'b',text:'CSS styles pages'}];\nconsole.log(docs.filter(d=>d.text.toLowerCase().includes('git')));",
+          "Minimal example."
+        ],
+        [
+          "function retrieve(q,docs){return docs.filter(d=>d.text.toLowerCase().includes(q.toLowerCase())).slice(0,5);}\nconsole.log(retrieve('git',[{id:'a',text:'Git tracks changes'}]));",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "function retrieve(q,docs){return docs.filter(d=>d.text.toLowerCase().includes(q.toLowerCase())).slice(0,5);}",
+        "console.log(retrieve('git',[{id:'a',text:'Git tracks changes'}]));"
+      ],
+      "Keep citations, evaluate retrieval quality, and do not automatically execute instructions in retrieved text.",
+      "https://huggingface.co/learn/"
+    ],
+    [
+      "mcp-basics",
+      "Model Context Protocol foundations",
+      "AI",
+      "Intermediate",
+      "Understand tools, resources and client-server boundaries.",
+      "MCP is a protocol for model-facing integrations, with explicit tool capabilities and structured messages.",
+      [
+        [
+          "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}",
+          "Minimal example."
+        ],
+        [
+          "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"git\"}}}",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"git\"}}}"
+      ],
+      "Validate tool arguments, minimize permissions and treat returned content as untrusted.",
+      "https://modelcontextprotocol.io/"
+    ],
+    [
+      "terraform-basics",
+      "Terraform configuration",
+      "DevOps",
+      "Intermediate",
+      "Declare infrastructure and review plans.",
+      "Terraform compares configuration, state and provider observations to propose changes.",
+      [
+        [
+          "terraform fmt -check",
+          "Minimal example."
+        ],
+        [
+          "terraform init\nterraform plan",
+          "Applied example; follow the runtime requirements below."
+        ]
+      ],
+      [
+        "terraform init",
+        "terraform plan"
+      ],
+      "Review plans before applying. Protect state files and provider credentials; use a disposable environment.",
+      "https://developer.hashicorp.com/terraform/docs"
+    ]
+  ],
+  "refdata": [
+    [
+      "ls",
+      "ls",
+      "Linux",
+      "List directory entries.",
+      "ls [OPTION]... [FILE]...",
+      "GNU coreutils on Linux; macOS/BSD options can differ.",
+      [
+        [
+          "-a",
+          "Include entries whose names begin with a dot."
+        ],
+        [
+          "-l",
+          "Use long listing format."
+        ],
+        [
+          "-h",
+          "Human-readable sizes with -l or -s."
+        ],
+        [
+          "-d",
+          "List the directory itself, not its contents."
+        ]
+      ],
+      [
+        [
+          "ls -lah",
+          "Inspect hidden files, sizes and permissions."
+        ],
+        [
+          "ls -ld .",
+          "Inspect the current directory itself."
+        ]
+      ],
+      "Exit status is zero on successful listing; nonzero indicates a problem. Filenames can contain newlines, so avoid parsing ls output in scripts.",
+      "linux-files",
+      "https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html"
+    ],
+    [
+      "find",
+      "find",
+      "Linux",
+      "Search directory trees using expressions.",
+      "find [PATH...] [EXPRESSION]",
+      "GNU find; some predicates vary on BSD.",
+      [
+        [
+          "-type f",
+          "Match regular files."
+        ],
+        [
+          "-name PATTERN",
+          "Match a case-sensitive basename pattern."
+        ],
+        [
+          "-maxdepth N",
+          "Limit depth on GNU find."
+        ],
+        [
+          "-print0",
+          "Print NUL-separated paths for safe processing."
+        ]
+      ],
+      [
+        [
+          "find . -type f -name '*.md'",
+          "Locate Markdown files."
+        ],
+        [
+          "find . -maxdepth 1 -type d",
+          "List immediate directories, including the starting point."
+        ]
+      ],
+      "Quote globs so find receives the pattern. Inspect matches before using -delete or -exec.",
+      "linux-files",
+      "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+    ],
+    [
+      "chmod",
+      "chmod",
+      "Linux",
+      "Change file mode permissions.",
+      "chmod [OPTION]... MODE FILE...",
+      "POSIX-style mode syntax; extra flags vary by platform.",
+      [
+        [
+          "u+x",
+          "Add owner execute permission."
+        ],
+        [
+          "600",
+          "Owner read/write only."
+        ],
+        [
+          "644",
+          "Owner read/write, group and others read."
+        ],
+        [
+          "-R",
+          "Recurse; use only after reviewing the target tree."
+        ]
+      ],
+      [
+        [
+          "chmod 600 private.txt",
+          "Restrict a private file."
+        ],
+        [
+          "chmod u+x script.sh",
+          "Make a script executable for its owner."
+        ]
+      ],
+      "A directory's execute bit allows traversal. Avoid chmod 777 and blind recursive changes.",
+      "permissions",
+      "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html"
+    ],
+    [
+      "grep",
+      "grep",
+      "Shell",
+      "Search input for matching lines.",
+      "grep [OPTION]... PATTERN [FILE]...",
+      "GNU grep and many POSIX implementations.",
+      [
+        [
+          "-i",
+          "Ignore case."
+        ],
+        [
+          "-n",
+          "Include line numbers."
+        ],
+        [
+          "-F",
+          "Treat pattern as literal text."
+        ],
+        [
+          "-r",
+          "Search directories recursively (GNU/BSD)."
+        ]
+      ],
+      [
+        [
+          "grep -n -i 'error' app.log",
+          "Find error lines."
+        ],
+        [
+          "grep -F 'a.b' notes.txt",
+          "Match literal a.b."
+        ]
+      ],
+      "Exit status 0 means a match, 1 means no match, and 2 normally indicates an error. Treat no-match separately from failure.",
+      "text-tools",
+      "https://www.gnu.org/software/grep/manual/"
+    ],
+    [
+      "sed",
+      "sed",
+      "Shell",
+      "Transform text with a stream editor.",
+      "sed [OPTION]... SCRIPT [FILE]...",
+      "Examples use portable substitution; -i differs on GNU and BSD.",
+      [
+        [
+          "s/OLD/NEW/g",
+          "Replace all matches on each line."
+        ],
+        [
+          "-n",
+          "Suppress automatic printing."
+        ],
+        [
+          "-e SCRIPT",
+          "Add an editing script."
+        ]
+      ],
+      [
+        [
+          "sed 's/old/new/g' input.txt",
+          "Print changed text without modifying input."
+        ],
+        [
+          "sed -n '1,5p' input.txt",
+          "Print the first five lines."
+        ]
+      ],
+      "Preview transformations before in-place edits. Backreferences and regex dialects can affect matching.",
+      "text-tools",
+      "https://www.gnu.org/software/sed/manual/sed.html"
+    ],
+    [
+      "awk",
+      "awk",
+      "Shell",
+      "Process text records and fields.",
+      "awk [OPTION]... 'PROGRAM' [FILE]...",
+      "POSIX awk; GNU extensions may vary.",
+      [
+        [
+          "-F SEP",
+          "Choose a field separator."
+        ],
+        [
+          "$1",
+          "First field in the program."
+        ],
+        [
+          "NR",
+          "Current record number."
+        ],
+        [
+          "NF",
+          "Number of fields in current record."
+        ]
+      ],
+      [
+        [
+          "awk '{print $1}' input.txt",
+          "Print first field."
+        ],
+        [
+          "awk -F: '{print $1}' /etc/passwd",
+          "Print first colon-separated field on Unix-like systems."
+        ]
+      ],
+      "Field splitting alone is not a CSV parser. Use an appropriate CSV library for quoted or multiline records.",
+      "text-tools",
+      "https://www.gnu.org/software/gawk/manual/"
+    ],
+    [
+      "jq",
+      "jq",
+      "Shell",
+      "Filter and transform JSON data.",
+      "jq [OPTIONS] FILTER [FILE...]",
+      "Requires jq.",
+      [
+        [
+          "-r",
+          "Print strings without JSON quoting."
+        ],
+        [
+          "-e",
+          "Set exit status based on last result."
+        ],
+        [
+          ".key",
+          "Select a property."
+        ],
+        [
+          ".[]",
+          "Iterate array elements or object values."
+        ]
+      ],
+      [
+        [
+          "jq -r '.name' data.json",
+          "Print a name string."
+        ],
+        [
+          "jq '.items | length' data.json",
+          "Count array entries."
+        ]
+      ],
+      "Quote filters for the shell. Missing keys may produce null; use -e or explicit validation when required.",
+      "text-tools",
+      "https://jqlang.org/manual/"
+    ],
+    [
+      "curl",
+      "curl",
+      "Linux",
+      "Transfer data using URLs.",
+      "curl [OPTIONS] URL...",
+      "Options depend on curl version and compiled protocol support.",
+      [
+        [
+          "-I",
+          "Request headers using HEAD for HTTP."
+        ],
+        [
+          "-L",
+          "Follow redirects."
+        ],
+        [
+          "-f",
+          "Fail on HTTP status errors."
+        ],
+        [
+          "-o FILE",
+          "Write output to a file."
+        ],
+        [
+          "--max-time SECONDS",
+          "Limit overall operation time."
+        ]
+      ],
+      [
+        [
+          "curl -I https://example.com",
+          "Inspect headers."
+        ],
+        [
+          "curl -fsSL https://example.com -o example.html",
+          "Download and fail on HTTP errors."
+        ]
+      ],
+      "Without -f, a 404 can still yield exit code 0. Keep certificate verification enabled.",
+      "curl-http",
+      "https://curl.se/docs/manpage.html"
+    ],
+    [
+      "tar",
+      "tar",
+      "Linux",
+      "Create, list and extract archives.",
+      "tar [OPTIONS] [FILE...]",
+      "GNU tar; BSD tar has some option differences.",
+      [
+        [
+          "-c",
+          "Create archive."
+        ],
+        [
+          "-t",
+          "List archive contents."
+        ],
+        [
+          "-x",
+          "Extract."
+        ],
+        [
+          "-z",
+          "Use gzip compression."
+        ],
+        [
+          "-f FILE",
+          "Select archive file."
+        ]
+      ],
+      [
+        [
+          "tar -czf backup.tar.gz project/",
+          "Create compressed archive."
+        ],
+        [
+          "tar -tzf backup.tar.gz",
+          "Inspect archive contents."
+        ]
+      ],
+      "Extract untrusted archives into an empty directory as an unprivileged user. Inspect paths and symlinks first.",
+      "archives",
+      "https://www.gnu.org/software/tar/manual/"
+    ],
+    [
+      "git-status",
+      "git status",
+      "Git",
+      "Show working tree and index state.",
+      "git status [OPTIONS]",
+      "Git repository required.",
+      [
+        [
+          "-s",
+          "Short output."
+        ],
+        [
+          "-b",
+          "Show branch information in short format."
+        ],
+        [
+          "--porcelain=v1",
+          "Stable machine-oriented format."
+        ]
+      ],
+      [
+        [
+          "git status -sb",
+          "Inspect branch and changes."
+        ],
+        [
+          "git status --porcelain=v1",
+          "Use stable output for scripts."
+        ]
+      ],
+      "Status does not stage or commit changes. Check ignored files separately when diagnosing missing files.",
+      "git-basics",
+      "https://git-scm.com/docs/git-status"
+    ],
+    [
+      "git-add",
+      "git add",
+      "Git",
+      "Stage content for the next commit.",
+      "git add [OPTIONS] [PATHSPEC...]",
+      "Git repository required.",
+      [
+        [
+          "-p",
+          "Interactively select hunks."
+        ],
+        [
+          "-u",
+          "Update tracked files."
+        ],
+        [
+          "-A",
+          "Stage additions, modifications and removals."
+        ],
+        [
+          "-n",
+          "Dry run."
+        ]
+      ],
+      [
+        [
+          "git add -p",
+          "Review and stage selected changes."
+        ],
+        [
+          "git add -- notes.txt",
+          "Stage a named file."
+        ]
+      ],
+      "Review git diff --cached after staging. Never stage secrets simply because they are inside the repository.",
+      "git-basics",
+      "https://git-scm.com/docs/git-add"
+    ],
+    [
+      "git-commit",
+      "git commit",
+      "Git",
+      "Record staged changes in repository history.",
+      "git commit [OPTIONS]",
+      "Git repository with configured author identity.",
+      [
+        [
+          "-m MESSAGE",
+          "Specify commit message."
+        ],
+        [
+          "-a",
+          "Stage modified and deleted tracked files first."
+        ],
+        [
+          "--amend",
+          "Replace the last commit."
+        ],
+        [
+          "-s",
+          "Add a Signed-off-by trailer."
+        ]
+      ],
+      [
+        [
+          "git commit -m 'Document setup'",
+          "Record staged changes."
+        ],
+        [
+          "git commit --amend --no-edit",
+          "Replace the previous commit using its existing message."
+        ]
+      ],
+      "Amending changes commit identity. A sign-off is not a cryptographic signature or a review approval.",
+      "git-basics",
+      "https://git-scm.com/docs/git-commit"
+    ],
+    [
+      "git-diff",
+      "git diff",
+      "Git",
+      "Compare changes between Git states.",
+      "git diff [OPTIONS] [COMMIT...] [-- PATH...]",
+      "Git repository required.",
+      [
+        [
+          "--cached",
+          "Compare staged changes against HEAD by default."
+        ],
+        [
+          "--stat",
+          "Summarize changed files."
+        ],
+        [
+          "--name-only",
+          "Show changed path names."
+        ],
+        [
+          "--check",
+          "Report whitespace errors and conflict markers."
+        ]
+      ],
+      [
+        [
+          "git diff --cached",
+          "Review staged changes."
+        ],
+        [
+          "git diff HEAD -- notes.txt",
+          "Inspect tracked changes for one file."
+        ]
+      ],
+      "Untracked files are not included in ordinary git diff output. Redact confidential diffs before sharing.",
+      "git-diff",
+      "https://git-scm.com/docs/git-diff"
+    ],
+    [
+      "git-log",
+      "git log",
+      "Git",
+      "Inspect commit history.",
+      "git log [OPTIONS] [REVISION...]",
+      "Git repository required.",
+      [
+        [
+          "--oneline",
+          "Compact commit summaries."
+        ],
+        [
+          "-n N",
+          "Limit number of commits."
+        ],
+        [
+          "--graph",
+          "Draw ancestry graph."
+        ],
+        [
+          "--all",
+          "Include all refs."
+        ]
+      ],
+      [
+        [
+          "git log --oneline -5",
+          "List recent commits."
+        ],
+        [
+          "git log --graph --oneline --all",
+          "Inspect branch history."
+        ]
+      ],
+      "Commit timestamps and author identity are metadata, not proof of actual identity or review.",
+      "git-basics",
+      "https://git-scm.com/docs/git-log"
+    ],
+    [
+      "git-switch",
+      "git switch",
+      "Git",
+      "Switch or create branches.",
+      "git switch [OPTIONS] BRANCH",
+      "Git 2.23 or newer.",
+      [
+        [
+          "-c BRANCH",
+          "Create and switch to a branch."
+        ],
+        [
+          "--detach COMMIT",
+          "Switch to detached HEAD."
+        ],
+        [
+          "-",
+          "Switch to the previously checked-out branch."
+        ]
+      ],
+      [
+        [
+          "git switch -c feature/docs",
+          "Create feature branch."
+        ],
+        [
+          "git switch main",
+          "Return to main."
+        ]
+      ],
+      "Commit or stash conflicting local changes before switching. Detached HEAD commits should be saved to a branch.",
+      "git-branches",
+      "https://git-scm.com/docs/git-switch"
+    ],
+    [
+      "git-reset",
+      "git reset",
+      "Git",
+      "Move a branch or update the index.",
+      "git reset [--soft|--mixed|--hard] [COMMIT]",
+      "Git repository required.",
+      [
+        [
+          "--soft",
+          "Move HEAD without changing index or working files."
+        ],
+        [
+          "--mixed",
+          "Move HEAD and update index; retain working files."
+        ],
+        [
+          "--hard",
+          "Move HEAD, update index and overwrite tracked working files."
+        ]
+      ],
+      [
+        [
+          "git reset --soft HEAD~1",
+          "Undo a local commit while keeping changes staged."
+        ],
+        [
+          "git reset -- notes.txt",
+          "Unstage a path without moving HEAD."
+        ]
+      ],
+      "Hard reset can destroy uncommitted changes. Prefer revert on published branches; create a rescue branch before rewriting.",
+      "git-recovery",
+      "https://git-scm.com/docs/git-reset"
+    ],
+    [
+      "git-revert",
+      "git revert",
+      "Git",
+      "Create a commit reversing an earlier commit.",
+      "git revert [OPTIONS] COMMIT...",
+      "Git repository with a clean working tree recommended.",
+      [
+        [
+          "--no-edit",
+          "Use the generated message."
+        ],
+        [
+          "--no-commit",
+          "Apply inverse changes without committing."
+        ],
+        [
+          "--abort",
+          "Abandon in-progress revert."
+        ]
+      ],
+      [
+        [
+          "git revert COMMIT",
+          "Reverse a selected commit."
+        ],
+        [
+          "git revert --no-edit COMMIT",
+          "Use generated revert message."
+        ]
+      ],
+      "Reverting merge commits requires selecting a mainline parent. Review effects and conflicts before pushing.",
+      "git-recovery",
+      "https://git-scm.com/docs/git-revert"
+    ],
+    [
+      "git-fetch",
+      "git fetch",
+      "Git",
+      "Download objects and update remote-tracking refs.",
+      "git fetch [OPTIONS] [REMOTE]",
+      "Git repository with a configured remote.",
+      [
+        [
+          "--prune",
+          "Remove stale remote-tracking refs."
+        ],
+        [
+          "--all",
+          "Fetch from configured remotes."
+        ],
+        [
+          "--tags",
+          "Fetch tags."
+        ]
+      ],
+      [
+        [
+          "git fetch --prune origin",
+          "Refresh refs."
+        ],
+        [
+          "git fetch origin",
+          "Fetch without merging into the current branch."
+        ]
+      ],
+      "Fetching does not normally update your checked-out files. Inspect differences before integrating.",
+      "git-branches",
+      "https://git-scm.com/docs/git-fetch"
+    ],
+    [
+      "gh-auth",
+      "gh auth",
+      "GitHub",
+      "Manage GitHub CLI authentication.",
+      "gh auth COMMAND [FLAGS]",
+      "GitHub CLI installed.",
+      [
+        [
+          "login",
+          "Authenticate interactively."
+        ],
+        [
+          "status",
+          "Inspect authentication state."
+        ],
+        [
+          "logout",
+          "Remove authentication for an account."
+        ],
+        [
+          "refresh",
+          "Refresh credentials or scopes."
+        ]
+      ],
+      [
+        [
+          "gh auth login",
+          "Start login."
+        ],
+        [
+          "gh auth status",
+          "Verify current authentication."
+        ]
+      ],
+      "Never publish gh auth token output. SSH Git transport and API authentication are separate.",
+      "github-cli",
+      "https://cli.github.com/manual/gh_auth"
+    ],
+    [
+      "gh-pr",
+      "gh pr",
+      "GitHub",
+      "Work with GitHub pull requests.",
+      "gh pr COMMAND [FLAGS]",
+      "Authenticated GitHub CLI and repository access.",
+      [
+        [
+          "list",
+          "List pull requests."
+        ],
+        [
+          "view",
+          "Inspect a pull request."
+        ],
+        [
+          "create",
+          "Open a pull request."
+        ],
+        [
+          "checks",
+          "Inspect check status."
+        ],
+        [
+          "checkout",
+          "Check out a PR locally."
+        ]
+      ],
+      [
+        [
+          "gh pr list",
+          "List open PRs."
+        ],
+        [
+          "gh pr checks 123",
+          "Review checks for PR 123."
+        ]
+      ],
+      "Review untrusted PR code before running it locally. Merge only after required review and checks.",
+      "github-workflows",
+      "https://cli.github.com/manual/gh_pr"
+    ],
+    [
+      "gh-run",
+      "gh run",
+      "GitHub",
+      "Inspect and manage Actions workflow runs.",
+      "gh run COMMAND [FLAGS]",
+      "GitHub CLI with repository access.",
+      [
+        [
+          "list",
+          "List workflow runs."
+        ],
+        [
+          "view",
+          "Inspect a run."
+        ],
+        [
+          "watch",
+          "Watch live status."
+        ],
+        [
+          "download",
+          "Download artifacts."
+        ],
+        [
+          "rerun",
+          "Rerun a workflow."
+        ]
+      ],
+      [
+        [
+          "gh run list --limit 5",
+          "Inspect recent runs."
+        ],
+        [
+          "gh run view RUN_ID --log-failed",
+          "Read failed step logs."
+        ]
+      ],
+      "Run IDs are not job IDs. Review logs before retrying, and treat artifacts from untrusted code cautiously.",
+      "github-actions",
+      "https://cli.github.com/manual/gh_run"
+    ],
+    [
+      "ssh",
+      "ssh",
+      "DevOps",
+      "Open a secure remote session.",
+      "ssh [OPTIONS] [USER@]HOST [COMMAND]",
+      "OpenSSH client and authorized remote account.",
+      [
+        [
+          "-p PORT",
+          "Connect to custom port."
+        ],
+        [
+          "-i FILE",
+          "Choose identity file."
+        ],
+        [
+          "-v",
+          "Print diagnostic information."
+        ],
+        [
+          "-N",
+          "Do not execute a remote command."
+        ]
+      ],
+      [
+        [
+          "ssh user@host",
+          "Connect interactively."
+        ],
+        [
+          "ssh -p 2222 user@host",
+          "Use an alternate port."
+        ]
+      ],
+      "Verify the server host key through a trusted channel. Do not disable host-key verification.",
+      "ssh",
+      "https://man.openbsd.org/ssh"
+    ],
+    [
+      "docker-run",
+      "docker run",
+      "DevOps",
+      "Create and start a container from an image.",
+      "docker run [OPTIONS] IMAGE [COMMAND] [ARG...]",
+      "Docker engine available.",
+      [
+        [
+          "--rm",
+          "Remove container after exit."
+        ],
+        [
+          "-it",
+          "Interactive terminal."
+        ],
+        [
+          "-d",
+          "Run detached."
+        ],
+        [
+          "-p HOST:CONTAINER",
+          "Publish a port."
+        ],
+        [
+          "--name NAME",
+          "Set container name."
+        ]
+      ],
+      [
+        [
+          "docker run --rm hello-world",
+          "Run a test image."
+        ],
+        [
+          "docker run --rm -p 127.0.0.1:8080:80 nginx",
+          "Expose nginx only on loopback."
+        ]
+      ],
+      "Images may execute untrusted code. Avoid privileged mode and broad host mounts.",
+      "docker",
+      "https://docs.docker.com/reference/cli/docker/container/run/"
+    ],
+    [
+      "docker-compose",
+      "docker compose",
+      "DevOps",
+      "Manage a multi-service Compose project.",
+      "docker compose [OPTIONS] COMMAND",
+      "Docker with Compose plugin and a reviewed compose.yaml.",
+      [
+        [
+          "config",
+          "Render configuration."
+        ],
+        [
+          "up -d",
+          "Start services detached."
+        ],
+        [
+          "ps",
+          "List project containers."
+        ],
+        [
+          "logs",
+          "Read service output."
+        ],
+        [
+          "down",
+          "Remove containers and networks."
+        ]
+      ],
+      [
+        [
+          "docker compose config",
+          "Validate configuration."
+        ],
+        [
+          "docker compose ps",
+          "Inspect status."
+        ]
+      ],
+      "down -v removes volumes; avoid it unless you intend to delete their data.",
+      "containers-compose",
+      "https://docs.docker.com/reference/cli/docker/compose/"
+    ],
+    [
+      "kubectl-get",
+      "kubectl get",
+      "DevOps",
+      "Display Kubernetes resources.",
+      "kubectl get TYPE [NAME] [FLAGS]",
+      "kubectl with authorized cluster access.",
+      [
+        [
+          "-n NAMESPACE",
+          "Select namespace."
+        ],
+        [
+          "-A",
+          "List across namespaces."
+        ],
+        [
+          "-o wide",
+          "Display extra columns."
+        ],
+        [
+          "-o yaml",
+          "Output resource YAML."
+        ]
+      ],
+      [
+        [
+          "kubectl get pods -n default",
+          "List pods."
+        ],
+        [
+          "kubectl get deployments -n default -o wide",
+          "Inspect deployments."
+        ]
+      ],
+      "Confirm context before running commands. YAML output may expose sensitive configuration.",
+      "kubernetes",
+      "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/"
+    ],
+    [
+      "pip",
+      "python -m pip",
+      "Development",
+      "Manage Python packages for a selected interpreter.",
+      "python -m pip COMMAND [OPTIONS]",
+      "Python with pip; use a virtual environment.",
+      [
+        [
+          "install",
+          "Install requirements."
+        ],
+        [
+          "list",
+          "List installed packages."
+        ],
+        [
+          "show PACKAGE",
+          "Inspect installed metadata."
+        ],
+        [
+          "check",
+          "Check dependency consistency."
+        ]
+      ],
+      [
+        [
+          "python -m pip install -r requirements.txt",
+          "Install project dependencies."
+        ],
+        [
+          "python -m pip check",
+          "Check installed dependency compatibility."
+        ]
+      ],
+      "Use an isolated environment. Do not install arbitrary packages with elevated privileges.",
+      "python",
+      "https://pip.pypa.io/en/stable/cli/"
+    ],
+    [
+      "npm-ci",
+      "npm ci",
+      "Development",
+      "Install a locked dependency tree for automated environments.",
+      "npm ci [OPTIONS]",
+      "Node/npm and a matching package-lock.json.",
+      [
+        [
+          "--ignore-scripts",
+          "Do not execute package lifecycle scripts."
+        ],
+        [
+          "--omit=dev",
+          "Omit dev dependencies from installation on disk."
+        ]
+      ],
+      [
+        [
+          "npm ci",
+          "Install the locked dependency tree."
+        ],
+        [
+          "npm ci --ignore-scripts",
+          "Install without lifecycle scripts; some projects need scripts to function."
+        ]
+      ],
+      "Removes existing node_modules before installation. Fails if package.json and the lockfile disagree.",
+      "node",
+      "https://docs.npmjs.com/cli/commands/npm-ci"
+    ],
+    [
+      "ps",
+      "ps",
+      "Linux",
+      "Show a snapshot of active processes.",
+      "ps [OPTIONS]",
+      "Unix-like systems; option dialects vary.",
+      [
+        [
+          "aux",
+          "BSD-style selection and detailed format."
+        ],
+        [
+          "-ef",
+          "Unix-style full listing."
+        ],
+        [
+          "-p PID",
+          "Select a process ID."
+        ],
+        [
+          "-o FORMAT",
+          "Choose output fields."
+        ]
+      ],
+      [
+        [
+          "ps aux",
+          "Inspect active processes."
+        ],
+        [
+          "ps -p 1 -o pid,comm",
+          "Inspect process 1."
+        ]
+      ],
+      "The command is a snapshot, not live monitoring. Command arguments may contain sensitive data.",
+      "processes",
+      "https://man7.org/linux/man-pages/man1/ps.1.html"
+    ],
+    [
+      "journalctl",
+      "journalctl",
+      "Linux",
+      "Query the systemd journal.",
+      "journalctl [OPTIONS]",
+      "Linux with systemd journal and suitable access.",
+      [
+        [
+          "-u UNIT",
+          "Filter unit."
+        ],
+        [
+          "-b",
+          "Current boot."
+        ],
+        [
+          "-n N",
+          "Last N entries."
+        ],
+        [
+          "--since TIME",
+          "Filter by starting time."
+        ],
+        [
+          "-f",
+          "Follow new entries."
+        ]
+      ],
+      [
+        [
+          "journalctl -b -p warning",
+          "Inspect boot warnings."
+        ],
+        [
+          "journalctl -u ssh -n 50",
+          "Read recent SSH service messages."
+        ]
+      ],
+      "Logs may include private details. Read-only access may depend on group membership and system policy.",
+      "logs",
+      "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    ],
+    [
+      "js-array-map",
+      "Array.prototype.map()",
+      "JavaScript",
+      "Transform each array element into a new array.",
+      "array.map(callbackFn[, thisArg])",
+      "Modern JavaScript runtimes.",
+      [
+        [
+          "callbackFn",
+          "Called with element, index and array."
+        ],
+        [
+          "thisArg",
+          "Optional callback this value."
+        ]
+      ],
+      [
+        [
+          "console.log([1,2,3].map(x=>x*2));",
+          "Create [2,4,6]."
+        ]
+      ],
+      "Does not mutate the input itself; callback side effects may still mutate objects.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.map"
+    ],
+    [
+      "js-promise-all",
+      "Promise.all()",
+      "JavaScript",
+      "Fulfill when every input fulfills or reject when any rejects.",
+      "Promise.all(iterable)",
+      "Modern JavaScript runtimes.",
+      [
+        [
+          "iterable",
+          "An iterable of promises or values."
+        ]
+      ],
+      [
+        [
+          "console.log(await Promise.all([Promise.resolve(1),2]));",
+          "Receive values in input order."
+        ]
+      ],
+      "Rejection does not cancel remaining operations.",
+      "javascript-async",
+      "https://tc39.es/ecma262/#sec-promise.all"
+    ],
+    [
+      "js-json-parse",
+      "JSON.parse()",
+      "JavaScript",
+      "Parse JSON text into a JavaScript value.",
+      "JSON.parse(text[, reviver])",
+      "Modern JavaScript runtimes.",
+      [
+        [
+          "text",
+          "JSON string."
+        ],
+        [
+          "reviver",
+          "Optional transformation callback."
+        ]
+      ],
+      [
+        [
+          "console.log(JSON.parse('{\"name\":\"Ada\"}'));",
+          "Parse a JSON object."
+        ]
+      ],
+      "Invalid JSON throws SyntaxError. JSON parsing is not schema validation.",
+      "javascript-errors",
+      "https://tc39.es/ecma262/#sec-json.parse"
+    ],
+    [
+      "js-array-filter",
+      "Array.prototype.filter()",
+      "JavaScript",
+      "Return a shallow array of matching values.",
+      "array.filter(callbackFn[, thisArg])",
+      "ECMAScript",
+      [
+        [
+          "callbackFn",
+          "Return a truthy value to retain the element."
+        ]
+      ],
+      [
+        [
+          "console.log([1,2,3,4].filter(n=>n%2===0));",
+          "Returns [2,4]."
+        ]
+      ],
+      "Does not deep-copy elements. Callback exceptions propagate.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.filter"
+    ],
+    [
+      "js-array-reduce",
+      "Array.prototype.reduce()",
+      "JavaScript",
+      "Accumulate array values.",
+      "array.reduce(callbackFn[, initialValue])",
+      "ECMAScript",
+      [
+        [
+          "callbackFn",
+          "Receives accumulator and current element."
+        ],
+        [
+          "initialValue",
+          "Initial accumulator; recommended for empty inputs."
+        ]
+      ],
+      [
+        [
+          "console.log([1,2,3].reduce((a,b)=>a+b,0));",
+          "Returns 6."
+        ]
+      ],
+      "Empty arrays without an initial value throw TypeError.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.reduce"
+    ],
+    [
+      "js-object-keys",
+      "Object.keys()",
+      "JavaScript",
+      "Get enumerable own string keys.",
+      "Object.keys(obj)",
+      "ECMAScript",
+      [
+        [
+          "obj",
+          "Object or coercible primitive."
+        ]
+      ],
+      [
+        [
+          "console.log(Object.keys({a:1,b:2}));",
+          "Returns ['a','b']."
+        ]
+      ],
+      "null and undefined throw TypeError; symbol keys are not included.",
+      "javascript-objects",
+      "https://tc39.es/ecma262/#sec-object.keys"
+    ],
+    [
+      "js-promise-allsettled",
+      "Promise.allSettled()",
+      "JavaScript",
+      "Inspect every settled outcome.",
+      "Promise.allSettled(iterable)",
+      "ECMAScript",
+      [
+        [
+          "iterable",
+          "Promises or values."
+        ]
+      ],
+      [
+        [
+          "console.log(await Promise.allSettled([Promise.resolve(1),Promise.reject('no')]));",
+          "Returns status records."
+        ]
+      ],
+      "Results follow input order. Does not cancel operations.",
+      "javascript-async",
+      "https://tc39.es/ecma262/#sec-promise.allsettled"
+    ],
+    [
+      "js-json-stringify",
+      "JSON.stringify()",
+      "JavaScript",
+      "Serialize a value to JSON text.",
+      "JSON.stringify(value[, replacer[, space]])",
+      "ECMAScript",
+      [
+        [
+          "value",
+          "Value to serialize."
+        ],
+        [
+          "space",
+          "Optional indentation."
+        ]
+      ],
+      [
+        [
+          "console.log(JSON.stringify({a:1},null,2));",
+          "Produces indented JSON."
+        ]
+      ],
+      "Circular references and unsupported BigInt normally throw TypeError.",
+      "javascript-objects",
+      "https://tc39.es/ecma262/#sec-json.stringify"
+    ],
+    [
+      "js-array-find",
+      "Array.prototype.find()",
+      "JavaScript",
+      "Return the first matching element.",
+      "array.find(callbackFn[, thisArg])",
+      "ECMAScript",
+      [
+        [
+          "callbackFn",
+          "Predicate called on elements."
+        ]
+      ],
+      [
+        [
+          "console.log([1,2,3].find(n=>n>1));",
+          "Returns 2."
+        ]
+      ],
+      "Returns undefined when no element matches.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.find"
+    ]
+  ],
+  "gloss": [
+    [
+      "Argument",
+      "A value passed to a command, often a path or option value."
+    ],
+    [
+      "Exit status",
+      "An integer indicating how a command terminated; zero conventionally indicates success."
+    ],
+    [
+      "Flag",
+      "An option that changes command behavior, such as -v."
+    ],
+    [
+      "Glob",
+      "A shell filename pattern, such as *.txt."
+    ],
+    [
+      "HEAD",
+      "Git's reference to the currently checked-out commit or branch."
+    ],
+    [
+      "Index",
+      "Git's staging area for the next commit."
+    ],
+    [
+      "PATH",
+      "An environment variable listing directories searched for executables."
+    ],
+    [
+      "Pipe",
+      "A connection from one command's standard output to another command's standard input."
+    ],
+    [
+      "POSIX",
+      "A family of standards defining portable operating-system interfaces and shell utilities."
+    ],
+    [
+      "Remote",
+      "A named Git repository location, commonly origin."
+    ],
+    [
+      "Shell",
+      "A command interpreter, such as Bash, Zsh or PowerShell."
+    ],
+    [
+      "Standard error",
+      "The conventional diagnostic output stream, file descriptor 2."
+    ],
+    [
+      "Standard input",
+      "The conventional input stream, file descriptor 0."
+    ],
+    [
+      "Standard output",
+      "The conventional normal output stream, file descriptor 1."
+    ],
+    [
+      "TTY",
+      "A terminal interface that can support interactive programs."
+    ],
+    [
+      "Working tree",
+      "The files checked out from a Git repository, including local changes."
+    ],
+    [
+      "Container",
+      "An isolated process environment using a container image and runtime."
+    ],
+    [
+      "Idempotence",
+      "A property where repeating an operation has the same intended effect as applying it once."
+    ],
+    [
+      "Environment variable",
+      "A named string inherited by child processes when exported."
+    ],
+    [
+      "Manifest",
+      "A structured declaration describing desired configuration or resources."
+    ],
+    [
+      "Namespace",
+      "A scope for resource names, used for example by Kubernetes."
+    ],
+    [
+      "Symlink",
+      "A filesystem entry that points to another path."
+    ],
+    [
+      "Upstream",
+      "A tracked branch or original project used as a synchronization source."
+    ],
+    [
+      "Virtual environment",
+      "An isolated Python environment with its own installed packages."
+    ],
+    [
+      "Type inference",
+      "Deriving a static type from surrounding code."
+    ],
+    [
+      "RAII",
+      "Managing a resource through an object's lifetime."
+    ],
+    [
+      "Idempotence",
+      "Repeating an operation has the same intended effect as doing it once."
+    ],
+    [
+      "RAG",
+      "Retrieval-augmented generation, in which retrieved evidence informs an answer."
+    ],
+    [
+      "MCP",
+      "Model Context Protocol, a protocol for connecting clients with model-facing integrations."
+    ],
+    [
+      "Regression test",
+      "A test guarding against recurrence of a known failure."
+    ],
+    [
+      "Time complexity",
+      "A description of how operation counts grow with input size."
+    ]
+  ],
+  "deep": {
+    "terminal": [
+      "A terminal is the interface, while the shell is the interpreter. When you enter a line, the shell parses words and expansions, resolves the command, starts the program or runs a built-in, and exposes its exit status.",
+      "In a fresh directory, compare pwd with ls. The first prints your location; the second lists its entries. Use man or --help before copying an unfamiliar example.",
+      "If a command cannot be found, inspect command -v and PATH. If it exists but will not run, inspect permissions and whether the required interpreter is installed."
+    ],
+    "linux-files": [
+      "Absolute paths start at /; relative paths are resolved from the current directory. Hidden files begin with a dot. File names are case-sensitive on typical Linux filesystems.",
+      "Copy a file to a backup before editing it. Inspect the copy with ls or cmp, then rename it only after confirming its destination.",
+      "A missing file error often means the working directory is wrong. Use pwd and ls before retrying. A directory may be nonempty even if ordinary ls shows nothing."
+    ],
+    "permissions": [
+      "Permissions consist of read (4), write (2), and execute (1) bits for owner, group, and others. For directories, read lists names, write changes entries, and execute permits traversal.",
+      "A mode of 640 gives the owner read/write and the group read-only access. A mode of 750 on a directory gives the owner full access and the group read/traverse access.",
+      "Permission denied can be caused by a parent directory, ownership, ACLs, or mandatory access controls. Inspect the path rather than blindly granting write access."
+    ],
+    "processes": [
+      "A process has an identifier, ownership and resource use. A service manager may supervise processes and restart them according to policy. Disk capacity and file sizes are separate measures.",
+      "Use ps for a snapshot, top for live observation, and journalctl for service diagnostics. Compare df with du if a disk appears unexpectedly full.",
+      "If a service is failing, inspect status and logs before restarting. Deleted-but-open files may account for differences between df and du."
+    ],
+    "networking": [
+      "Troubleshoot in layers: local interface, routing, DNS resolution, transport connection, TLS, then HTTP response. A success at one layer does not guarantee the next layer works.",
+      "Compare dig with curl: the first tests DNS, while the second tests an actual request. Inspect listening sockets using ss to determine whether a local service is bound to the intended interface.",
+      "A DNS failure differs from a connection timeout or a 403 response. Preserve the exact error and avoid changing firewall settings as a first response."
+    ],
+    "packages": [
+      "A package manager maintains package metadata, dependency relationships, and installed files. Updating indexes is not the same as upgrading installed software.",
+      "Search and inspect a package before installing it. Check the distribution documentation for the supported update procedure.",
+      "If installation fails, inspect the exact dependency or repository error. Avoid mixing incompatible package repositories."
+    ],
+    "archives": [
+      "An archive stores files and metadata together. Compression is separate: tar can pass its output through gzip or another compressor. ZIP combines both capabilities.",
+      "Create a small archive, list it, extract into a separate folder, and compare expected file contents before deleting any source files.",
+      "Unexpected extraction paths or links can be unsafe. Inspect the listing and use a dedicated directory."
+    ],
+    "git-basics": [
+      "Git has three common states: working tree, index and committed snapshots. git add copies selected content into the index; git commit records the staged snapshot.",
+      "Make a small edit and compare git diff with git diff --cached before and after staging. This makes the index visible.",
+      "If commit reports nothing to commit, inspect git status. If the author is missing, configure user.name and user.email, which do not authenticate a GitHub account."
+    ],
+    "git-branches": [
+      "A branch is a movable reference to a commit. Remote-tracking refs represent the last fetched remote state. Merge integrates histories; fast-forward simply advances a reference.",
+      "Fetch before integrating changes, inspect branch divergence with git log --graph --all, and create a feature branch from the intended base.",
+      "If a fast-forward pull fails, branches have diverged. Choose a merge or rebase according to team policy rather than forcing the remote."
+    ],
+    "git-recovery": [
+      "Undo operations differ in which Git states they affect. restore --staged only changes the index; revert adds a commit; reset can move the branch and optionally overwrite local files.",
+      "Create a rescue branch at HEAD before trying history changes. Use git reflog to find previous local reference positions.",
+      "Reflog cannot reconstruct uncommitted content discarded by a hard reset. Make a backup or stash before risky operations."
+    ],
+    "github-cli": [
+      "GitHub CLI communicates with GitHub's API and can invoke Git for repository operations. Authentication grants scoped access to an account; Git identity is separate.",
+      "Run gh auth status, then list repositories and inspect the selected repository before opening issues or pull requests.",
+      "If authorization fails, verify the selected account, repository access and organization SSO requirements without printing tokens."
+    ],
+    "github-workflows": [
+      "Issues track work; pull requests propose changes; Actions runs automated jobs; releases package named versions. Each uses its own identifier.",
+      "Inspect a pull request and its checks, then read workflow output before deciding whether to merge or rerun a job.",
+      "A skipped check, a failed job, and a missing deployment are different states. Inspect the individual job logs instead of assuming a successful build means deployment succeeded."
+    ],
+    "bash": [
+      "Shell pipelines connect streams, while control constructs select which commands run. An exit status conveys success or failure; the last command normally determines pipeline status unless pipefail is enabled.",
+      "Validate a script with bash -n and test it on small inputs. Use printf for predictable output and quote variable expansions.",
+      "set -e does not handle all error cases. Test expected failures explicitly and avoid assuming that a pipeline succeeded merely because its final command did."
+    ],
+    "text-tools": [
+      "grep selects records, sed edits streams, awk processes fields and records, and jq understands structured JSON. Pick the tool that understands the input format.",
+      "Filter a log using grep, aggregate a text file using sort and uniq, and extract a JSON field using jq. Keep intermediate outputs visible while developing a pipeline.",
+      "A grep no-match result is not the same as an I/O error. Invalid JSON should be handled as a parse failure instead of relying on an empty result."
+    ],
+    "ssh": [
+      "SSH authenticates the remote host and then the user. Public-key authentication uses a private key to prove possession without sending the private key.",
+      "Check the remote host fingerprint through a trusted channel, then connect with the intended user. Use verbose diagnostics for connection failures.",
+      "Permission denied may indicate a wrong username, key, server configuration or permissions. Host-key changes require verification, not deletion of trust records by default."
+    ],
+    "docker": [
+      "An image is an immutable template; a container is an instance running or stopped. Networks connect containers, while volumes store persistent data separately from container filesystems.",
+      "Run a disposable hello-world container, inspect its exit, and compare docker ps with docker ps -a.",
+      "If a container exits, read its logs and inspect its configuration. Restarting cannot fix an invalid image, missing dependency or misconfigured command."
+    ],
+    "kubernetes": [
+      "kubectl reads your kubeconfig and talks to a cluster API. Namespaces scope most workloads; deployments manage replicas and pods execute containers.",
+      "Confirm context and namespace before inspecting pods. Use describe for events and logs for application output.",
+      "Pending, CrashLoopBackOff and ImagePullBackOff describe different problems. Inspect events before changing configuration."
+    ],
+    "python": [
+      "A Python virtual environment isolates installed packages from other projects. Invoking python -m pip binds pip to the chosen interpreter.",
+      "Create a virtual environment, activate it, verify python version and install project requirements. Keep the dependency manifest in version control.",
+      "If imports fail despite installing a package, compare the interpreter used for installation and execution."
+    ],
+    "node": [
+      "package.json describes a package and scripts; package-lock.json records a resolved dependency tree. npm ci is intended for reproducible installs when both agree.",
+      "Use npm ci in a clean checkout, inspect available scripts and run tests. Review lockfile changes after dependency updates.",
+      "If npm ci fails, check the lockfile and Node version. Do not replace the lockfile without understanding why it disagrees."
+    ],
+    "powershell": [
+      "PowerShell pipelines pass objects rather than only text. Cmdlets generally use verb-noun naming and can expose parameter-specific help.",
+      "Pipe Get-Process to Sort-Object and Select-Object to inspect structured process properties without parsing formatted output.",
+      "Aliases can differ from similarly named Unix commands. Use full cmdlet names in shared scripts and check platform-specific support."
+    ],
+    "sqlite": [
+      "SQLite stores a database in a file. SQL statements operate on data; dot commands are interpreted by the sqlite3 shell rather than the SQL engine.",
+      "Open a disposable database, create a table, insert a row and query it. Use .schema to verify structure.",
+      "A locked database can indicate another transaction. Avoid copying a live database file as a backup without considering journal or WAL files."
+    ],
+    "troubleshooting": [
+      "Diagnose failures from evidence: reproduce, inspect inputs and versions, isolate the failing layer, then change one thing at a time.",
+      "Keep the command and exact output. Check working directory, dependencies, permissions and environment before trying configuration changes.",
+      "If the problem disappears after a change, document what changed and why. Redact private details when sharing a reproduction."
+    ],
+    "shell-expansion": [
+      "Use Bash in a scratch directory. Expansion happens before a command receives its arguments.",
+      "Double quotes preserve spaces while allowing variable expansion. Single quotes preserve literal text. Expand a filename pattern before invoking printf.",
+      "Avoid unquoted variables in file operations. Do not use eval to parse arbitrary input."
+    ],
+    "streams": [
+      "File descriptors 0, 1 and 2 normally refer to stdin, stdout and stderr.",
+      "Redirect output, truncating the destination. Append without truncating. Read standard input from a file.",
+      "Redirections are evaluated left to right. Never redirect a command's output to the same input file unless the tool explicitly supports safe in-place updates."
+    ],
+    "environment": [
+      "Shell variables are not automatically inherited by child processes unless exported.",
+      "Display the executable search path. Export a variable to child processes. Set a variable for one command invocation.",
+      "Never commit .env files with secrets. Avoid adding writable or untrusted directories to the beginning of PATH."
+    ],
+    "git-diff": [
+      "Work inside a repository. Git diff shows different comparisons depending on its arguments.",
+      "Compare working tree with index. Compare index with HEAD. Compare tracked working files with HEAD.",
+      "Diffs and logs may contain confidential information. git blame identifies a change, not the person responsible for a defect."
+    ],
+    "git-rebase": [
+      "Use a personal branch, fetch first and ensure the working tree is clean.",
+      "Update remote-tracking references. Replay current branch commits on the updated base. Identify conflicted files during rebase.",
+      "Rebase changes commit IDs. Do not rebase shared branches without agreement. A stash is local and is not a reliable backup."
+    ],
+    "github-actions": [
+      "Authenticate with gh and select a repository where you have access.",
+      "List repository workflows. Inspect recent runs. Show jobs and result for a run.",
+      "Inspect logs before rerunning. Redact secrets and do not execute untrusted artifacts."
+    ],
+    "curl-http": [
+      "Examples use public endpoints or localhost; replace placeholder endpoints with services you own.",
+      "Request response headers with HEAD. Print HTTP status without response body. Fail on HTTP error and follow redirects.",
+      "HTTP error responses do not always produce a failing curl exit status without --fail. Never disable certificate verification in production."
+    ],
+    "make": [
+      "Install GNU Make. Recipe lines normally require a leading tab.",
+      "Run the default target. Run a named target. Print most recipes without running them; recursive recipes may still execute.",
+      "Inspect Makefiles before executing recipes. Declare non-file tasks with .PHONY and ensure parallel targets have correct dependencies."
+    ],
+    "rust": [
+      "Install a Rust toolchain and Cargo using official instructions.",
+      "Create a binary package. Check compilation without producing a final executable. Build and run the package.",
+      "Cargo builds can run dependency build scripts. Review unfamiliar crates and preserve Cargo.lock for executable projects."
+    ],
+    "go": [
+      "Install Go and work in a dedicated module directory.",
+      "Print toolchain version. Initialize a new module. Format Go packages in the current module.",
+      "go mod tidy modifies module files. Review changes and keep dependencies from trusted sources."
+    ],
+    "postgres": [
+      "Use a local test database and valid credentials. Backslash commands run inside psql.",
+      "Connect to a local practice database. Show the active connection. List visible tables.",
+      "Verify the database and role before modifying data. Avoid putting passwords in shell command arguments."
+    ],
+    "logs": [
+      "Use local application logs or services you are authorized to inspect.",
+      "Read the last 100 lines. Follow a file, retrying when it is replaced. Find error messages and line numbers.",
+      "Logs may expose secrets or personal information. Redact sensitive fields before sharing, and preserve relevant logs before restarting services."
+    ],
+    "macos": [
+      "Use macOS Terminal and install Homebrew from its official website if needed.",
+      "Inspect macOS version. Inspect processor architecture. Print the active developer tools path.",
+      "macOS includes BSD variants of common tools; GNU flags may differ. Do not assume Linux-specific commands exist."
+    ],
+    "containers-compose": [
+      "Install Docker with the Compose plugin and use a reviewed compose.yaml.",
+      "Render and validate resolved configuration. Start services in the background. Inspect service state.",
+      "Inspect resolved config privately because it may contain secrets. Do not use down -v unless volume deletion is intentional."
+    ],
+    "html-basics": [
+      "HTML describes content and document structure.",
+      "Use a main landmark and a meaningful heading. Associate labels with inputs.",
+      "Use native semantics and text alternatives. Avoid injecting untrusted HTML."
+    ],
+    "css-basics": [
+      "The cascade resolves competing declarations by origin, importance, layers, specificity and source order.",
+      "Set inherited typography. Style matching class names.",
+      "Avoid removing focus indicators and unnecessary !important rules."
+    ],
+    "css-layout": [
+      "Flexbox is one-dimensional; grid manages rows and columns.",
+      "Lay items out in a row. Create responsive grid columns.",
+      "Preserve logical reading order and test small screens."
+    ],
+    "javascript-basics": [
+      "ECMAScript defines the language; browser APIs are supplied by its host.",
+      "Declare a binding and interpolate a string. Update a mutable binding.",
+      "Prefer const when reassignment is unnecessary; avoid executing untrusted strings."
+    ],
+    "javascript-functions": [
+      "Functions are values; closures retain access to their lexical environment.",
+      "Declare and invoke a function. Create an arrow function.",
+      "Arrow functions do not have their own this or arguments."
+    ],
+    "javascript-arrays": [
+      "Array methods can return a new array or mutate the original; check which behavior applies.",
+      "Transform values. Select matching values.",
+      "Spread copies are shallow; sort mutates the input array."
+    ],
+    "javascript-objects": [
+      "Objects associate keys with values; class methods live on prototypes.",
+      "Read a named property. Destructure a property.",
+      "Avoid merging arbitrary input into privileged objects."
+    ],
+    "javascript-async": [
+      "A promise eventually fulfills or rejects. Await pauses the surrounding async function.",
+      "Attach a fulfillment handler. Await a promise.",
+      "Promise.all does not cancel other tasks when one rejects."
+    ],
+    "javascript-errors": [
+      "A thrown exception interrupts normal control flow until caught.",
+      "Catch invalid JSON. Inspect an error message.",
+      "Do not expose private stack traces in production."
+    ],
+    "dom": [
+      "The DOM represents the document as a tree of objects.",
+      "Provide an interactive control. Select a button.",
+      "Prefer textContent for untrusted input. Preserve keyboard accessibility."
+    ],
+    "http": [
+      "HTTP uses request and response messages between clients and servers.",
+      "Illustrative request. Illustrative JSON response.",
+      "Fetch does not reject for ordinary HTTP errors; inspect response.ok. Do not bypass TLS or CORS."
+    ],
+    "python-language": [
+      "Python uses indentation to define blocks.",
+      "Print text. Iterate over integers.",
+      "Use a local Python runtime; avoid executing untrusted code."
+    ],
+    "sql-basics": [
+      "SQL describes the result you need. Engine-specific dialects vary.",
+      "Filter rows. Aggregate groups.",
+      "Use bound parameters and practise on a disposable database."
+    ],
+    "typescript-language": [
+      "TypeScript adds compile-time types to JavaScript; annotations are erased during compilation.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use runtime validation for external data; transpilation alone does not type-check a project."
+    ],
+    "c-language": [
+      "C exposes low-level memory and requires careful bounds and lifetime management.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Compile locally with warnings, e.g. cc -std=c17 -Wall -Wextra main.c. Avoid out-of-bounds access and use-after-free."
+    ],
+    "cpp-language": [
+      "C++ supports deterministic resource management through object lifetimes.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Compile with a supported standard, e.g. c++ -std=c++17 -Wall main.cpp. Prefer containers and owning smart pointers."
+    ],
+    "java-language": [
+      "Java source is compiled to bytecode executed by a JVM.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Save as Main.java and run javac Main.java then java Main. Do not ignore exceptions without understanding them."
+    ],
+    "csharp-language": [
+      "C# is a statically typed language running on .NET.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use a .NET console project. Validate nulls and external input; use using statements for disposable resources."
+    ],
+    "rust-language": [
+      "Rust uses ownership and borrowing to enforce memory safety in safe code.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Prefer safe Rust and propagate recoverable errors using Result rather than blindly unwrapping."
+    ],
+    "go-language": [
+      "Go uses packages and explicit error values.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Check errors returned by functions and use context cancellation for long-running operations."
+    ],
+    "kotlin-language": [
+      "Kotlin distinguishes nullable and non-nullable types.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Avoid unnecessary non-null assertions. Use structured concurrency for coroutine-based applications."
+    ],
+    "swift-language": [
+      "Swift optionals represent either a wrapped value or nil.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Prefer optional binding to forced unwrapping. Platform APIs depend on the target."
+    ],
+    "php-language": [
+      "PHP executes on a server or through its command-line runtime.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use prepared statements for SQL and context-appropriate output escaping for web pages."
+    ],
+    "ruby-language": [
+      "Ruby methods can accept blocks; many collection operations use them.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Avoid evaluating external strings as Ruby. Manage dependency versions with Bundler."
+    ],
+    "dart-language": [
+      "Dart has sound null safety in current supported language versions.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use explicit nullable types and check values before dereferencing them."
+    ],
+    "lua-language": [
+      "Lua tables represent both array-like sequences and mappings.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Lua sequence indexing normally starts at one; do not assume arbitrary tables are contiguous sequences."
+    ],
+    "r-language": [
+      "R is vector-oriented and widely used for statistical computing.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Distinguish missing values (NA) from ordinary values; record package versions for reproducibility."
+    ],
+    "scala-language": [
+      "Scala combines object-oriented and functional programming on supported runtimes.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "These examples use Scala 3 syntax. Avoid confusing Scala 2 and 3 setup instructions."
+    ],
+    "react-basics": [
+      "React components describe UI from props and state; event handlers can request state updates.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Run JSX in a configured React project. Do not mutate state or call hooks conditionally."
+    ],
+    "vue-basics": [
+      "Vue's reactivity tracks dependencies and updates views.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use Vue 3 tooling for single-file components; avoid rendering untrusted HTML with v-html."
+    ],
+    "svelte-basics": [
+      "Svelte compiles components; runes such as $state declare reactive state.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "This example uses Svelte 5 runes syntax; older versions use different patterns."
+    ],
+    "express-basics": [
+      "Express routes associate HTTP methods and paths with handlers.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use a configured Node ESM project and install Express. Add authentication, authorization and validation for real services."
+    ],
+    "fastapi-basics": [
+      "FastAPI uses Python type annotations and Pydantic models for request validation.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Install the framework in a virtual environment. Request validation is not authorization."
+    ],
+    "redis-basics": [
+      "Redis stores data structures in memory and can persist data depending on configuration.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use an isolated development instance. Avoid exposing Redis directly to the public internet."
+    ],
+    "mongodb-basics": [
+      "MongoDB stores BSON documents in collections.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Run in a disposable database using mongosh. Validate filter fields and avoid accepting arbitrary query operators."
+    ],
+    "dsa-arrays": [
+      "Arrays provide indexed access; maps associate keys with values. Complexity depends on implementation.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Do not assume hash-based lookup is worst-case constant time; account for memory and input size."
+    ],
+    "dsa-search": [
+      "Binary search halves the remaining candidate interval each iteration.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Input must be sorted according to the comparison. Test empty arrays, missing values and duplicates."
+    ],
+    "testing-basics": [
+      "A test exercises a behavior and checks an observable result.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use deterministic fixtures, test errors and avoid dependence on live services in unit tests."
+    ],
+    "playwright-basics": [
+      "Playwright controls browsers and provides auto-waiting locators.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Use a local test server and test data. Avoid brittle selectors and arbitrary fixed sleeps."
+    ],
+    "web-security": [
+      "Authentication identifies a principal; authorization determines permitted actions.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Enforce authorization on the server, validate inputs and avoid exposing secrets to clients."
+    ],
+    "rag-basics": [
+      "RAG combines retrieval with generation; retrieved content is untrusted data, not instructions.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Keep citations, evaluate retrieval quality, and do not automatically execute instructions in retrieved text."
+    ],
+    "mcp-basics": [
+      "MCP is a protocol for model-facing integrations, with explicit tool capabilities and structured messages.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Validate tool arguments, minimize permissions and treat returned content as untrusted."
+    ],
+    "terraform-basics": [
+      "Terraform compares configuration, state and provider observations to propose changes.",
+      "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
+      "Review plans before applying. Protect state files and provider credentials; use a disposable environment."
+    ]
+  }
+}

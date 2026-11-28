@@ -1149,6 +1149,270 @@
       ],
       2,
       "Types are erased; runtime validation is separate."
+    ],
+    [
+      "frontend",
+      "What should an input label provide?",
+      [
+        "Accessible name",
+        "A CSS reset",
+        "A database index"
+      ],
+      0,
+      "A label associates text with a form input."
+    ],
+    [
+      "frontend",
+      "What does CSS box-sizing: border-box include?",
+      [
+        "Padding and border in the declared dimensions",
+        "Margin in width",
+        "Only content"
+      ],
+      0,
+      "Border-box includes padding and border."
+    ],
+    [
+      "backend",
+      "Which HTTP status means too many requests?",
+      [
+        "201",
+        "429",
+        "304"
+      ],
+      1,
+      "429 indicates rate limiting."
+    ],
+    [
+      "backend",
+      "What is a database transaction?",
+      [
+        "A group of changes treated as a unit",
+        "A CSS animation",
+        "A Git branch"
+      ],
+      0,
+      "Transactions provide atomic grouping of operations."
+    ],
+    [
+      "javascript",
+      "What does Array.prototype.sort do?",
+      [
+        "Returns a deep copy",
+        "Mutates its array",
+        "Removes duplicates"
+      ],
+      1,
+      "sort sorts the array in place."
+    ],
+    [
+      "javascript",
+      "Which statement handles an exception?",
+      [
+        "try/catch",
+        "import",
+        "switch only"
+      ],
+      0,
+      "try/catch handles thrown exceptions."
+    ],
+    [
+      "javascript",
+      "What does Object.keys include?",
+      [
+        "All inherited keys",
+        "Only symbols",
+        "Own enumerable string keys"
+      ],
+      2,
+      "Object.keys excludes symbols and inherited properties."
+    ],
+    [
+      "python",
+      "Why use with when opening a file?",
+      [
+        "To manage cleanup",
+        "To make all reads asynchronous",
+        "To encrypt files"
+      ],
+      0,
+      "A context manager handles cleanup on exit."
+    ],
+    [
+      "python",
+      "What does a virtual environment isolate?",
+      [
+        "Project packages",
+        "CPU cores",
+        "Browser cookies"
+      ],
+      0,
+      "It isolates Python packages and environment tooling."
+    ],
+    [
+      "git",
+      "What does git diff --staged show?",
+      [
+        "Changes staged for commit",
+        "Remote account passwords",
+        "Every ignored file"
+      ],
+      0,
+      "It compares the index with HEAD."
+    ],
+    [
+      "git",
+      "What does git fetch update?",
+      [
+        "Remote-tracking references and objects",
+        "Only the working tree",
+        "The GitHub username"
+      ],
+      0,
+      "Fetch retrieves objects and updates references without merging."
+    ],
+    [
+      "docker",
+      "What should a container use to preserve application data?",
+      [
+        "A writable image layer only",
+        "A suitable volume or bind mount",
+        "A new process ID"
+      ],
+      1,
+      "Volumes provide persistence beyond a container's lifetime."
+    ],
+    [
+      "kubernetes",
+      "What is a Kubernetes Service used for?",
+      [
+        "Stable access to a set of endpoints",
+        "Compiling JavaScript",
+        "Deleting Git history"
+      ],
+      0,
+      "Services provide stable network access."
+    ],
+    [
+      "devops",
+      "Why pin dependency versions?",
+      [
+        "To improve reproducibility",
+        "To disable all security updates",
+        "To remove tests"
+      ],
+      0,
+      "Pins help reproduce builds; updates still need review."
+    ],
+    [
+      "sql",
+      "What does LEFT JOIN preserve?",
+      [
+        "All left rows",
+        "Only unmatched right rows",
+        "No unmatched rows"
+      ],
+      0,
+      "Left joins retain unmatched left rows with nulls on the right."
+    ],
+    [
+      "sql",
+      "Why use a unique constraint?",
+      [
+        "To enforce distinct values or key combinations",
+        "To encrypt data",
+        "To optimize all queries"
+      ],
+      0,
+      "A uniqueness constraint enforces a data invariant."
+    ],
+    [
+      "security",
+      "What is the purpose of authorization?",
+      [
+        "Determine permitted actions",
+        "Verify only email syntax",
+        "Compress logs"
+      ],
+      0,
+      "Authorization checks whether a principal may perform an action."
+    ],
+    [
+      "security",
+      "Which should be kept out of public client bundles?",
+      [
+        "Public styles",
+        "Server secret keys",
+        "A public logo"
+      ],
+      1,
+      "Server secret keys must remain server-side."
+    ],
+    [
+      "system-design",
+      "Why add a cache expiration?",
+      [
+        "To bound staleness",
+        "To remove all memory usage",
+        "To guarantee perfect consistency"
+      ],
+      0,
+      "Expiry helps limit stale data, but is not a complete invalidation strategy."
+    ],
+    [
+      "typescript",
+      "What is narrowing?",
+      [
+        "Refining a type using checks",
+        "Compressing a bundle",
+        "Changing an HTTP status"
+      ],
+      0,
+      "Narrowing refines inferred types in control flow."
+    ],
+    [
+      "qa",
+      "What makes a bug report reproducible?",
+      [
+        "Expected and actual results with steps",
+        "Only a subjective rating",
+        "A deleted screenshot"
+      ],
+      0,
+      "Clear steps and evidence support reproduction."
+    ],
+    [
+      "data-analyst",
+      "What should be checked before calculating an average?",
+      [
+        "Missing values and units",
+        "Only chart colors",
+        "Git author name"
+      ],
+      0,
+      "Missing values and inconsistent units affect interpretation."
+    ],
+    [
+      "ai-engineer",
+      "Why treat retrieved documents as untrusted?",
+      [
+        "They may contain malicious or inaccurate instructions",
+        "They always contain correct instructions",
+        "They eliminate evaluations"
+      ],
+      0,
+      "External content is data, not authority."
+    ],
+    [
+      "api-practices",
+      "What is an idempotent operation?",
+      [
+        "Repeated calls have the same intended effect",
+        "It always returns identical bytes",
+        "It is always read-only"
+      ],
+      0,
+      "Idempotence concerns intended effect, not response equality."
     ]
   ]
 }

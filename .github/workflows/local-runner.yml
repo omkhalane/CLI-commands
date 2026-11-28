@@ -1,0 +1,37 @@
+name: Local runner verification
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/run-local.mjs','.github/workflows/local-runner.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: docker pull python:3.13-slim
+      - run: docker pull gcc:14
+      - name: Verify Python input and C compilation
+        run: |
+          printf 'print(int(input())*2)\n' > /tmp/ad.py
+          printf '21\n' > /tmp/ad.in
+          test "$(node scripts/run-local.mjs python /tmp/ad.py /tmp/ad.in)" = 42
+          printf '#include <stdio.h>\nint main(void){puts("ok");return 0;}\n' > /tmp/ad.c
+          test "$(node scripts/run-local.mjs c /tmp/ad.c)" = ok
+      - name: Verify network isolation and output bound
+        run: |
+          printf 'import socket\ntry:\n socket.create_connection(("1.1.1.1",443),timeout=2)\nexcept OSError:\n print("blocked")\n' >/tmp/ad-net.py
+          test "$(node scripts/run-local.mjs python /tmp/ad-net.py)" = blocked
+          printf 'print("x"*40000)\n' >/tmp/ad-output.py
+          set +e
+          node scripts/run-local.mjs python /tmp/ad-output.py >/tmp/ad-output.txt
+          rc=$?
+          set -e
+          test "$rc" = 124
+          test "$(wc -c </tmp/ad-output.txt)" -le 32768
