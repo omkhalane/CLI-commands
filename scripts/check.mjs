@@ -1,3 +1,4 @@
+import './assistant-data-test.mjs';
 import './advanced-engines-test.mjs';
 import './module-project-test.mjs';
 import './platform-next-test.mjs';

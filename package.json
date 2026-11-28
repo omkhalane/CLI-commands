@@ -6,7 +6,8 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "test": "node scripts/build.mjs && node scripts/check.mjs && node scripts/edge-test.mjs",
-    "audit": "node scripts/site-audit.mjs"
+    "audit": "node scripts/site-audit.mjs",
+    "assistant": "node scripts/assistant-server.mjs"
   },
   "dependencies": {
     "@mdn/browser-compat-data": "8.1.10",
