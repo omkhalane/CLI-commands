@@ -1,0 +1,25 @@
+{
+  "name": "autodocs-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs && node scripts/edge-test.mjs",
+    "audit": "node scripts/site-audit.mjs"
+  },
+  "dependencies": {
+    "@mdn/browser-compat-data": "8.1.10",
+    "markdown-it": "14.1.0",
+    "yaml": "2.8.1",
+    "jszip": "3.10.1",
+    "highlight.js": "11.11.1",
+    "katex": "0.16.22",
+    "markdown-it-footnote": "4.0.0",
+    "codemirror": "5.65.16"
+  },
+  "devDependencies": {
+    "playwright": "1.51.1",
+    "@axe-core/playwright": "4.10.2"
+  }
+}

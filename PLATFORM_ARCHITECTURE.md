@@ -19,3 +19,5 @@ Shared UI tokens and behavior live in src/core.css and src/core.js; legacy pages
 ## Optional remote services
 
 The edge/ adapter provides protected REST and stateless MCP retrieval when deployed separately. See edge/README.md. The existing optional Supabase account/backup/team migration remains unchanged and unprovisioned. No secret or provider account is created automatically.
+
+Additional engine notes: CONTENT_MIGRATION.md, HYBRID_RETRIEVAL.md, WORKSPACE_EDITOR.md, LEARNING_ENGINE.md. Use npm install to install declared dependencies. Site audit emits reports/site-audit.json; dependency audit is a separate workflow. The secret check is a limited tracked-file scan, not a substitute for full repository-history scanning.
