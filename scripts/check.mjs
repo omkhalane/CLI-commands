@@ -1,3 +1,4 @@
+import './advanced-engines-test.mjs';
 import './module-project-test.mjs';
 import './platform-next-test.mjs';
 import './learning-contracts-test.mjs';
