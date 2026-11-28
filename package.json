@@ -19,7 +19,7 @@
     "codemirror": "5.65.16"
   },
   "devDependencies": {
-    "playwright": "1.51.1",
+    "playwright": "1.65.1",
     "@axe-core/playwright": "4.10.2"
   }
 }
