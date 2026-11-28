@@ -1,3 +1,4 @@
+import './module-project-test.mjs';
 import './platform-next-test.mjs';
 import './learning-contracts-test.mjs';
 import './source-adapter-test.mjs';
