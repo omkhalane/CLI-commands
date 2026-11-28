@@ -25,7 +25,7 @@ jobs:
           name: site-audit
           path: reports/site-audit.json
       - run: node scripts/edge-test.mjs
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.65.1-ubuntu24-chromium-firefox-webkit
