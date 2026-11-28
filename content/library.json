@@ -2778,6 +2778,730 @@
       ],
       "Review plans before applying. Protect state files and provider credentials; use a disposable environment.",
       "https://developer.hashicorp.com/terraform/docs"
+    ],
+    [
+      "angular-basics",
+      "Angular component fundamentals",
+      "Frameworks",
+      "Beginner",
+      "Create components and bind events using Angular templates.",
+      "Angular applications compose components and use dependency injection. The following is a standalone component example.",
+      [
+        [
+          "import {Component} from '@angular/core';\n@Component({selector:'app-root',standalone:true,template:'<button (click)=\"count=count+1\">{{count}}</button>'})\nexport class AppComponent {count=0;}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import {Component} from '@angular/core';",
+        "@Component({selector:'app-root',standalone:true,template:'<button (click)=\"count=count+1\">{{count}}</button>'})",
+        "export class AppComponent {count=0;}"
+      ],
+      "Use an Angular CLI project; configure its bootstrap and template tooling. Do not bypass template sanitization.",
+      "https://angular.dev/tutorials"
+    ],
+    [
+      "nextjs-basics",
+      "Next.js routing fundamentals",
+      "Frameworks",
+      "Intermediate",
+      "Understand app routes and server/client boundaries.",
+      "The App Router uses filesystem conventions. A page is exported from a page file.",
+      [
+        [
+          "export default function Page(){return <main><h1>Hello</h1></main>;}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "export default function Page(){return <main><h1>Hello</h1></main>;}"
+      ],
+      "Use a configured Next.js project and put the page in app/page.tsx. Do not expose server secrets to client components.",
+      "https://nextjs.org/docs/app"
+    ],
+    [
+      "django-basics",
+      "Django views and URLs",
+      "Frameworks",
+      "Intermediate",
+      "Connect views with URL patterns.",
+      "A Django view accepts a request and returns a response. URL configuration maps paths to views.",
+      [
+        [
+          "from django.http import JsonResponse\nfrom django.urls import path\ndef health(request):\n    return JsonResponse({'ok': True})\nurlpatterns=[path('health/',health)]",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "from django.http import JsonResponse",
+        "from django.urls import path",
+        "def health(request):",
+        "    return JsonResponse({'ok': True})",
+        "urlpatterns=[path('health/',health)]"
+      ],
+      "Use a configured Django project. Keep DEBUG disabled in production and configure allowed hosts, CSRF and secret settings.",
+      "https://docs.djangoproject.com/en/stable/"
+    ],
+    [
+      "flask-basics",
+      "Flask routes and responses",
+      "Frameworks",
+      "Beginner",
+      "Create a minimal Python HTTP application.",
+      "Flask maps decorated functions to routes; dictionaries can be returned as JSON.",
+      [
+        [
+          "from flask import Flask\napp=Flask(__name__)\n@app.get('/health')\ndef health():\n    return {'ok': True}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "from flask import Flask",
+        "app=Flask(__name__)",
+        "@app.get('/health')",
+        "def health():",
+        "    return {'ok': True}"
+      ],
+      "Run in a virtual environment. The built-in development server is not intended for production.",
+      "https://flask.palletsprojects.com/"
+    ],
+    [
+      "spring-boot",
+      "Spring Boot REST foundations",
+      "Frameworks",
+      "Intermediate",
+      "Define a controller in a configured Spring Boot project.",
+      "Spring MVC maps annotated controller methods to HTTP endpoints.",
+      [
+        [
+          "import org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\nclass HealthController {\n  @GetMapping(\"/health\") public String health(){return \"ok\";}\n}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import org.springframework.web.bind.annotation.GetMapping;",
+        "import org.springframework.web.bind.annotation.RestController;",
+        "@RestController",
+        "class HealthController {",
+        "  @GetMapping(\"/health\") public String health(){return \"ok\";}",
+        "}"
+      ],
+      "Include Spring Web in the project, configure the application class and protect non-public endpoints.",
+      "https://spring.io/guides/gs/rest-service"
+    ],
+    [
+      "astro-basics",
+      "Astro static pages",
+      "Frameworks",
+      "Beginner",
+      "Build a page with server-rendered markup.",
+      "Astro component frontmatter runs during rendering; ordinary markup does not need client JavaScript.",
+      [
+        [
+          "---\nconst title = 'AutoDocs';\n---\n<h1>{title}</h1>",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "---",
+        "const title = 'AutoDocs';",
+        "---",
+        "<h1>{title}</h1>"
+      ],
+      "Create a configured Astro project and save as src/pages/index.astro. Add client scripts only where necessary.",
+      "https://docs.astro.build/"
+    ],
+    [
+      "flutter-basics",
+      "Flutter widget fundamentals",
+      "Mobile",
+      "Beginner",
+      "Compose a basic Flutter interface.",
+      "Flutter widgets describe an interface; the framework manages rendering and state updates.",
+      [
+        [
+          "import 'package:flutter/material.dart';\nvoid main()=>runApp(const MaterialApp(home:Scaffold(body:Center(child:Text('Hello')))));",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import 'package:flutter/material.dart';",
+        "void main()=>runApp(const MaterialApp(home:Scaffold(body:Center(child:Text('Hello')))));"
+      ],
+      "Run in a configured Flutter project on an emulator or device. Use accessible labels for interactive controls.",
+      "https://docs.flutter.dev/"
+    ],
+    [
+      "android-compose",
+      "Android Jetpack Compose",
+      "Mobile",
+      "Beginner",
+      "Declare a composable text element.",
+      "Compose represents UI as composable functions and recomposes affected content after state changes.",
+      [
+        [
+          "import androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\n@Composable\nfun Greeting(name: String) { Text(\"Hello, $name\") }",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import androidx.compose.material3.Text",
+        "import androidx.compose.runtime.Composable",
+        "@Composable",
+        "fun Greeting(name: String) { Text(\"Hello, $name\") }"
+      ],
+      "Use an Android project with Compose enabled. Handle lifecycle and permissions explicitly.",
+      "https://developer.android.com/develop/ui/compose"
+    ],
+    [
+      "swiftui-basics",
+      "SwiftUI view fundamentals",
+      "Mobile",
+      "Beginner",
+      "Describe an Apple-platform view and local state.",
+      "SwiftUI views declare layout and data dependencies.",
+      [
+        [
+          "import SwiftUI\nstruct Counter: View {\n  @State private var count=0\n  var body: some View { Button(\"Count: \\(count)\") { count += 1 } }\n}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import SwiftUI",
+        "struct Counter: View {",
+        "  @State private var count=0",
+        "  var body: some View { Button(\"Count: \\(count)\") { count += 1 } }",
+        "}"
+      ],
+      "Use an Xcode SwiftUI project with the proper deployment target; the example is a view, not an entire app.",
+      "https://developer.apple.com/documentation/swiftui"
+    ],
+    [
+      "mysql-basics",
+      "MySQL tables and queries",
+      "Databases",
+      "Beginner",
+      "Create a table and query rows.",
+      "MySQL supports relational schemas and SQL queries; dialect details differ from other databases.",
+      [
+        [
+          "CREATE TABLE notes (id INT PRIMARY KEY, title VARCHAR(200) NOT NULL);\nINSERT INTO notes VALUES (1,'Hello');\nSELECT title FROM notes WHERE id=1;",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "CREATE TABLE notes (id INT PRIMARY KEY, title VARCHAR(200) NOT NULL);",
+        "INSERT INTO notes VALUES (1,'Hello');",
+        "SELECT title FROM notes WHERE id=1;"
+      ],
+      "Use a disposable database and parameterized application queries. Do not run schema-changing examples on production.",
+      "https://dev.mysql.com/doc/"
+    ],
+    [
+      "sql-joins",
+      "SQL joins and aggregation",
+      "Databases",
+      "Intermediate",
+      "Combine rows across related tables.",
+      "INNER JOIN selects matches, while LEFT JOIN retains left-side rows even when no match exists.",
+      [
+        [
+          "SELECT d.name, COUNT(e.id) AS employees\nFROM departments AS d LEFT JOIN employees AS e ON e.department_id=d.id\nGROUP BY d.id,d.name;",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "SELECT d.name, COUNT(e.id) AS employees",
+        "FROM departments AS d LEFT JOIN employees AS e ON e.department_id=d.id",
+        "GROUP BY d.id,d.name;"
+      ],
+      "Create departments(id,name) and employees(id,department_id) first. COUNT(e.id) excludes null-extended rows.",
+      "https://www.postgresql.org/docs/current/tutorial-join.html"
+    ],
+    [
+      "sql-transactions",
+      "Transactions and constraints",
+      "Databases",
+      "Intermediate",
+      "Use atomic updates and integrity constraints.",
+      "Transactions group changes; constraints enforce database invariants.",
+      [
+        [
+          "BEGIN;\nUPDATE accounts SET balance=balance-10 WHERE id=1;\nUPDATE accounts SET balance=balance+10 WHERE id=2;\nROLLBACK;",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "BEGIN;",
+        "UPDATE accounts SET balance=balance-10 WHERE id=1;",
+        "UPDATE accounts SET balance=balance+10 WHERE id=2;",
+        "ROLLBACK;"
+      ],
+      "This is a disposable SQL illustration, not a financial transfer implementation. Verify row counts, isolation and nonnegative balances before committing.",
+      "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    ],
+    [
+      "dsa-stacks",
+      "Stacks and queues",
+      "ComputerScience",
+      "Beginner",
+      "Distinguish last-in-first-out and first-in-first-out ordering.",
+      "A stack removes the latest item; a queue removes the earliest item.",
+      [
+        [
+          "const stack=[];\nstack.push('a','b');\nconsole.log(stack.pop());\nconst queue=['a','b'];\nconsole.log(queue.shift());",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "const stack=[];",
+        "stack.push('a','b');",
+        "console.log(stack.pop());",
+        "const queue=['a','b'];",
+        "console.log(queue.shift());"
+      ],
+      "Array shift may move elements; use a deque or head index for efficient repeated queue removal.",
+      "https://docs.python.org/3/tutorial/datastructures.html"
+    ],
+    [
+      "dsa-trees",
+      "Trees and traversal",
+      "ComputerScience",
+      "Intermediate",
+      "Traverse a binary tree in depth-first order.",
+      "A tree consists of nodes connected without cycles. A binary tree has at most two children per node.",
+      [
+        [
+          "function inorder(n,out=[]){if(n){inorder(n.left,out);out.push(n.value);inorder(n.right,out);}return out;}\nconsole.log(inorder({value:2,left:{value:1},right:{value:3}}));",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "function inorder(n,out=[]){if(n){inorder(n.left,out);out.push(n.value);inorder(n.right,out);}return out;}",
+        "console.log(inorder({value:2,left:{value:1},right:{value:3}}));"
+      ],
+      "Recursion depth can exceed the call stack on very deep trees; consider iterative traversal.",
+      "https://www.nist.gov/dads/HTML/binarytree.html"
+    ],
+    [
+      "dsa-graphs",
+      "Graph breadth-first search",
+      "ComputerScience",
+      "Intermediate",
+      "Explore graph vertices by distance from a start vertex.",
+      "Breadth-first search discovers vertices in increasing edge distance in an unweighted graph.",
+      [
+        [
+          "function bfs(g,start){const seen=new Set([start]),q=[start];for(let i=0;i<q.length;i++){for(const n of g[q[i]]||[])if(!seen.has(n)){seen.add(n);q.push(n)}}return q;}\nconsole.log(bfs({a:['b','c'],b:['d'],c:[],d:[]},'a'));",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "function bfs(g,start){const seen=new Set([start]),q=[start];for(let i=0;i<q.length;i++){for(const n of g[q[i]]||[])if(!seen.has(n)){seen.add(n);q.push(n)}}return q;}",
+        "console.log(bfs({a:['b','c'],b:['d'],c:[],d:[]},'a'));"
+      ],
+      "Mark vertices when enqueued to avoid repeated visits. Complexity is O(V+E) for adjacency lists.",
+      "https://www.nist.gov/dads/HTML/breadthfirst.html"
+    ],
+    [
+      "dsa-sorting",
+      "Sorting and comparison",
+      "ComputerScience",
+      "Beginner",
+      "Compare values numerically and preserve source data.",
+      "JavaScript sort mutates the array and uses string comparison by default.",
+      [
+        [
+          "const original=[10,2,1];\nconsole.log([...original].sort((a,b)=>a-b));",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "const original=[10,2,1];",
+        "console.log([...original].sort((a,b)=>a-b));"
+      ],
+      "A comparator should be consistent and pure. Use a copy when mutation is unwanted.",
+      "https://tc39.es/ecma262/#sec-array.prototype.sort"
+    ],
+    [
+      "os-basics",
+      "Operating system concepts",
+      "ComputerScience",
+      "Beginner",
+      "Understand processes, memory and file descriptors.",
+      "Operating systems manage execution, resources and isolation; a process has its own execution context.",
+      [
+        [
+          "ps -p $$\nprintf '%s\\n' \"$HOME\"",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "ps -p $$",
+        "printf '%s\\n' \"$HOME\""
+      ],
+      "Examples assume a POSIX-like shell. Do not signal unfamiliar processes.",
+      "https://www.kernel.org/doc/html/latest/"
+    ],
+    [
+      "system-caching",
+      "Caching and invalidation",
+      "ComputerScience",
+      "Intermediate",
+      "Understand cache freshness and expiry.",
+      "A cache stores a reusable result. The key and expiration policy determine what can be reused.",
+      [
+        [
+          "const cache=new Map();\nfunction get(k,now){const v=cache.get(k);return v&&v.expires>now?v.value:undefined;}\ncache.set('a',{value:42,expires:100});\nconsole.log(get('a',50));",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "const cache=new Map();",
+        "function get(k,now){const v=cache.get(k);return v&&v.expires>now?v.value:undefined;}",
+        "cache.set('a',{value:42,expires:100});",
+        "console.log(get('a',50));"
+      ],
+      "Do not use a shared cache for private content without authorization-aware keys. Define invalidation and memory bounds.",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+    ],
+    [
+      "web-fetch",
+      "Fetch API and HTTP errors",
+      "Web",
+      "Intermediate",
+      "Handle network failures, HTTP errors and cancellation.",
+      "fetch returns a promise; an HTTP error status does not normally reject that promise.",
+      [
+        [
+          "async function readJSON(url,signal){const response=await fetch(url,{signal});if(!response.ok)throw Error('HTTP '+response.status);return response.json();}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "async function readJSON(url,signal){const response=await fetch(url,{signal});if(!response.ok)throw Error('HTTP '+response.status);return response.json();}"
+      ],
+      "Use an authorized endpoint and appropriate CORS configuration. Do not retry unsafe operations indiscriminately.",
+      "https://fetch.spec.whatwg.org/"
+    ],
+    [
+      "web-accessibility",
+      "Accessible web interfaces",
+      "Web",
+      "Beginner",
+      "Use semantic elements, labels and keyboard access.",
+      "Native controls offer semantics and keyboard behavior. Labels give inputs accessible names.",
+      [
+        [
+          "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\">\n<button type=\"submit\">Submit</button>",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "<label for=\"email\">Email</label>",
+        "<input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\">",
+        "<button type=\"submit\">Submit</button>"
+      ],
+      "Use within a form when submission is intended. Test keyboard focus, accessible names and contrast.",
+      "https://www.w3.org/WAI/fundamentals/"
+    ],
+    [
+      "web-storage",
+      "Web Storage API",
+      "Web",
+      "Beginner",
+      "Store non-sensitive preferences in a browser.",
+      "localStorage is origin-scoped and persistent subject to browser policy; it stores strings.",
+      [
+        [
+          "try {localStorage.setItem('theme','dark');console.log(localStorage.getItem('theme'));} catch (e) {console.log(e.message);}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "try {localStorage.setItem('theme','dark');console.log(localStorage.getItem('theme'));} catch (e) {console.log(e.message);}"
+      ],
+      "Never store passwords or bearer tokens in localStorage. Browser storage can be cleared or denied.",
+      "https://html.spec.whatwg.org/multipage/webstorage.html"
+    ],
+    [
+      "web-workers",
+      "Web Workers",
+      "Web",
+      "Intermediate",
+      "Run computation outside the main UI thread.",
+      "Workers use message passing and do not have direct DOM access.",
+      [
+        [
+          "// worker.js\nself.onmessage=e=>self.postMessage(e.data*2);\n// main.js: const w=new Worker('worker.js'); w.postMessage(21);",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "// worker.js",
+        "self.onmessage=e=>self.postMessage(e.data*2);",
+        "// main.js: const w=new Worker('worker.js'); w.postMessage(21);"
+      ],
+      "Use separate files and terminate workers when no longer needed. Workers are not an untrusted-code security boundary.",
+      "https://html.spec.whatwg.org/multipage/workers.html"
+    ],
+    [
+      "svg-basics",
+      "SVG fundamentals",
+      "Web",
+      "Beginner",
+      "Draw scalable graphics with accessible labels.",
+      "SVG uses a coordinate system and vector shapes.",
+      [
+        [
+          "<svg viewBox=\"0 0 100 50\" role=\"img\" aria-label=\"Blue circle\"><circle cx=\"50\" cy=\"25\" r=\"20\" fill=\"royalblue\"/></svg>",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "<svg viewBox=\"0 0 100 50\" role=\"img\" aria-label=\"Blue circle\"><circle cx=\"50\" cy=\"25\" r=\"20\" fill=\"royalblue\"/></svg>"
+      ],
+      "Supply an accessible name for meaningful graphics. Treat externally supplied SVG as potentially active content.",
+      "https://www.w3.org/TR/SVG2/"
+    ],
+    [
+      "canvas-basics",
+      "Canvas drawing foundations",
+      "Web",
+      "Beginner",
+      "Draw a rectangle through a 2D rendering context.",
+      "Canvas is a bitmap surface; JavaScript commands draw onto it.",
+      [
+        [
+          "<canvas id=\"drawing\" width=\"200\" height=\"100\">A blue rectangle.</canvas><script>const ctx=document.getElementById('drawing').getContext('2d');if(ctx){ctx.fillStyle='royalblue';ctx.fillRect(20,20,100,50);}</script>",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "<canvas id=\"drawing\" width=\"200\" height=\"100\">A blue rectangle.</canvas><script>const ctx=document.getElementById('drawing').getContext('2d');if(ctx){ctx.fillStyle='royalblue';ctx.fillRect(20,20,100,50);}</script>"
+      ],
+      "Provide an accessible alternative for meaningful canvas content. Account for device pixel ratio when needed.",
+      "https://html.spec.whatwg.org/multipage/canvas.html"
+    ],
+    [
+      "pytest-basics",
+      "Pytest fundamentals",
+      "Testing",
+      "Beginner",
+      "Write small tests and parameterized cases.",
+      "Pytest discovers test functions and reports assertion failures.",
+      [
+        [
+          "import pytest\n@pytest.mark.parametrize('a,b,total',[(1,2,3),(0,0,0),(-1,1,0)])\ndef test_sum(a,b,total):\n    assert a+b==total",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import pytest",
+        "@pytest.mark.parametrize('a,b,total',[(1,2,3),(0,0,0),(-1,1,0)])",
+        "def test_sum(a,b,total):",
+        "    assert a+b==total"
+      ],
+      "Install pytest in an isolated environment. Avoid tests that mutate real user data.",
+      "https://docs.pytest.org/"
+    ],
+    [
+      "vitest-basics",
+      "Vitest unit tests",
+      "Testing",
+      "Beginner",
+      "Write an assertion in a JavaScript test file.",
+      "Vitest runs tests in a configured JavaScript project.",
+      [
+        [
+          "import {test,expect} from 'vitest';\ntest('sum',()=>{expect([1,2,3].reduce((a,b)=>a+b,0)).toBe(6)});",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import {test,expect} from 'vitest';",
+        "test('sum',()=>{expect([1,2,3].reduce((a,b)=>a+b,0)).toBe(6)});"
+      ],
+      "Use a compatible Node version and project configuration. Test observable behavior, not private implementation details.",
+      "https://vitest.dev/guide/"
+    ],
+    [
+      "ansible-basics",
+      "Ansible playbook fundamentals",
+      "DevOps",
+      "Intermediate",
+      "Describe desired state with modules.",
+      "Ansible playbooks contain tasks applied to inventory hosts.",
+      [
+        [
+          "- hosts: localhost\n  connection: local\n  gather_facts: false\n  tasks:\n    - name: Show a message\n      ansible.builtin.debug:\n        msg: Hello AutoDocs",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "- hosts: localhost",
+        "  connection: local",
+        "  gather_facts: false",
+        "  tasks:",
+        "    - name: Show a message",
+        "      ansible.builtin.debug:",
+        "        msg: Hello AutoDocs"
+      ],
+      "Use a test inventory and review changes before targeting real hosts.",
+      "https://docs.ansible.com/"
+    ],
+    [
+      "cloudflare-workers",
+      "Cloudflare Workers fundamentals",
+      "DevOps",
+      "Intermediate",
+      "Return a response from an edge handler.",
+      "Workers accept HTTP requests through a fetch handler in a configured Worker project.",
+      [
+        [
+          "export default {async fetch(){return new Response('ok',{headers:{'Content-Type':'text/plain'}});}};",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "export default {async fetch(){return new Response('ok',{headers:{'Content-Type':'text/plain'}});}};"
+      ],
+      "Keep secrets in configured secret bindings. Observe platform quotas and validate inputs.",
+      "https://developers.cloudflare.com/workers/"
+    ],
+    [
+      "numpy-basics",
+      "NumPy array fundamentals",
+      "AI",
+      "Beginner",
+      "Compute on numerical arrays.",
+      "NumPy provides homogeneous multidimensional arrays and vectorized operations.",
+      [
+        [
+          "import numpy as np\nx=np.array([1,2,3])\nprint(x*2)\nprint(x.mean())",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import numpy as np",
+        "x=np.array([1,2,3])",
+        "print(x*2)",
+        "print(x.mean())"
+      ],
+      "Install NumPy in a virtual environment; check dtype and shape to avoid unexpected broadcasting.",
+      "https://numpy.org/doc/stable/"
+    ],
+    [
+      "pandas-basics",
+      "Pandas data frames",
+      "AI",
+      "Beginner",
+      "Filter tabular data and aggregate values.",
+      "Pandas represents labeled tabular data in DataFrame objects.",
+      [
+        [
+          "import pandas as pd\ndf=pd.DataFrame({'name':['a','b'],'score':[1,3]})\nprint(df.loc[df['score']>1,'name'])",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import pandas as pd",
+        "df=pd.DataFrame({'name':['a','b'],'score':[1,3]})",
+        "print(df.loc[df['score']>1,'name'])"
+      ],
+      "Check missing values and data types before aggregating; avoid exposing private data.",
+      "https://pandas.pydata.org/docs/"
+    ],
+    [
+      "pytorch-basics",
+      "PyTorch tensor fundamentals",
+      "AI",
+      "Beginner",
+      "Create tensors and calculate a reduction.",
+      "PyTorch tensors represent multidimensional values, optionally with gradient tracking.",
+      [
+        [
+          "import torch\nx=torch.tensor([1.,2.,3.])\nprint(x.mean())",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "import torch",
+        "x=torch.tensor([1.,2.,3.])",
+        "print(x.mean())"
+      ],
+      "Install a compatible PyTorch build for your device. Do not load untrusted serialized models.",
+      "https://docs.pytorch.org/docs/stable/"
+    ],
+    [
+      "ai-evaluation",
+      "Evaluating AI applications",
+      "AI",
+      "Intermediate",
+      "Measure output quality using explicit test cases.",
+      "Evaluation compares observed outputs with defined criteria, and should include edge cases.",
+      [
+        [
+          "const cases=[{expected:'yes',actual:'yes'},{expected:'no',actual:'yes'}];\nconsole.log(cases.filter(c=>c.expected===c.actual).length/cases.length);",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "const cases=[{expected:'yes',actual:'yes'},{expected:'no',actual:'yes'}];",
+        "console.log(cases.filter(c=>c.expected===c.actual).length/cases.length);"
+      ],
+      "Exact match is only suitable for narrow tasks. Use representative data and record model/version, rubric and uncertainty.",
+      "https://platform.openai.com/docs/guides/evals"
+    ],
+    [
+      "api-openapi",
+      "OpenAPI contract foundations",
+      "Web",
+      "Intermediate",
+      "Describe an HTTP endpoint with a machine-readable contract.",
+      "OpenAPI specifies paths, operations, inputs and responses.",
+      [
+        [
+          "openapi: 3.0.3\ninfo:\n  title: Example\n  version: 1.0.0\npaths:\n  /health:\n    get:\n      responses:\n        '200':\n          description: Healthy",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "openapi: 3.0.3",
+        "info:",
+        "  title: Example",
+        "  version: 1.0.0",
+        "paths:",
+        "  /health:",
+        "    get:",
+        "      responses:",
+        "        '200':",
+        "          description: Healthy"
+      ],
+      "A specification does not enforce authorization. Validate the contract and test the deployed implementation.",
+      "https://spec.openapis.org/oas/v3.0.3"
+    ],
+    [
+      "zig-language",
+      "Zig fundamentals",
+      "Languages",
+      "Beginner",
+      "Learn functions, constants and explicit types.",
+      "Zig is a systems language with explicit control over memory allocation and error handling.",
+      [
+        [
+          "pub fn main() void {\n    const x: u32 = 2 + 3;\n    _ = x;\n}",
+          "Minimal illustrative example."
+        ]
+      ],
+      [
+        "pub fn main() void {",
+        "    const x: u32 = 2 + 3;",
+        "    _ = x;",
+        "}"
+      ],
+      "Zig's pre-1.0 APIs may change. Check your installed compiler and use zig build-exe main.zig.",
+      "https://ziglang.org/documentation/"
     ]
   ],
   "refdata": [
@@ -4130,6 +4854,374 @@
       "Returns undefined when no element matches.",
       "javascript-arrays",
       "https://tc39.es/ecma262/#sec-array.prototype.find"
+    ],
+    [
+      "js-array-some",
+      "Array.prototype.some()",
+      "JavaScript",
+      "Tests whether any element satisfies a predicate.",
+      "array.some(callbackFn[, thisArg])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log([1,2,3].some(n=>n>2));",
+          "Expected output: true"
+        ]
+      ],
+      "Empty arrays return false; iteration stops at the first truthy result.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.some"
+    ],
+    [
+      "js-array-every",
+      "Array.prototype.every()",
+      "JavaScript",
+      "Tests whether all visited elements satisfy a predicate.",
+      "array.every(callbackFn[, thisArg])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log([2,4].every(n=>n%2===0));",
+          "Expected output: true"
+        ]
+      ],
+      "Empty arrays return true; iteration stops at the first falsy result.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.every"
+    ],
+    [
+      "js-array-flat",
+      "Array.prototype.flat()",
+      "JavaScript",
+      "Creates a shallow array flattened to a requested depth.",
+      "array.flat([depth])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log([1,[2,[3]]].flat(1));",
+          "Expected output: [1,2,[3]]"
+        ]
+      ],
+      "Default depth is 1. Does not mutate the source array.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.flat"
+    ],
+    [
+      "js-array-includes",
+      "Array.prototype.includes()",
+      "JavaScript",
+      "Checks whether an array contains a value.",
+      "array.includes(searchElement[, fromIndex])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log([NaN].includes(NaN));",
+          "Expected output: true"
+        ]
+      ],
+      "Uses SameValueZero equality, including NaN matching NaN.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.includes"
+    ],
+    [
+      "js-array-slice",
+      "Array.prototype.slice()",
+      "JavaScript",
+      "Copies a selected range of an array.",
+      "array.slice([start[, end]])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log([1,2,3].slice(1,3));",
+          "Expected output: [2,3]"
+        ]
+      ],
+      "End index is exclusive. Negative indices count from the end.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.slice"
+    ],
+    [
+      "js-array-sort",
+      "Array.prototype.sort()",
+      "JavaScript",
+      "Sorts an array in place.",
+      "array.sort([compareFn])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log([10,2,1].sort((a,b)=>a-b));",
+          "Expected output: [1,2,10]"
+        ]
+      ],
+      "Default sorting uses strings; pass a comparator for numerical ordering. Mutates input.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.prototype.sort"
+    ],
+    [
+      "js-object-entries",
+      "Object.entries()",
+      "JavaScript",
+      "Returns enumerable own string-keyed pairs.",
+      "Object.entries(obj)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(Object.entries({a:1}));",
+          "Expected output: [['a',1]]"
+        ]
+      ],
+      "Symbol keys and inherited properties are excluded.",
+      "javascript-objects",
+      "https://tc39.es/ecma262/#sec-object.entries"
+    ],
+    [
+      "js-object-fromentries",
+      "Object.fromEntries()",
+      "JavaScript",
+      "Builds an object from key-value pairs.",
+      "Object.fromEntries(iterable)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(Object.fromEntries([['a',1]]));",
+          "Expected output: {a:1}"
+        ]
+      ],
+      "Later entries with the same key replace earlier values.",
+      "javascript-objects",
+      "https://tc39.es/ecma262/#sec-object.fromentries"
+    ],
+    [
+      "js-map-get",
+      "Map.prototype.get()",
+      "JavaScript",
+      "Reads a mapped value.",
+      "map.get(key)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(new Map([['a',1]]).get('a'));",
+          "Expected output: 1"
+        ]
+      ],
+      "Returns undefined for missing keys. Use has() to distinguish a stored undefined.",
+      "javascript-objects",
+      "https://tc39.es/ecma262/#sec-map.prototype.get"
+    ],
+    [
+      "js-set-add",
+      "Set.prototype.add()",
+      "JavaScript",
+      "Adds a value to a Set and returns the set.",
+      "set.add(value)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(new Set([1]).add(1).add(2).size);",
+          "Expected output: 2"
+        ]
+      ],
+      "Duplicate values do not increase size.",
+      "javascript-objects",
+      "https://tc39.es/ecma262/#sec-set.prototype.add"
+    ],
+    [
+      "js-promise-race",
+      "Promise.race()",
+      "JavaScript",
+      "Settles when the first input settles.",
+      "Promise.race(iterable)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(await Promise.race([Promise.resolve('first'),Promise.resolve('second')]));",
+          "Expected output: first"
+        ]
+      ],
+      "An empty iterable leaves the returned promise pending. Other inputs are not canceled.",
+      "javascript-async",
+      "https://tc39.es/ecma262/#sec-promise.race"
+    ],
+    [
+      "js-promise-any",
+      "Promise.any()",
+      "JavaScript",
+      "Fulfills on the first fulfilled input.",
+      "Promise.any(iterable)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(await Promise.any([Promise.reject('no'),Promise.resolve('yes')]));",
+          "Expected output: yes"
+        ]
+      ],
+      "Rejects with AggregateError when all inputs reject, including empty input.",
+      "javascript-async",
+      "https://tc39.es/ecma262/#sec-promise.any"
+    ],
+    [
+      "js-string-trim",
+      "String.prototype.trim()",
+      "JavaScript",
+      "Returns a string without surrounding whitespace.",
+      "string.trim()",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log('  hello  '.trim());",
+          "Expected output: hello"
+        ]
+      ],
+      "Strings are immutable; internal whitespace is not removed.",
+      "javascript-basics",
+      "https://tc39.es/ecma262/#sec-string.prototype.trim"
+    ],
+    [
+      "js-string-split",
+      "String.prototype.split()",
+      "JavaScript",
+      "Splits a string into an array.",
+      "string.split([separator[, limit]])",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log('a,b,c'.split(','));",
+          "Expected output: ['a','b','c']"
+        ]
+      ],
+      "An empty separator splits UTF-16 code units, not grapheme clusters.",
+      "javascript-basics",
+      "https://tc39.es/ecma262/#sec-string.prototype.split"
+    ],
+    [
+      "js-number-isfinite",
+      "Number.isFinite()",
+      "JavaScript",
+      "Tests whether a value is a finite number without coercion.",
+      "Number.isFinite(value)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(Number.isFinite('1'),Number.isFinite(1));",
+          "Expected output: false true"
+        ]
+      ],
+      "Does not coerce strings or other types.",
+      "javascript-basics",
+      "https://tc39.es/ecma262/#sec-number.isfinite"
+    ],
+    [
+      "js-array-isarray",
+      "Array.isArray()",
+      "JavaScript",
+      "Tests whether a value is an array.",
+      "Array.isArray(value)",
+      "ECMAScript; check the linked specification and runtime version.",
+      [
+        [
+          "Arguments",
+          "See the method syntax and official specification."
+        ]
+      ],
+      [
+        [
+          "console.log(Array.isArray([]),Array.isArray({}));",
+          "Expected output: true false"
+        ]
+      ],
+      "Works across realms; typed arrays are not ordinary arrays.",
+      "javascript-arrays",
+      "https://tc39.es/ecma262/#sec-array.isarray"
     ]
   ],
   "gloss": [
@@ -4653,6 +5745,176 @@
       "Terraform compares configuration, state and provider observations to propose changes.",
       "Start with the minimal example, then modify an input and compare the outcome. The applied example demonstrates the next concept.",
       "Review plans before applying. Protect state files and provider credentials; use a disposable environment."
+    ],
+    "angular-basics": [
+      "Angular applications compose components and use dependency injection. The following is a standalone component example.",
+      "Create components and bind events using Angular templates.",
+      "Use an Angular CLI project; configure its bootstrap and template tooling. Do not bypass template sanitization."
+    ],
+    "nextjs-basics": [
+      "The App Router uses filesystem conventions. A page is exported from a page file.",
+      "Understand app routes and server/client boundaries.",
+      "Use a configured Next.js project and put the page in app/page.tsx. Do not expose server secrets to client components."
+    ],
+    "django-basics": [
+      "A Django view accepts a request and returns a response. URL configuration maps paths to views.",
+      "Connect views with URL patterns.",
+      "Use a configured Django project. Keep DEBUG disabled in production and configure allowed hosts, CSRF and secret settings."
+    ],
+    "flask-basics": [
+      "Flask maps decorated functions to routes; dictionaries can be returned as JSON.",
+      "Create a minimal Python HTTP application.",
+      "Run in a virtual environment. The built-in development server is not intended for production."
+    ],
+    "spring-boot": [
+      "Spring MVC maps annotated controller methods to HTTP endpoints.",
+      "Define a controller in a configured Spring Boot project.",
+      "Include Spring Web in the project, configure the application class and protect non-public endpoints."
+    ],
+    "astro-basics": [
+      "Astro component frontmatter runs during rendering; ordinary markup does not need client JavaScript.",
+      "Build a page with server-rendered markup.",
+      "Create a configured Astro project and save as src/pages/index.astro. Add client scripts only where necessary."
+    ],
+    "flutter-basics": [
+      "Flutter widgets describe an interface; the framework manages rendering and state updates.",
+      "Compose a basic Flutter interface.",
+      "Run in a configured Flutter project on an emulator or device. Use accessible labels for interactive controls."
+    ],
+    "android-compose": [
+      "Compose represents UI as composable functions and recomposes affected content after state changes.",
+      "Declare a composable text element.",
+      "Use an Android project with Compose enabled. Handle lifecycle and permissions explicitly."
+    ],
+    "swiftui-basics": [
+      "SwiftUI views declare layout and data dependencies.",
+      "Describe an Apple-platform view and local state.",
+      "Use an Xcode SwiftUI project with the proper deployment target; the example is a view, not an entire app."
+    ],
+    "mysql-basics": [
+      "MySQL supports relational schemas and SQL queries; dialect details differ from other databases.",
+      "Create a table and query rows.",
+      "Use a disposable database and parameterized application queries. Do not run schema-changing examples on production."
+    ],
+    "sql-joins": [
+      "INNER JOIN selects matches, while LEFT JOIN retains left-side rows even when no match exists.",
+      "Combine rows across related tables.",
+      "Create departments(id,name) and employees(id,department_id) first. COUNT(e.id) excludes null-extended rows."
+    ],
+    "sql-transactions": [
+      "Transactions group changes; constraints enforce database invariants.",
+      "Use atomic updates and integrity constraints.",
+      "This is a disposable SQL illustration, not a financial transfer implementation. Verify row counts, isolation and nonnegative balances before committing."
+    ],
+    "dsa-stacks": [
+      "A stack removes the latest item; a queue removes the earliest item.",
+      "Distinguish last-in-first-out and first-in-first-out ordering.",
+      "Array shift may move elements; use a deque or head index for efficient repeated queue removal."
+    ],
+    "dsa-trees": [
+      "A tree consists of nodes connected without cycles. A binary tree has at most two children per node.",
+      "Traverse a binary tree in depth-first order.",
+      "Recursion depth can exceed the call stack on very deep trees; consider iterative traversal."
+    ],
+    "dsa-graphs": [
+      "Breadth-first search discovers vertices in increasing edge distance in an unweighted graph.",
+      "Explore graph vertices by distance from a start vertex.",
+      "Mark vertices when enqueued to avoid repeated visits. Complexity is O(V+E) for adjacency lists."
+    ],
+    "dsa-sorting": [
+      "JavaScript sort mutates the array and uses string comparison by default.",
+      "Compare values numerically and preserve source data.",
+      "A comparator should be consistent and pure. Use a copy when mutation is unwanted."
+    ],
+    "os-basics": [
+      "Operating systems manage execution, resources and isolation; a process has its own execution context.",
+      "Understand processes, memory and file descriptors.",
+      "Examples assume a POSIX-like shell. Do not signal unfamiliar processes."
+    ],
+    "system-caching": [
+      "A cache stores a reusable result. The key and expiration policy determine what can be reused.",
+      "Understand cache freshness and expiry.",
+      "Do not use a shared cache for private content without authorization-aware keys. Define invalidation and memory bounds."
+    ],
+    "web-fetch": [
+      "fetch returns a promise; an HTTP error status does not normally reject that promise.",
+      "Handle network failures, HTTP errors and cancellation.",
+      "Use an authorized endpoint and appropriate CORS configuration. Do not retry unsafe operations indiscriminately."
+    ],
+    "web-accessibility": [
+      "Native controls offer semantics and keyboard behavior. Labels give inputs accessible names.",
+      "Use semantic elements, labels and keyboard access.",
+      "Use within a form when submission is intended. Test keyboard focus, accessible names and contrast."
+    ],
+    "web-storage": [
+      "localStorage is origin-scoped and persistent subject to browser policy; it stores strings.",
+      "Store non-sensitive preferences in a browser.",
+      "Never store passwords or bearer tokens in localStorage. Browser storage can be cleared or denied."
+    ],
+    "web-workers": [
+      "Workers use message passing and do not have direct DOM access.",
+      "Run computation outside the main UI thread.",
+      "Use separate files and terminate workers when no longer needed. Workers are not an untrusted-code security boundary."
+    ],
+    "svg-basics": [
+      "SVG uses a coordinate system and vector shapes.",
+      "Draw scalable graphics with accessible labels.",
+      "Supply an accessible name for meaningful graphics. Treat externally supplied SVG as potentially active content."
+    ],
+    "canvas-basics": [
+      "Canvas is a bitmap surface; JavaScript commands draw onto it.",
+      "Draw a rectangle through a 2D rendering context.",
+      "Provide an accessible alternative for meaningful canvas content. Account for device pixel ratio when needed."
+    ],
+    "pytest-basics": [
+      "Pytest discovers test functions and reports assertion failures.",
+      "Write small tests and parameterized cases.",
+      "Install pytest in an isolated environment. Avoid tests that mutate real user data."
+    ],
+    "vitest-basics": [
+      "Vitest runs tests in a configured JavaScript project.",
+      "Write an assertion in a JavaScript test file.",
+      "Use a compatible Node version and project configuration. Test observable behavior, not private implementation details."
+    ],
+    "ansible-basics": [
+      "Ansible playbooks contain tasks applied to inventory hosts.",
+      "Describe desired state with modules.",
+      "Use a test inventory and review changes before targeting real hosts."
+    ],
+    "cloudflare-workers": [
+      "Workers accept HTTP requests through a fetch handler in a configured Worker project.",
+      "Return a response from an edge handler.",
+      "Keep secrets in configured secret bindings. Observe platform quotas and validate inputs."
+    ],
+    "numpy-basics": [
+      "NumPy provides homogeneous multidimensional arrays and vectorized operations.",
+      "Compute on numerical arrays.",
+      "Install NumPy in a virtual environment; check dtype and shape to avoid unexpected broadcasting."
+    ],
+    "pandas-basics": [
+      "Pandas represents labeled tabular data in DataFrame objects.",
+      "Filter tabular data and aggregate values.",
+      "Check missing values and data types before aggregating; avoid exposing private data."
+    ],
+    "pytorch-basics": [
+      "PyTorch tensors represent multidimensional values, optionally with gradient tracking.",
+      "Create tensors and calculate a reduction.",
+      "Install a compatible PyTorch build for your device. Do not load untrusted serialized models."
+    ],
+    "ai-evaluation": [
+      "Evaluation compares observed outputs with defined criteria, and should include edge cases.",
+      "Measure output quality using explicit test cases.",
+      "Exact match is only suitable for narrow tasks. Use representative data and record model/version, rubric and uncertainty."
+    ],
+    "api-openapi": [
+      "OpenAPI specifies paths, operations, inputs and responses.",
+      "Describe an HTTP endpoint with a machine-readable contract.",
+      "A specification does not enforce authorization. Validate the contract and test the deployed implementation."
+    ],
+    "zig-language": [
+      "Zig is a systems language with explicit control over memory allocation and error handling.",
+      "Learn functions, constants and explicit types.",
+      "Zig's pre-1.0 APIs may change. Check your installed compiler and use zig build-exe main.zig."
     ]
   }
 }
