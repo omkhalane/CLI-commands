@@ -16,6 +16,10 @@ jobs:
           node-version: '22'
       - run: node scripts/build.mjs
       - run: node scripts/build.mjs --check
+      - run: node scripts/check.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1 @axe-core/playwright@4.10.2
+      - run: npx playwright install --with-deps chromium firefox
+      - run: node scripts/browser-test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
