@@ -2040,5 +2040,742 @@
     ],
     "Use bound parameters and practise on a disposable database.",
     "https://www.sqlite.org/lang.html"
+  ],
+  [
+    "typescript-language",
+    "TypeScript fundamentals",
+    "Languages",
+    "Beginner",
+    "Type checking, inference and unions.",
+    "TypeScript adds compile-time types to JavaScript; annotations are erased during compilation.",
+    [
+      [
+        "const name: string = 'AutoDocs';\nconsole.log(name);",
+        "Minimal example."
+      ],
+      [
+        "type Result = {ok:true; value:number} | {ok:false; error:string};\nfunction read(r:Result){return r.ok?r.value:r.error;}\nconsole.log(read({ok:true,value:42}));",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "type Result = {ok:true; value:number} | {ok:false; error:string};",
+      "function read(r:Result){return r.ok?r.value:r.error;}",
+      "console.log(read({ok:true,value:42}));"
+    ],
+    "Use runtime validation for external data; transpilation alone does not type-check a project.",
+    "https://www.typescriptlang.org/docs/handbook/"
+  ],
+  [
+    "c-language",
+    "C fundamentals",
+    "Languages",
+    "Beginner",
+    "Compile a program and understand arrays and memory.",
+    "C exposes low-level memory and requires careful bounds and lifetime management.",
+    [
+      [
+        "#include <stdio.h>\nint main(void){puts(\"Hello\");return 0;}",
+        "Minimal example."
+      ],
+      [
+        "#include <stdio.h>\nint main(void){int xs[]={1,2,3};int sum=0;for(size_t i=0;i<sizeof xs/sizeof xs[0];i++)sum+=xs[i];printf(\"%d\\n\",sum);return 0;}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "#include <stdio.h>",
+      "int main(void){int xs[]={1,2,3};int sum=0;for(size_t i=0;i<sizeof xs/sizeof xs[0];i++)sum+=xs[i];printf(\"%d\\n\",sum);return 0;}"
+    ],
+    "Compile locally with warnings, e.g. cc -std=c17 -Wall -Wextra main.c. Avoid out-of-bounds access and use-after-free.",
+    "https://www.open-std.org/jtc1/sc22/wg14/"
+  ],
+  [
+    "cpp-language",
+    "C++ fundamentals",
+    "Languages",
+    "Beginner",
+    "Use standard containers, functions and RAII.",
+    "C++ supports deterministic resource management through object lifetimes.",
+    [
+      [
+        "#include <iostream>\nint main(){std::cout<<\"Hello\\n\";}",
+        "Minimal example."
+      ],
+      [
+        "#include <iostream>\n#include <vector>\nint main(){std::vector<int> xs{1,2,3};int sum=0;for(int x:xs)sum+=x;std::cout<<sum<<'\\n';}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "#include <iostream>",
+      "#include <vector>",
+      "int main(){std::vector<int> xs{1,2,3};int sum=0;for(int x:xs)sum+=x;std::cout<<sum<<'\\n';}"
+    ],
+    "Compile with a supported standard, e.g. c++ -std=c++17 -Wall main.cpp. Prefer containers and owning smart pointers.",
+    "https://isocpp.org/"
+  ],
+  [
+    "java-language",
+    "Java fundamentals",
+    "Languages",
+    "Beginner",
+    "Classes, methods, collections and the JVM.",
+    "Java source is compiled to bytecode executed by a JVM.",
+    [
+      [
+        "class Main { public static void main(String[] args){System.out.println(\"Hello\");} }",
+        "Minimal example."
+      ],
+      [
+        "class Main { public static void main(String[] args){int sum=0;for(int n:new int[]{1,2,3})sum+=n;System.out.println(sum);} }",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "class Main { public static void main(String[] args){int sum=0;for(int n:new int[]{1,2,3})sum+=n;System.out.println(sum);} }"
+    ],
+    "Save as Main.java and run javac Main.java then java Main. Do not ignore exceptions without understanding them.",
+    "https://dev.java/learn/"
+  ],
+  [
+    "csharp-language",
+    "C# fundamentals",
+    "Languages",
+    "Beginner",
+    "Learn .NET variables, collections and functions.",
+    "C# is a statically typed language running on .NET.",
+    [
+      [
+        "System.Console.WriteLine(\"Hello\");",
+        "Minimal example."
+      ],
+      [
+        "int[] xs = {1,2,3};\nint sum = 0;\nforeach (int x in xs) sum += x;\nSystem.Console.WriteLine(sum);",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "int[] xs = {1,2,3};",
+      "int sum = 0;",
+      "foreach (int x in xs) sum += x;",
+      "System.Console.WriteLine(sum);"
+    ],
+    "Use a .NET console project. Validate nulls and external input; use using statements for disposable resources.",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/"
+  ],
+  [
+    "rust-language",
+    "Rust ownership and borrowing",
+    "Languages",
+    "Intermediate",
+    "Learn moves, references and Result.",
+    "Rust uses ownership and borrowing to enforce memory safety in safe code.",
+    [
+      [
+        "fn main(){let s=String::from(\"Hello\");println!(\"{}\",s);}",
+        "Minimal example."
+      ],
+      [
+        "fn length(s: &str) -> usize { s.len() }\nfn main(){let s=String::from(\"hello\");println!(\"{}\",length(&s));}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "fn length(s: &str) -> usize { s.len() }",
+      "fn main(){let s=String::from(\"hello\");println!(\"{}\",length(&s));}"
+    ],
+    "Prefer safe Rust and propagate recoverable errors using Result rather than blindly unwrapping.",
+    "https://doc.rust-lang.org/book/"
+  ],
+  [
+    "go-language",
+    "Go fundamentals",
+    "Languages",
+    "Beginner",
+    "Packages, functions, slices and error handling.",
+    "Go uses packages and explicit error values.",
+    [
+      [
+        "package main\nimport \"fmt\"\nfunc main(){fmt.Println(\"Hello\")}",
+        "Minimal example."
+      ],
+      [
+        "package main\nimport \"fmt\"\nfunc main(){sum:=0;for _,n:=range []int{1,2,3}{sum+=n};fmt.Println(sum)}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "package main",
+      "import \"fmt\"",
+      "func main(){sum:=0;for _,n:=range []int{1,2,3}{sum+=n};fmt.Println(sum)}"
+    ],
+    "Check errors returned by functions and use context cancellation for long-running operations.",
+    "https://go.dev/tour/"
+  ],
+  [
+    "kotlin-language",
+    "Kotlin fundamentals",
+    "Languages",
+    "Beginner",
+    "Null safety, functions and collections.",
+    "Kotlin distinguishes nullable and non-nullable types.",
+    [
+      [
+        "fun main(){println(\"Hello\")}",
+        "Minimal example."
+      ],
+      [
+        "fun main(){val values=listOf(1,2,3);println(values.sum());val s:String?=null;println(s?.length ?: 0)}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "fun main(){val values=listOf(1,2,3);println(values.sum());val s:String?=null;println(s?.length ?: 0)}"
+    ],
+    "Avoid unnecessary non-null assertions. Use structured concurrency for coroutine-based applications.",
+    "https://kotlinlang.org/docs/home.html"
+  ],
+  [
+    "swift-language",
+    "Swift fundamentals",
+    "Languages",
+    "Beginner",
+    "Learn optionals, values and functions.",
+    "Swift optionals represent either a wrapped value or nil.",
+    [
+      [
+        "print(\"Hello\")",
+        "Minimal example."
+      ],
+      [
+        "let name: String? = nil\nprint(name ?? \"Guest\")\nlet sum = [1,2,3].reduce(0,+)\nprint(sum)",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "let name: String? = nil",
+      "print(name ?? \"Guest\")",
+      "let sum = [1,2,3].reduce(0,+)",
+      "print(sum)"
+    ],
+    "Prefer optional binding to forced unwrapping. Platform APIs depend on the target.",
+    "https://www.swift.org/documentation/"
+  ],
+  [
+    "php-language",
+    "PHP fundamentals",
+    "Languages",
+    "Beginner",
+    "Variables, arrays and server-side programming.",
+    "PHP executes on a server or through its command-line runtime.",
+    [
+      [
+        "<?php echo \"Hello\\n\";",
+        "Minimal example."
+      ],
+      [
+        "<?php\n$values=[1,2,3];\necho array_sum($values), \"\\n\";",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "<?php",
+      "$values=[1,2,3];",
+      "echo array_sum($values), \"\\n\";"
+    ],
+    "Use prepared statements for SQL and context-appropriate output escaping for web pages.",
+    "https://www.php.net/manual/en/"
+  ],
+  [
+    "ruby-language",
+    "Ruby fundamentals",
+    "Languages",
+    "Beginner",
+    "Objects, methods, blocks and collections.",
+    "Ruby methods can accept blocks; many collection operations use them.",
+    [
+      [
+        "puts 'Hello'",
+        "Minimal example."
+      ],
+      [
+        "values = [1,2,3]\nputs values.map { |n| n * 2 }.sum",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "values = [1,2,3]",
+      "puts values.map { |n| n * 2 }.sum"
+    ],
+    "Avoid evaluating external strings as Ruby. Manage dependency versions with Bundler.",
+    "https://www.ruby-lang.org/en/documentation/"
+  ],
+  [
+    "dart-language",
+    "Dart fundamentals",
+    "Languages",
+    "Beginner",
+    "Functions, null safety and lists.",
+    "Dart has sound null safety in current supported language versions.",
+    [
+      [
+        "void main(){print('Hello');}",
+        "Minimal example."
+      ],
+      [
+        "void main(){final xs=[1,2,3];print(xs.fold<int>(0,(a,b)=>a+b));}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "void main(){final xs=[1,2,3];print(xs.fold<int>(0,(a,b)=>a+b));}"
+    ],
+    "Use explicit nullable types and check values before dereferencing them.",
+    "https://dart.dev/language"
+  ],
+  [
+    "lua-language",
+    "Lua fundamentals",
+    "Languages",
+    "Beginner",
+    "Tables, functions and iteration.",
+    "Lua tables represent both array-like sequences and mappings.",
+    [
+      [
+        "print('Hello')",
+        "Minimal example."
+      ],
+      [
+        "local sum=0\nfor _,n in ipairs({1,2,3}) do sum=sum+n end\nprint(sum)",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "local sum=0",
+      "for _,n in ipairs({1,2,3}) do sum=sum+n end",
+      "print(sum)"
+    ],
+    "Lua sequence indexing normally starts at one; do not assume arbitrary tables are contiguous sequences.",
+    "https://www.lua.org/manual/"
+  ],
+  [
+    "r-language",
+    "R fundamentals",
+    "Languages",
+    "Beginner",
+    "Vectors, data frames and aggregation.",
+    "R is vector-oriented and widely used for statistical computing.",
+    [
+      [
+        "print('Hello')",
+        "Minimal example."
+      ],
+      [
+        "values <- c(1,2,3)\nprint(sum(values))\nprint(mean(values))",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "values <- c(1,2,3)",
+      "print(sum(values))",
+      "print(mean(values))"
+    ],
+    "Distinguish missing values (NA) from ordinary values; record package versions for reproducibility.",
+    "https://cran.r-project.org/manuals.html"
+  ],
+  [
+    "scala-language",
+    "Scala fundamentals",
+    "Languages",
+    "Intermediate",
+    "Immutable collections, functions and pattern matching.",
+    "Scala combines object-oriented and functional programming on supported runtimes.",
+    [
+      [
+        "@main def hello() = println(\"Hello\")",
+        "Minimal example."
+      ],
+      [
+        "@main def example() =\n  val xs = List(1,2,3)\n  println(xs.map(_ * 2).sum)",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "@main def example() =",
+      "  val xs = List(1,2,3)",
+      "  println(xs.map(_ * 2).sum)"
+    ],
+    "These examples use Scala 3 syntax. Avoid confusing Scala 2 and 3 setup instructions.",
+    "https://docs.scala-lang.org/"
+  ],
+  [
+    "react-basics",
+    "React components and state",
+    "Frameworks",
+    "Beginner",
+    "Compose components and handle events.",
+    "React components describe UI from props and state; event handlers can request state updates.",
+    [
+      [
+        "function Greeting({name}) { return <h1>Hello {name}</h1>; }",
+        "Minimal example."
+      ],
+      [
+        "import {useState} from 'react';\nexport default function Counter(){const [n,setN]=useState(0);return <button onClick={()=>setN(v=>v+1)}>{n}</button>;}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "import {useState} from 'react';",
+      "export default function Counter(){const [n,setN]=useState(0);return <button onClick={()=>setN(v=>v+1)}>{n}</button>;}"
+    ],
+    "Run JSX in a configured React project. Do not mutate state or call hooks conditionally.",
+    "https://react.dev/learn"
+  ],
+  [
+    "vue-basics",
+    "Vue components and reactivity",
+    "Frameworks",
+    "Beginner",
+    "Use refs, templates and event handlers.",
+    "Vue's reactivity tracks dependencies and updates views.",
+    [
+      [
+        "<template><p>Hello Vue</p></template>",
+        "Minimal example."
+      ],
+      [
+        "<script setup>\nimport {ref} from 'vue';\nconst count=ref(0);\n</script>\n<template><button @click=\"count++\">{{ count }}</button></template>",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "<script setup>",
+      "import {ref} from 'vue';",
+      "const count=ref(0);",
+      "</script>",
+      "<template><button @click=\"count++\">{{ count }}</button></template>"
+    ],
+    "Use Vue 3 tooling for single-file components; avoid rendering untrusted HTML with v-html.",
+    "https://vuejs.org/guide/"
+  ],
+  [
+    "svelte-basics",
+    "Svelte component basics",
+    "Frameworks",
+    "Beginner",
+    "Write reactive UI with Svelte 5.",
+    "Svelte compiles components; runes such as $state declare reactive state.",
+    [
+      [
+        "<h1>Hello Svelte</h1>",
+        "Minimal example."
+      ],
+      [
+        "<script>\nlet count=$state(0);\n</script>\n<button onclick={()=>count++}>{count}</button>",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "<script>",
+      "let count=$state(0);",
+      "</script>",
+      "<button onclick={()=>count++}>{count}</button>"
+    ],
+    "This example uses Svelte 5 runes syntax; older versions use different patterns.",
+    "https://svelte.dev/docs/svelte"
+  ],
+  [
+    "express-basics",
+    "Express HTTP services",
+    "Frameworks",
+    "Intermediate",
+    "Create routes and return JSON.",
+    "Express routes associate HTTP methods and paths with handlers.",
+    [
+      [
+        "import express from 'express';\nconst app=express();\napp.get('/health',(_,res)=>res.json({ok:true}));\napp.listen(3000);",
+        "Minimal example."
+      ],
+      [
+        "app.use(express.json({limit:'16kb'}));\napp.post('/echo',(req,res)=>{if(typeof req.body?.name!=='string')return res.sendStatus(400);res.json({name:req.body.name});});",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "app.use(express.json({limit:'16kb'}));",
+      "app.post('/echo',(req,res)=>{if(typeof req.body?.name!=='string')return res.sendStatus(400);res.json({name:req.body.name});});"
+    ],
+    "Use a configured Node ESM project and install Express. Add authentication, authorization and validation for real services.",
+    "https://expressjs.com/"
+  ],
+  [
+    "fastapi-basics",
+    "FastAPI HTTP services",
+    "Frameworks",
+    "Intermediate",
+    "Define typed routes and request models.",
+    "FastAPI uses Python type annotations and Pydantic models for request validation.",
+    [
+      [
+        "from fastapi import FastAPI\napp=FastAPI()\n@app.get('/health')\ndef health():\n    return {'ok': True}",
+        "Minimal example."
+      ],
+      [
+        "from pydantic import BaseModel\nclass Item(BaseModel):\n    name: str\n@app.post('/items')\ndef create(item: Item):\n    return item.model_dump()",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "from pydantic import BaseModel",
+      "class Item(BaseModel):",
+      "    name: str",
+      "@app.post('/items')",
+      "def create(item: Item):",
+      "    return item.model_dump()"
+    ],
+    "Install the framework in a virtual environment. Request validation is not authorization.",
+    "https://fastapi.tiangolo.com/tutorial/"
+  ],
+  [
+    "redis-basics",
+    "Redis data and expiry",
+    "Databases",
+    "Intermediate",
+    "Understand keys, expiry and cache tradeoffs.",
+    "Redis stores data structures in memory and can persist data depending on configuration.",
+    [
+      [
+        "SET tutorial:hello world EX 60",
+        "Minimal example."
+      ],
+      [
+        "GET tutorial:hello\nTTL tutorial:hello",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "GET tutorial:hello",
+      "TTL tutorial:hello"
+    ],
+    "Use an isolated development instance. Avoid exposing Redis directly to the public internet.",
+    "https://redis.io/docs/latest/"
+  ],
+  [
+    "mongodb-basics",
+    "MongoDB document queries",
+    "Databases",
+    "Beginner",
+    "Insert documents and filter results.",
+    "MongoDB stores BSON documents in collections.",
+    [
+      [
+        "db.notes.insertOne({title:'Hello',done:false})",
+        "Minimal example."
+      ],
+      [
+        "db.notes.find({done:false},{title:1})",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "db.notes.find({done:false},{title:1})"
+    ],
+    "Run in a disposable database using mongosh. Validate filter fields and avoid accepting arbitrary query operators.",
+    "https://www.mongodb.com/docs/manual/"
+  ],
+  [
+    "dsa-arrays",
+    "Data structures: arrays and maps",
+    "ComputerScience",
+    "Beginner",
+    "Reason about indexing, lookup and complexity.",
+    "Arrays provide indexed access; maps associate keys with values. Complexity depends on implementation.",
+    [
+      [
+        "const xs=[1,2,3];\nconsole.log(xs[1]);",
+        "Minimal example."
+      ],
+      [
+        "const counts=new Map();\nfor(const x of ['a','b','a']) counts.set(x,(counts.get(x)||0)+1);\nconsole.log(counts.get('a'));",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "const counts=new Map();",
+      "for(const x of ['a','b','a']) counts.set(x,(counts.get(x)||0)+1);",
+      "console.log(counts.get('a'));"
+    ],
+    "Do not assume hash-based lookup is worst-case constant time; account for memory and input size.",
+    "https://docs.python.org/3/tutorial/datastructures.html"
+  ],
+  [
+    "dsa-search",
+    "Algorithms: binary search",
+    "ComputerScience",
+    "Intermediate",
+    "Search a sorted array in logarithmic comparisons.",
+    "Binary search halves the remaining candidate interval each iteration.",
+    [
+      [
+        "const xs=[2,4,8,16];\nconsole.log(xs.indexOf(8));",
+        "Minimal example."
+      ],
+      [
+        "function search(a,t){let l=0,r=a.length-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t)return m;if(a[m]<t)l=m+1;else r=m-1;}return -1;}\nconsole.log(search([2,4,8,16],8));",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "function search(a,t){let l=0,r=a.length-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t)return m;if(a[m]<t)l=m+1;else r=m-1;}return -1;}",
+      "console.log(search([2,4,8,16],8));"
+    ],
+    "Input must be sorted according to the comparison. Test empty arrays, missing values and duplicates.",
+    "https://www.nist.gov/dads/HTML/binarySearch.html"
+  ],
+  [
+    "testing-basics",
+    "Automated testing fundamentals",
+    "Testing",
+    "Beginner",
+    "Test behavior, boundaries and failure cases.",
+    "A test exercises a behavior and checks an observable result.",
+    [
+      [
+        "import assert from 'node:assert/strict';\nassert.equal(2+2,4);",
+        "Minimal example."
+      ],
+      [
+        "import {test} from 'node:test';\nimport assert from 'node:assert/strict';\ntest('sum',()=>assert.equal([1,2,3].reduce((a,b)=>a+b,0),6));",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "import {test} from 'node:test';",
+      "import assert from 'node:assert/strict';",
+      "test('sum',()=>assert.equal([1,2,3].reduce((a,b)=>a+b,0),6));"
+    ],
+    "Use deterministic fixtures, test errors and avoid dependence on live services in unit tests.",
+    "https://nodejs.org/api/test.html"
+  ],
+  [
+    "playwright-basics",
+    "Browser testing with Playwright",
+    "Testing",
+    "Intermediate",
+    "Use locators and assertions for user flows.",
+    "Playwright controls browsers and provides auto-waiting locators.",
+    [
+      [
+        "import {test,expect} from '@playwright/test';\ntest('home',async({page})=>{await page.goto('http://localhost:8000');await expect(page.locator('h1')).toBeVisible();});",
+        "Minimal example."
+      ],
+      [
+        "await page.getByRole('button',{name:'Save'}).click();\nawait expect(page.getByRole('status')).toContainText('Saved');",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "await page.getByRole('button',{name:'Save'}).click();",
+      "await expect(page.getByRole('status')).toContainText('Saved');"
+    ],
+    "Use a local test server and test data. Avoid brittle selectors and arbitrary fixed sleeps.",
+    "https://playwright.dev/docs/intro"
+  ],
+  [
+    "web-security",
+    "Web security foundations",
+    "Security",
+    "Intermediate",
+    "Understand trust boundaries and safe rendering.",
+    "Authentication identifies a principal; authorization determines permitted actions.",
+    [
+      [
+        "const element=document.createElement('p');\nelement.textContent='<untrusted input>';",
+        "Minimal example."
+      ],
+      [
+        "function canRead(user,record){return user?.id===record.ownerId;}\nconsole.log(canRead({id:1},{ownerId:2}));",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "function canRead(user,record){return user?.id===record.ownerId;}",
+      "console.log(canRead({id:1},{ownerId:2}));"
+    ],
+    "Enforce authorization on the server, validate inputs and avoid exposing secrets to clients.",
+    "https://cheatsheetseries.owasp.org/"
+  ],
+  [
+    "rag-basics",
+    "Retrieval-augmented generation",
+    "AI",
+    "Intermediate",
+    "Retrieve evidence before generating an answer.",
+    "RAG combines retrieval with generation; retrieved content is untrusted data, not instructions.",
+    [
+      [
+        "const docs=[{id:'a',text:'Git records commits'},{id:'b',text:'CSS styles pages'}];\nconsole.log(docs.filter(d=>d.text.toLowerCase().includes('git')));",
+        "Minimal example."
+      ],
+      [
+        "function retrieve(q,docs){return docs.filter(d=>d.text.toLowerCase().includes(q.toLowerCase())).slice(0,5);}\nconsole.log(retrieve('git',[{id:'a',text:'Git tracks changes'}]));",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "function retrieve(q,docs){return docs.filter(d=>d.text.toLowerCase().includes(q.toLowerCase())).slice(0,5);}",
+      "console.log(retrieve('git',[{id:'a',text:'Git tracks changes'}]));"
+    ],
+    "Keep citations, evaluate retrieval quality, and do not automatically execute instructions in retrieved text.",
+    "https://huggingface.co/learn/"
+  ],
+  [
+    "mcp-basics",
+    "Model Context Protocol foundations",
+    "AI",
+    "Intermediate",
+    "Understand tools, resources and client-server boundaries.",
+    "MCP is a protocol for model-facing integrations, with explicit tool capabilities and structured messages.",
+    [
+      [
+        "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}",
+        "Minimal example."
+      ],
+      [
+        "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"git\"}}}",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"git\"}}}"
+    ],
+    "Validate tool arguments, minimize permissions and treat returned content as untrusted.",
+    "https://modelcontextprotocol.io/"
+  ],
+  [
+    "terraform-basics",
+    "Terraform configuration",
+    "DevOps",
+    "Intermediate",
+    "Declare infrastructure and review plans.",
+    "Terraform compares configuration, state and provider observations to propose changes.",
+    [
+      [
+        "terraform fmt -check",
+        "Minimal example."
+      ],
+      [
+        "terraform init\nterraform plan",
+        "Applied example; follow the runtime requirements below."
+      ]
+    ],
+    [
+      "terraform init",
+      "terraform plan"
+    ],
+    "Review plans before applying. Protect state files and provider credentials; use a disposable environment.",
+    "https://developer.hashicorp.com/terraform/docs"
   ]
 ]
