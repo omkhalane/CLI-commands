@@ -2,7 +2,7 @@ export const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const segmentPattern=/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/;
 const fail=m=>{throw new Error(m)};
 const str=(x,n,max=500)=>typeof x==='string'&&x.trim()&&x.length<=max?x.trim():fail('Invalid '+n);
-const id=(x,n)=>typeof x==='string'&&slugPattern.test(x)&&x.length<=80?x:fail('Invalid '+n);
+const id=(x,n)=>typeof x==='string'&&slugPattern.test(x)&&!['constructor','prototype','__proto__'].includes(x)&&x.length<=80?x:fail('Invalid '+n);
 const segment=(x,n)=>typeof x==='string'&&segmentPattern.test(x)&&!['.','..','__proto__','constructor','prototype'].includes(x)?x:fail('Invalid '+n);
 const array=(x,n,max=10000)=>Array.isArray(x)&&x.length<=max?x:fail('Invalid '+n);
 export function safeURL(x){if(typeof x!=='string'||x.length>2048)return false;try{const u=new URL(x);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password}catch{return false}}

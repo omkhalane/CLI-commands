@@ -18,11 +18,12 @@ jobs:
       - run: node scripts/build.mjs
       - run: node scripts/build.mjs --check
       - run: node scripts/check.mjs
+      - run: node scripts/edge-test.mjs
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-1.51.1-ubuntu24-chromium-firefox
-      - run: npx playwright install --with-deps chromium firefox
+          key: playwright-1.51.1-ubuntu24-chromium-firefox-webkit
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node scripts/browser-test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

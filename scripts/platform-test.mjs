@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {validateBundle,validateGraph,layoutGraph,validateAssessment,gradeAssessment} from './schemas.mjs';
-import {renderMarkdown} from './library-engine.mjs';
+import {renderMarkdown,addLibrary} from './library-engine.mjs';
 import {parseFrontmatter,importOpenAPI} from './import-content.mjs';
 const doc={path:['api','hello'],title:'Fixture',markdown:'# Heading\n\n<script>alert(1)</script>\n\n## Heading\n\n[unsafe](javascript:alert(1))',source:'https://example.com/docs',license:'MIT'};
 const bundle={schemaVersion:1,libraries:[{id:'fixture',title:'Fixture',versions:[{id:'1.0',locales:[{id:'en',documents:[doc]}]}]}]};
@@ -12,4 +12,5 @@ assert.equal(importOpenAPI({openapi:'3.0.3',paths:{'/health':{get:{responses:{20
 const graph={schemaVersion:1,title:'Fixture',nodes:[{id:'a',title:'A'},{id:'b',title:'B'}],edges:[{from:'a',to:'b'}]};assert.ok(layoutGraph(graph).nodes[1].y>layoutGraph(graph).nodes[0].y);assert.throws(()=>validateGraph({...graph,edges:[...graph.edges,{from:'b',to:'a'}]}));
 const quiz={schemaVersion:1,title:'Fixture',questions:[{id:'q1',type:'single',prompt:'Single',options:['A','B'],answer:0},{id:'q2',type:'multiple',prompt:'Multi',options:['A','B','C'],answer:[0,2]},{id:'q3',type:'boolean',prompt:'Bool',answer:false},{id:'q4',type:'text',prompt:'Text',answer:'hello'},{id:'q5',type:'matching',prompt:'Match',answer:[['A','1'],['B','2']]},{id:'q6',type:'output',prompt:'Output',answer:'42'}]};
 assert.equal(validateAssessment(quiz).questions.length,6);assert.equal(gradeAssessment(quiz,{q1:0,q2:[2,0],q3:false,q4:' Hello ',q5:[['B','2'],['A','1']],q6:'42'}).score,6);assert.equal(gradeAssessment(quiz,{}).score,0);
+const files={'docs/sitemap.xml':'<urlset></urlset>','docs/llms.txt':'# Test','docs/api/v1/index.json':'{}'};addLibrary(files,'https://example.com/docs/',bundle);const page=files['docs/library/fixture/1.0/en/api/hello/index.html'];assert.ok(page.includes('Version / language'));assert.ok(page.includes('MIT'));assert.ok(!page.includes('<script>alert(1)</script>'));assert.ok(files['docs/raw/library/fixture/1.0/en/api/hello.md']);assert.equal(JSON.parse(files['docs/api/v1/libraries.json']).documents[0].id,'library:fixture:1.0:en:api/hello');assert.throws(()=>validateGraph({...graph,nodes:[{id:'constructor',title:'Forbidden'}],edges:[]}));
 console.log('Platform schema, safe Markdown, import, graph DAG, auto-layout and six assessment question types passed.');

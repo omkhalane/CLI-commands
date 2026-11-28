@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import worker,{searchIndex} from '../edge/worker.mjs';
+const env={AD_API_TOKEN:'test-only',AD_RATE_LIMIT:{limit:async()=>({success:true})}};
+const req=(body,token='test-only',extra={})=>new Request('https://example.com/mcp',{method:'POST',headers:{Authorization:'Bearer '+token,Accept:'application/json, text/event-stream','Content-Type':'application/json',...extra},body:JSON.stringify(body)});
+assert.equal((await worker.fetch(req({},'bad'),env)).status,401);
+assert.equal((await worker.fetch(req({},'test-only',{Origin:'https://other.example'}),env)).status,403);
+assert.equal((await worker.fetch(req({}),{...env,AD_RATE_LIMIT:{limit:async()=>({success:false})}})).status,429);
+const init=await worker.fetch(req({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25'}}),env);
+assert.equal((await init.json()).result.protocolVersion,'2025-11-25');
+const list=await worker.fetch(req({jsonrpc:'2.0',id:2,method:'tools/list'}),env);assert.equal((await list.json()).result.tools.length,3);
+assert.equal((await worker.fetch(req({jsonrpc:'2.0',method:'notifications/initialized'}),env)).status,202);
+assert.equal((await worker.fetch(req({jsonrpc:'2.0',id:3,method:'ping',params:{value:'x'.repeat(17000)}}),env)).status,400);
+assert.equal(searchIndex([{path:'guides/test/',title:'Test',keywords:'hello',category:'X'}],{query:'hello'}).length,1);
+console.log('Remote retrieval Worker authentication, rate limit, origin, body limits, lexical search and MCP handshake unit checks passed.');

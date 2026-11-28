@@ -15,3 +15,7 @@ node scripts/import-content.mjs json ./bundle.json
 The CLI writes a new `content/import-preview.json` (refuses to overwrite). Review content, attribution and links, then explicitly merge into `content/libraries.json`. It does not fetch third-party sites, migrate assets, execute MDX/JSX, or publish automatically. Markdown HTML is escaped. Relative links and assets must be checked when migrating; imported Markdown must use valid paths or absolute source URLs. Library pages are static HTML with version/language routes, raw Markdown, navigation and search metadata.
 
 Shared UI tokens and behavior live in src/core.css and src/core.js; legacy pages retain their existing individual feature engines. New pages use the common static page builder. The platform uses local browser storage by default; optional backend configuration remains separate. See backend/README.md and LOCAL_TOOLS.md.
+
+## Optional remote services
+
+The edge/ adapter provides protected REST and stateless MCP retrieval when deployed separately. See edge/README.md. The existing optional Supabase account/backup/team migration remains unchanged and unprovisioned. No secret or provider account is created automatically.

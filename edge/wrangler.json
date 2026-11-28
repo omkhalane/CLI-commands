@@ -1,0 +1,15 @@
+{
+  "name": "autodocs-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "ratelimits": [
+    {
+      "name": "AD_RATE_LIMIT",
+      "namespace_id": "428601",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ]
+}
