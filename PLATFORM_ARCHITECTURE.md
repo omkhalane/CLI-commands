@@ -5,7 +5,7 @@ Content is independent of presentation. Existing content files remain unchanged.
 ## Build and import
 
 ```sh
-npm install --no-save --package-lock=false markdown-it@14.1.0 yaml@2.8.1
+npm install
 node scripts/build.mjs
 node scripts/import-content.mjs markdown ./my-docs my-library v1 en https://example.com/docs MIT
 node scripts/import-content.mjs openapi ./openapi.yaml my-api v1 en https://example.com/api MIT
