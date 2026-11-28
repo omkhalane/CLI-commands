@@ -4,3 +4,23 @@
 @media(min-width:1001px){.ws-layout{grid-template-columns:170px minmax(0,var(--ws-editor-share,50fr)) minmax(0,var(--ws-preview-share,50fr))}}.ws-open-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.ws-open-tabs button{font-size:.78rem;padding:5px 8px}.ws-open-tabs button[aria-pressed=true]{background:var(--accentbg);color:var(--accent);border-color:var(--accent)}.ws-pane .CodeMirror{height:420px!important;max-width:100%}.ws-pane .CodeMirror-scroll{min-height:200px}.CodeMirror-hints{z-index:120}.ws-pane .CodeMirror pre{background:transparent;border:0;padding:0}.ws-pane .CodeMirror-gutter{background:transparent}.ws-pane .CodeMirror-focused{outline:2px solid var(--accent)}
 
 #cs-view>progress{width:100%;height:8px;accent-color:var(--accent);margin:12px 0}#cs-view .core-panel{margin:12px 0}#cs-view li{padding:8px 0;border-bottom:1px solid var(--border)}#cs-view li p{margin:.3rem 0 .3rem 1.4rem;font-size:.88rem;color:var(--muted)}
+
+/* Shared interaction, reading and responsive refinements. */
+.core-header .actions>a.core-repo-link{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font-size:.85rem}
+.core-header .core-current-group{color:var(--accent);font-weight:650}
+.core-header .nav a,.core-header .nav summary,.core-header button{min-height:36px}
+.core-header .nav summary{display:flex;align-items:center;gap:3px}
+.core-tool-card{min-height:112px;transition:background-color .15s,border-color .15s}
+.core-tool-card:focus-visible,.core-header :focus-visible,.core-panel :focus-visible,.core-dialog :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.core-goal-grid .core-tool-card{padding:24px;min-height:160px;justify-content:center}
+.core-goal-grid .core-tool-card strong{font-size:1.25rem;line-height:1.3;letter-spacing:-.025em}
+.core-goal-grid .core-eyebrow{margin:0 0 8px}
+.core-hero p{max-width:62ch;line-height:1.65}
+.core-section>h2{margin-bottom:12px}
+.core-dialog textarea{max-width:100%}
+.core-panel button:disabled,.core-actions button:disabled{cursor:not-allowed;opacity:.65}
+.core-panel pre,.core-scroll,.article pre{overscroll-behavior:contain}
+.core-footer-nav a{min-height:32px;display:inline-flex;align-items:center}
+@media(max-width:650px){.core-header .actions>a.core-repo-link{display:none}.core-header button,.core-header .nav a,.core-header .nav summary,.core-reader button{min-height:44px}.core-header .actions{min-width:0;flex-wrap:wrap}.core-goal-grid .core-tool-card{min-height:110px;padding:16px}.core-dialog{padding:16px}.core-panel{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.core-tool-card{transition:none}}
+@media print{.core-header,.core-reader,.core-footer-nav,.core-toast,.core-doc-nav,.core-doc-toc{display:none!important}.core-wide,.core-doc-layout,.doc-layout{display:block!important;max-width:none!important;padding:0!important}.core-code-collapsed pre{max-height:none;overflow:visible}}
