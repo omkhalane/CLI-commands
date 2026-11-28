@@ -1,3 +1,4 @@
+import './platform-next-test.mjs';
 import './learning-contracts-test.mjs';
 import './source-adapter-test.mjs';
 import './hybrid-test.mjs';
