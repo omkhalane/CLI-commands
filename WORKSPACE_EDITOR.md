@@ -1,0 +1,3 @@
+# Advanced web workspace editor
+
+The workspace includes a locally bundled CodeMirror editor, with the existing textarea as a fallback. Select Advanced editor to use syntax modes, line numbers, folding, bracket matching, automatic bracket pairs, search, multiple selections, language-dependent completion suggestions, open-file tabs and panel width control. Completion is local CodeMirror hinting rather than a language server or full IntelliSense. Existing workspace limits and classic-script sandbox remain unchanged. Native execution, module resolution, package-managed framework projects, debugger and terminal still require separate work.
