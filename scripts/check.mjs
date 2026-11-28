@@ -1,3 +1,4 @@
+import './zip-test.mjs';
 import './foundation-test.mjs';
 import './platform-test.mjs';
 import assert from 'node:assert/strict';
