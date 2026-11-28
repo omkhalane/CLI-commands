@@ -5,9 +5,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node scripts/build.mjs && node scripts/check.mjs && node scripts/edge-test.mjs",
+    "test": "node scripts/build.mjs && node scripts/build.mjs --check && node scripts/check.mjs && node scripts/edge-test.mjs && node scripts/site-audit.mjs && node scripts/secret-check.mjs",
     "audit": "node scripts/site-audit.mjs",
-    "assistant": "node scripts/assistant-server.mjs"
+    "assistant": "node scripts/assistant-server.mjs",
+    "test:browser": "node scripts/browser-test.mjs",
+    "audit:browser": "node scripts/site-browser-audit.mjs"
   },
   "dependencies": {
     "@mdn/browser-compat-data": "8.1.10",
