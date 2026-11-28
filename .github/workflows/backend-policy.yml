@@ -41,3 +41,5 @@ jobs:
           SQL
       - run: psql -h localhost -U postgres -d autodocs_test -v ON_ERROR_STOP=1 -f backend/schema.sql
       - run: psql -h localhost -U postgres -d autodocs_test -v ON_ERROR_STOP=1 -f backend/policy-test.sql
+      - run: psql -h localhost -U postgres -d autodocs_test -v ON_ERROR_STOP=1 -f backend/002-profile-moderation.sql
+      - run: psql -h localhost -U postgres -d autodocs_test -v ON_ERROR_STOP=1 -f backend/002-policy-test.sql

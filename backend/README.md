@@ -15,3 +15,7 @@ AutoDocs remains static and free to use without a backend. This optional integra
 Private backups exclude code workspace and snippet files. The backend does not run code or host AI inference. Review RLS, resource limits, quota abuse, data retention, account deletion and legal requirements before public deployment. SQL policy checks cover basic ownership and moderation but do not replace full Supabase integration/security testing.
 
 Sources: https://supabase.com/docs/guides/database/postgres/row-level-security and https://supabase.com/docs/guides/getting-started/api-keys.
+
+## Profile and moderation migration
+
+Apply `backend/002-profile-moderation.sql` after schema.sql. Profiles are private by default. A trusted database operator assigns moderators by inserting existing account UUIDs into `ad_private.moderators`; clients cannot assign this role. Moderation RPCs check the allowlist, resolve reports and record private audit entries. Production Supabase integration and abuse testing are still required. Profile deletion is not account deletion.

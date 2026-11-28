@@ -1,0 +1,27 @@
+begin;
+insert into auth.users(id) values ('00000000-0000-0000-0000-000000000011'),('00000000-0000-0000-0000-000000000012');
+insert into ad_private.moderators values ('00000000-0000-0000-0000-000000000012');
+insert into public.ad_roadmap_submission(id,user_id,title,graph) values ('10000000-0000-0000-0000-000000000011','00000000-0000-0000-0000-000000000011','Pending','{}');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000011',true);
+insert into public.ad_profile(user_id,alias,bio) values ('00000000-0000-0000-0000-000000000011','Private name','Private biography');
+do $$begin
+if public.ad_moderator_status() then raise exception 'Wrong moderator status';end if;
+begin perform public.ad_moderate_roadmap('10000000-0000-0000-0000-000000000011','approved');raise exception 'Unauthorized moderation allowed';exception when insufficient_privilege then null;end;
+end$$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000012',true);
+do $$begin if (select count(*) from public.ad_profile)<>0 then raise exception 'Private profile leaked';end if;
+if not public.ad_moderator_status() then raise exception 'Moderator unavailable';end if;end$$;
+select public.ad_moderate_roadmap('10000000-0000-0000-0000-000000000011','approved');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000011',true);
+update public.ad_profile set public_visible=true where user_id='00000000-0000-0000-0000-000000000011';
+insert into public.ad_roadmap_report(reporter_id,roadmap_id,reason) values ('00000000-0000-0000-0000-000000000011','10000000-0000-0000-0000-000000000011','Test report');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000012',true);
+do $$begin if (select count(*) from public.ad_roadmap_report)<>1 then raise exception 'Moderator cannot see report';end if;end$$;
+select public.ad_moderate_roadmap('10000000-0000-0000-0000-000000000011','rejected');
+reset role;
+do $$begin if (select count(*) from ad_private.moderation_audit)<>2 then raise exception 'Audit missing';end if;
+if (select count(*) from public.ad_roadmap_report where resolved_at is not null)<>1 then raise exception 'Report not resolved';end if;end$$;
+set local role anon;
+do $$begin if (select count(alias) from public.ad_profile)<>1 then raise exception 'Public profile unavailable';end if;end$$;
+rollback;

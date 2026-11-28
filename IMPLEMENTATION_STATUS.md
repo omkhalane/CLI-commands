@@ -14,3 +14,7 @@ The public site is static by default. This is a substantial independent develope
 | Quality | Build/link/syntax checks, coding and search tests, browser smoke tests, backend policy workflow, local runner workflow | Broader runtime verification, complete penetration/accessibility/performance audits, verified search-engine ownership and indexing |
 
 For backend configuration see backend/README.md. For native code execution, versioned retrieval and local AI setup see LOCAL_TOOLS.md. Run the build before serving. Never expose the local runner as a public execution service.
+
+## Structural implementation update
+
+The new shared shell, empty versioned library registry, Markdown/OpenAPI import CLI, imported-library retrieval, graph studio, assessment engine, workspace enhancements, offline manager, optional remote API adapter and optional profile/moderation migration are independent of future content migration. See PLATFORM_ARCHITECTURE.md. Existing corpus data is preserved. Full MDX component evaluation, advanced IDE capabilities, native multi-tenant execution, neural retrieval, hosted AI, automatic synchronization, OAuth, live provider provisioning, and site-wide production audits remain outstanding.

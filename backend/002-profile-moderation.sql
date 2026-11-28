@@ -1,0 +1,37 @@
+begin;
+create table public.ad_profile(user_id uuid primary key references auth.users(id) on delete cascade,alias text not null check(char_length(alias) between 1 and 80),bio text not null default '' check(char_length(bio)<=500),public_visible boolean not null default false);
+create table ad_private.moderators(user_id uuid primary key references auth.users(id) on delete cascade);
+revoke all on ad_private.moderators from public,anon,authenticated;
+create function ad_private.is_moderator() returns boolean language sql stable security definer set search_path='' as $$select exists(select 1 from ad_private.moderators where user_id=(select auth.uid()))$$;
+revoke all on function ad_private.is_moderator() from public,anon,authenticated;
+grant execute on function ad_private.is_moderator() to authenticated;
+create table public.ad_roadmap_report(id uuid primary key default gen_random_uuid(),reporter_id uuid not null references auth.users(id) on delete cascade,roadmap_id uuid not null references public.ad_roadmap_submission(id) on delete cascade,reason text not null check(char_length(reason) between 1 and 500),created_at timestamptz not null default now(),resolved_at timestamptz,unique(reporter_id,roadmap_id));
+create table ad_private.moderation_audit(id bigint generated always as identity primary key,moderator_id uuid,roadmap_id uuid not null,action text not null check(action in ('approved','rejected')),created_at timestamptz not null default now());
+revoke all on ad_private.moderation_audit from public,anon,authenticated;
+alter table public.ad_profile enable row level security;
+alter table public.ad_roadmap_report enable row level security;
+revoke all on public.ad_profile,public.ad_roadmap_report from public,anon,authenticated;
+grant select,insert,update,delete on public.ad_profile to authenticated;
+grant select(alias,bio,public_visible) on public.ad_profile to anon;
+grant select on public.ad_roadmap_report to authenticated;
+grant insert(reporter_id,roadmap_id,reason) on public.ad_roadmap_report to authenticated;
+create policy profile_owner on public.ad_profile for all to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy profile_public on public.ad_profile for select to anon,authenticated using(public_visible);
+create policy report_read on public.ad_roadmap_report for select to authenticated using(reporter_id=(select auth.uid()) or ad_private.is_moderator());
+create policy report_create on public.ad_roadmap_report for insert to authenticated with check(reporter_id=(select auth.uid()) and resolved_at is null and exists(select 1 from public.ad_roadmap_submission s where s.id=roadmap_id and s.status='approved'));
+create policy roadmap_mod_read on public.ad_roadmap_submission for select to authenticated using(ad_private.is_moderator());
+create function public.ad_moderate_roadmap(p_id uuid,p_action text) returns void language plpgsql security definer set search_path='' as $$
+begin
+if not ad_private.is_moderator() then raise exception 'Moderator required' using errcode='42501';end if;
+if p_action not in ('approved','rejected') then raise exception 'Invalid action';end if;
+update public.ad_roadmap_submission set status=p_action where id=p_id;
+if not found then raise exception 'Unknown roadmap';end if;
+update public.ad_roadmap_report set resolved_at=now() where roadmap_id=p_id and resolved_at is null;
+insert into ad_private.moderation_audit(moderator_id,roadmap_id,action) values ((select auth.uid()),p_id,p_action);
+end$$;
+revoke all on function public.ad_moderate_roadmap(uuid,text) from public,anon,authenticated;
+grant execute on function public.ad_moderate_roadmap(uuid,text) to authenticated;
+create function public.ad_moderator_status() returns boolean language sql stable security definer set search_path='' as $$select ad_private.is_moderator()$$;
+revoke all on function public.ad_moderator_status() from public,anon,authenticated;
+grant execute on function public.ad_moderator_status() to authenticated;
+commit;
