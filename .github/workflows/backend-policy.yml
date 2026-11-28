@@ -27,7 +27,7 @@ jobs:
     env:
       PGPASSWORD: disposable-test-password
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Initialize mock Supabase auth roles
         run: |
           psql -h localhost -U postgres -d autodocs_test -v ON_ERROR_STOP=1 <<'SQL'
