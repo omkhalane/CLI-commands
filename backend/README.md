@@ -19,3 +19,7 @@ Sources: https://supabase.com/docs/guides/database/postgres/row-level-security a
 ## Profile and moderation migration
 
 Apply `backend/002-profile-moderation.sql` after schema.sql. Profiles are private by default. A trusted database operator assigns moderators by inserting existing account UUIDs into `ad_private.moderators`; clients cannot assign this role. Moderation RPCs check the allowlist, resolve reports and record private audit entries. Production Supabase integration and abuse testing are still required. Profile deletion is not account deletion.
+
+## Migration 003: conflict-safe backups
+
+Apply `backend/003-backup-revision.sql`. Direct writes to the backup table are revoked for authenticated users; the save/delete RPCs enforce ownership and compare-and-swap revision checks. Check or download the remote revision before uploading. On a conflict, download the newer copy, review differences locally, and explicitly reconcile before retrying. No automatic merge is performed. The signed-in password change uses Supabase Auth; password recovery, OAuth and account deletion are not implemented here. Verify live provider behavior before production.
