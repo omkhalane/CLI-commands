@@ -4,6 +4,10 @@ Search logs, transform text and extract structured JSON data.
 
 **Topic:** Shell · **Level:** Intermediate
 
+## Overview
+
+grep selects records, sed edits streams, awk processes fields and records, and jq understands structured JSON. Pick the tool that understands the input format.
+
 ## Before you begin
 
 Examples use GNU-style tools where noted; jq and ripgrep may need installation.
@@ -52,27 +56,33 @@ jq -r '.items[] | .name' data.json
 
 Print names from an array of objects.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Filter a log using grep, aggregate a text file using sort and uniq, and extract a JSON field using jq. Keep intermediate outputs visible while developing a pipeline.
 
 ```text
 printf '%s\n' '{"name":"CLI"}' > data.json
 jq -r '.name' data.json
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+A grep no-match result is not the same as an I/O error. Invalid JSON should be handled as a parse failure instead of relying on an empty result.
+
+## Safety and portability
 
 Review output before using in-place editing. Use a CSV-aware parser for quoted CSV fields; awk field splitting alone is not sufficient.
 
-## Official reference
+## See also
 
-- https://jqlang.org/manual/
-
-## Related guides
-
+- [Official documentation](https://jqlang.org/manual/)
 - [Terminal fundamentals](terminal.md)
 - [Bash scripting and pipelines](bash.md)
 - [Command-line troubleshooting workflow](troubleshooting.md)
+- [Shell quoting and expansion](shell-expansion.md)
+- [grep reference](../reference/grep.md)
+- [sed reference](../reference/sed.md)
+- [awk reference](../reference/awk.md)
+- [jq reference](../reference/jq.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/text-tools/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/text-tools/)

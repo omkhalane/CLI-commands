@@ -4,6 +4,10 @@ Work with package.json, npm dependencies, scripts and reproducible installs.
 
 **Topic:** Development · **Level:** Beginner
 
+## Overview
+
+package.json describes a package and scripts; package-lock.json records a resolved dependency tree. npm ci is intended for reproducible installs when both agree.
+
 ## Before you begin
 
 Install Node.js and npm. Run project commands in the directory containing package.json.
@@ -64,9 +68,9 @@ npm outdated
 
 Inspect available dependency updates.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Use npm ci in a clean checkout, inspect available scripts and run tests. Review lockfile changes after dependency updates.
 
 ```text
 npm ci
@@ -74,18 +78,21 @@ npm run
 npm test
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If npm ci fails, check the lockfile and Node version. Do not replace the lockfile without understanding why it disagrees.
+
+## Safety and portability
 
 Dependencies and lifecycle scripts may execute code. Review unfamiliar packages and never apply npm audit fix --force blindly; it can introduce breaking changes.
 
-## Official reference
+## See also
 
-- https://docs.npmjs.com/cli/
-
-## Related guides
-
+- [Official documentation](https://docs.npmjs.com/cli/)
 - [Python and pip command line](python.md)
 - [Windows PowerShell essentials](powershell.md)
 - [SQLite command-line database](sqlite.md)
+- [Make and task automation](make.md)
+- [npm ci reference](../reference/npm-ci.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/node/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/node/)

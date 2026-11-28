@@ -4,6 +4,10 @@ Create and inspect tar, gzip and ZIP archives safely.
 
 **Topic:** Linux · **Level:** Beginner
 
+## Overview
+
+An archive stores files and metadata together. Compression is separate: tar can pass its output through gzip or another compressor. ZIP combines both capabilities.
+
 ## Before you begin
 
 Archiving combines files; compression reduces their size. A .tar.gz does both.
@@ -52,9 +56,9 @@ gzip -k notes.txt
 
 Compress a file while retaining the original.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Create a small archive, list it, extract into a separate folder, and compare expected file contents before deleting any source files.
 
 ```text
 mkdir -p project
@@ -63,18 +67,21 @@ tar -czf backup.tar.gz project/
 tar -tzf backup.tar.gz
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+Unexpected extraction paths or links can be unsafe. Inspect the listing and use a dedicated directory.
+
+## Safety and portability
 
 Inspect untrusted archives for unexpected paths, symlinks and excessive size. Extract as an unprivileged user into an empty directory.
 
-## Official reference
+## See also
 
-- https://www.gnu.org/software/tar/manual/
-
-## Related guides
-
+- [Official documentation](https://www.gnu.org/software/tar/manual/)
 - [Linux files and directories](linux-files.md)
 - [Linux permissions and ownership](permissions.md)
 - [Linux processes, services and disk usage](processes.md)
+- [Networking and HTTP commands](networking.md)
+- [tar reference](../reference/tar.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/archives/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/archives/)

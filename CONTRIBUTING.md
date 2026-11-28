@@ -1,5 +1,7 @@
-# Contributing
+# Contributing to CLI Commands
 
-Edit `content/guides.json` rather than generated pages. Each article is an array of slug, title, category, level, description, prerequisites, command/description pairs, workflow commands, safety notes and official reference URL. Use unique lowercase slugs, accurate platform notes, descriptive titles and practical, non-destructive examples. Explain placeholders, prerequisites, expected behavior and any destructive side effects. Do not include credentials or recommend bypassing security controls.
+Edit `content/library.json` (canonical content). Guides use slug, title, category, level, description, prerequisites, command pairs, example workflow, safety notes and official URL. Reference entries use slug, title, category, description, syntax, platform assumptions, options, example pairs, caveats, related guide slug and official URL. Glossary entries are term/definition pairs. The deep object provides guide-specific overview, example explanation and troubleshooting text.
 
-Run `node scripts/build.mjs` followed by `node scripts/build.mjs --check`. Review the generated Markdown and HTML, test examples in a disposable environment, and check search, keyboard navigation and mobile layout. Open a pull request explaining changes and any platform-specific assumptions.
+Use original explanations, accurate syntax, explicit platform assumptions, safe examples and links to official manuals. Do not imply examples were tested if they were not. Avoid secrets, destructive defaults and unverified compatibility claims.
+
+Run `node scripts/build.mjs` and `node scripts/build.mjs --check`. Review rendered articles, links, search, keyboard navigation and both color themes. Test examples in a disposable environment. Submit a pull request with the reason for each change.

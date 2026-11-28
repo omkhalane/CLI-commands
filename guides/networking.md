@@ -4,6 +4,10 @@ Diagnose DNS, network interfaces, ports and HTTP requests.
 
 **Topic:** Linux · **Level:** Intermediate
 
+## Overview
+
+Troubleshoot in layers: local interface, routing, DNS resolution, transport connection, TLS, then HTTP response. A success at one layer does not guarantee the next layer works.
+
 ## Before you begin
 
 Use these diagnostic commands on systems and endpoints you are authorized to access.
@@ -52,9 +56,9 @@ ss -tuln
 
 List listening TCP and UDP sockets on Linux.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Compare dig with curl: the first tests DNS, while the second tests an actual request. Inspect listening sockets using ss to determine whether a local service is bound to the intended interface.
 
 ```text
 ip route
@@ -62,18 +66,21 @@ dig example.com
 curl -I https://example.com
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+A DNS failure differs from a connection timeout or a 403 response. Preserve the exact error and avoid changing firewall settings as a first response.
+
+## Safety and portability
 
 Do not disable TLS verification to solve certificate problems. Never paste credentials into URLs or public logs.
 
-## Official reference
+## See also
 
-- https://curl.se/docs/manpage.html
-
-## Related guides
-
+- [Official documentation](https://curl.se/docs/manpage.html)
 - [Linux files and directories](linux-files.md)
 - [Linux permissions and ownership](permissions.md)
 - [Linux processes, services and disk usage](processes.md)
+- [Linux package management](packages.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/networking/)
+
+[Web article](https://omkhalane.github.io/CLI-commands/guides/networking/)

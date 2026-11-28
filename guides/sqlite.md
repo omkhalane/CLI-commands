@@ -4,6 +4,10 @@ Inspect a local SQLite database, create tables and export query results.
 
 **Topic:** Development · **Level:** Beginner
 
+## Overview
+
+SQLite stores a database in a file. SQL statements operate on data; dot commands are interpreted by the sqlite3 shell rather than the SQL engine.
+
 ## Before you begin
 
 Install the sqlite3 CLI. Use a throwaway database for practice.
@@ -58,9 +62,9 @@ sqlite3 practice.db '.backup backup.db'
 
 Create a database backup from the operating-system shell.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Open a disposable database, create a table, insert a row and query it. Use .schema to verify structure.
 
 ```text
 sqlite3 practice.db
@@ -70,18 +74,21 @@ SELECT * FROM notes;
 .quit
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+A locked database can indicate another transaction. Avoid copying a live database file as a backup without considering journal or WAL files.
+
+## Safety and portability
 
 Back up valuable databases before destructive SQL. Parameterize queries in application code; never concatenate user input into SQL.
 
-## Official reference
+## See also
 
-- https://sqlite.org/cli.html
-
-## Related guides
-
+- [Official documentation](https://sqlite.org/cli.html)
 - [Python and pip command line](python.md)
 - [Node.js and npm commands](node.md)
 - [Windows PowerShell essentials](powershell.md)
+- [Make and task automation](make.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/sqlite/)
+
+[Web article](https://omkhalane.github.io/CLI-commands/guides/sqlite/)

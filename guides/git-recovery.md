@@ -4,6 +4,10 @@ Unstage files, undo published commits and recover local history safely.
 
 **Topic:** Git · **Level:** Intermediate
 
+## Overview
+
+Undo operations differ in which Git states they affect. restore --staged only changes the index; revert adds a commit; reset can move the branch and optionally overwrite local files.
+
 ## Before you begin
 
 Distinguish the working tree, staging area and commit history before choosing an undo command.
@@ -52,9 +56,9 @@ git stash push -u -m "work in progress"
 
 Temporarily store tracked and untracked changes.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Create a rescue branch at HEAD before trying history changes. Use git reflog to find previous local reference positions.
 
 ```text
 git status
@@ -62,17 +66,22 @@ git log --oneline -n 5
 git reflog
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+Reflog cannot reconstruct uncommitted content discarded by a hard reset. Make a backup or stash before risky operations.
+
+## Safety and portability
 
 git reset --hard and git restore without --staged can discard local work. Prefer revert on shared history. Reflog is local and cannot guarantee recovery of uncommitted data.
 
-## Official reference
+## See also
 
-- https://git-scm.com/docs/git-reset
-
-## Related guides
-
+- [Official documentation](https://git-scm.com/docs/git-reset)
 - [Git basics and commits](git-basics.md)
 - [Git branches, merges and remotes](git-branches.md)
+- [Git diffs and inspection](git-diff.md)
+- [Git rebase, conflicts and stashing](git-rebase.md)
+- [git reset reference](../reference/git-reset.md)
+- [git revert reference](../reference/git-revert.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/git-recovery/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/git-recovery/)

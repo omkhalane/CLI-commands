@@ -4,6 +4,10 @@ Understand chmod, chown, groups and least-privilege file access.
 
 **Topic:** Linux · **Level:** Intermediate
 
+## Overview
+
+Permissions consist of read (4), write (2), and execute (1) bits for owner, group, and others. For directories, read lists names, write changes entries, and execute permits traversal.
+
 ## Before you begin
 
 Permissions apply to owner, group and others. Directory execute permission controls traversal.
@@ -52,9 +56,9 @@ chown user:group file.txt
 
 Change ownership; replace user and group with real names and use elevated privileges only if authorized.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+A mode of 640 gives the owner read/write and the group read-only access. A mode of 750 on a directory gives the owner full access and the group read/traverse access.
 
 ```text
 touch private.txt
@@ -62,18 +66,21 @@ chmod 600 private.txt
 ls -l private.txt
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+Permission denied can be caused by a parent directory, ownership, ACLs, or mandatory access controls. Inspect the path rather than blindly granting write access.
+
+## Safety and portability
 
 Avoid chmod 777 as a troubleshooting shortcut. Changing ownership or permissions can expose data or break services.
 
-## Official reference
+## See also
 
-- https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html
-
-## Related guides
-
+- [Official documentation](https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html)
 - [Linux files and directories](linux-files.md)
 - [Linux processes, services and disk usage](processes.md)
 - [Networking and HTTP commands](networking.md)
+- [Linux package management](packages.md)
+- [chmod reference](../reference/chmod.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/permissions/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/permissions/)

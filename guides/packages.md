@@ -4,6 +4,10 @@ Install and inspect packages using APT, DNF and Pacman.
 
 **Topic:** Linux · **Level:** Beginner
 
+## Overview
+
+A package manager maintains package metadata, dependency relationships, and installed files. Updating indexes is not the same as upgrading installed software.
+
 ## Before you begin
 
 Choose the package manager for your distribution. Installation changes the system and usually requires administrator privileges.
@@ -52,27 +56,30 @@ sudo pacman -Syu ripgrep
 
 Perform a full upgrade and install on Arch; review the transaction.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Search and inspect a package before installing it. Check the distribution documentation for the supported update procedure.
 
 ```text
 apt search ripgrep
 apt show ripgrep
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If installation fails, inspect the exact dependency or repository error. Avoid mixing incompatible package repositories.
+
+## Safety and portability
 
 Do not mix package managers or install random scripts with root privileges. Review upgrades and package removals before approving.
 
-## Official reference
+## See also
 
-- https://manpages.debian.org/apt
-
-## Related guides
-
+- [Official documentation](https://manpages.debian.org/apt)
 - [Linux files and directories](linux-files.md)
 - [Linux permissions and ownership](permissions.md)
 - [Linux processes, services and disk usage](processes.md)
+- [Networking and HTTP commands](networking.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/packages/)
+
+[Web article](https://omkhalane.github.io/CLI-commands/guides/packages/)

@@ -4,6 +4,10 @@ Run containers, inspect logs, build images and use Docker Compose.
 
 **Topic:** DevOps · **Level:** Intermediate
 
+## Overview
+
+An image is an immutable template; a container is an instance running or stopped. Networks connect containers, while volumes store persistent data separately from container filesystems.
+
 ## Before you begin
 
 Install and start Docker. Examples assume a local Docker engine.
@@ -64,9 +68,9 @@ docker compose down
 
 Stop and remove Compose containers and networks.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Run a disposable hello-world container, inspect its exit, and compare docker ps with docker ps -a.
 
 ```text
 docker version
@@ -74,17 +78,21 @@ docker run --rm hello-world
 docker ps -a
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If a container exits, read its logs and inspect its configuration. Restarting cannot fix an invalid image, missing dependency or misconfigured command.
+
+## Safety and portability
 
 Docker socket access is effectively privileged. Avoid untrusted images, privileged containers and broad host mounts. Volume removal can destroy persistent data.
 
-## Official reference
+## See also
 
-- https://docs.docker.com/reference/cli/docker/
-
-## Related guides
-
+- [Official documentation](https://docs.docker.com/reference/cli/docker/)
 - [SSH and secure file transfer](ssh.md)
 - [Kubernetes kubectl essentials](kubernetes.md)
+- [Reading and troubleshooting logs](logs.md)
+- [Docker Compose applications](containers-compose.md)
+- [docker run reference](../reference/docker-run.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/docker/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/docker/)

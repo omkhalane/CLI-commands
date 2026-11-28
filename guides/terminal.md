@@ -4,6 +4,10 @@ Learn the command line, paths, quoting, help and command exit status.
 
 **Topic:** Shell · **Level:** Beginner
 
+## Overview
+
+A terminal is the interface, while the shell is the interpreter. When you enter a line, the shell parses words and expansions, resolves the command, starts the program or runs a built-in, and exposes its exit status.
+
 ## Before you begin
 
 Start in a disposable directory. Commands are interpreted by your shell; examples use Bash on Linux unless stated otherwise.
@@ -46,9 +50,9 @@ printf '%s\n' "$?"
 
 Inspect the preceding command's exit status: zero usually means success.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+In a fresh directory, compare pwd with ls. The first prints your location; the second lists its entries. Use man or --help before copying an unfamiliar example.
 
 ```text
 mkdir -p ~/cli-practice
@@ -57,18 +61,21 @@ printf '%s\n' 'Hello terminal' > hello.txt
 cat hello.txt
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If a command cannot be found, inspect command -v and PATH. If it exists but will not run, inspect permissions and whether the required interpreter is installed.
+
+## Safety and portability
 
 A shell expands variables, globs and substitutions before running commands. Quote variable expansions unless splitting is intentional. Redirection with > overwrites files.
 
-## Official reference
+## See also
 
-- https://www.gnu.org/software/bash/manual/
-
-## Related guides
-
+- [Official documentation](https://www.gnu.org/software/bash/manual/)
 - [Bash scripting and pipelines](bash.md)
 - [Text processing with grep, sed, awk and jq](text-tools.md)
 - [Command-line troubleshooting workflow](troubleshooting.md)
+- [Shell quoting and expansion](shell-expansion.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/terminal/)
+
+[Web article](https://omkhalane.github.io/CLI-commands/guides/terminal/)

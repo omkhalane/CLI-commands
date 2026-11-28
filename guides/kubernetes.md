@@ -4,6 +4,10 @@ Inspect contexts, workloads, logs and rollout status using kubectl.
 
 **Topic:** DevOps · **Level:** Intermediate
 
+## Overview
+
+kubectl reads your kubeconfig and talks to a cluster API. Namespaces scope most workloads; deployments manage replicas and pods execute containers.
+
 ## Before you begin
 
 Use a test cluster and confirm your current context and namespace before making changes.
@@ -58,9 +62,9 @@ kubectl diff -f manifest.yaml
 
 Preview differences against a manifest.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Confirm context and namespace before inspecting pods. Use describe for events and logs for application output.
 
 ```text
 kubectl config current-context
@@ -68,17 +72,21 @@ kubectl get pods -n default
 kubectl get events -n default
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+Pending, CrashLoopBackOff and ImagePullBackOff describe different problems. Inspect events before changing configuration.
+
+## Safety and portability
 
 Avoid applying manifests from unknown sources. Check contexts and RBAC; logs and manifests may contain secrets. kubectl diff returns 1 when differences exist.
 
-## Official reference
+## See also
 
-- https://kubernetes.io/docs/reference/kubectl/
-
-## Related guides
-
+- [Official documentation](https://kubernetes.io/docs/reference/kubectl/)
 - [SSH and secure file transfer](ssh.md)
 - [Docker containers and images](docker.md)
+- [Reading and troubleshooting logs](logs.md)
+- [Docker Compose applications](containers-compose.md)
+- [kubectl get reference](../reference/kubectl-get.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/kubernetes/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/kubernetes/)

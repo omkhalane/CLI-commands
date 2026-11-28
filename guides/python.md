@@ -4,6 +4,10 @@ Create isolated Python environments, install dependencies and run scripts.
 
 **Topic:** Development · **Level:** Beginner
 
+## Overview
+
+A Python virtual environment isolates installed packages from other projects. Invoking python -m pip binds pip to the chosen interpreter.
+
 ## Before you begin
 
 Examples use Python 3 and Bash. On Windows, activate with .venv\Scripts\Activate.ps1 in PowerShell.
@@ -58,9 +62,9 @@ deactivate
 
 Leave the virtual environment.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Create a virtual environment, activate it, verify python version and install project requirements. Keep the dependency manifest in version control.
 
 ```text
 python3 -m venv .venv
@@ -69,18 +73,21 @@ python --version
 deactivate
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If imports fail despite installing a package, compare the interpreter used for installation and execution.
+
+## Safety and portability
 
 Install packages from trusted sources and pin dependencies for reproducibility. The development HTTP server is not a production server; serve only a dedicated public directory.
 
-## Official reference
+## See also
 
-- https://docs.python.org/3/tutorial/venv.html
-
-## Related guides
-
+- [Official documentation](https://docs.python.org/3/tutorial/venv.html)
 - [Node.js and npm commands](node.md)
 - [Windows PowerShell essentials](powershell.md)
 - [SQLite command-line database](sqlite.md)
+- [Make and task automation](make.md)
+- [python -m pip reference](../reference/pip.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/python/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/python/)

@@ -4,6 +4,10 @@ Write small Bash scripts with variables, loops, pipes and error handling.
 
 **Topic:** Shell · **Level:** Intermediate
 
+## Overview
+
+Shell pipelines connect streams, while control constructs select which commands run. An exit status conveys success or failure; the last command normally determines pipeline status unless pipefail is enabled.
+
 ## Before you begin
 
 Use Bash for these examples; POSIX sh does not support every Bash feature.
@@ -46,9 +50,9 @@ bash script.sh
 
 Execute a reviewed script using Bash.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Validate a script with bash -n and test it on small inputs. Use printf for predictable output and quote variable expansions.
 
 ```text
 printf '%s\n' ok ERROR ok > app.log
@@ -56,18 +60,21 @@ grep -n 'ERROR' app.log
 bash -c 'set -euo pipefail; printf "%s\n" ready'
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+set -e does not handle all error cases. Test expected failures explicitly and avoid assuming that a pipeline succeeded merely because its final command did.
+
+## Safety and portability
 
 Quote expansions and use -- when tools support it for filenames beginning with a hyphen. set -e has exceptions; explicitly handle expected failures. Avoid eval on untrusted strings.
 
-## Official reference
+## See also
 
-- https://www.gnu.org/software/bash/manual/
-
-## Related guides
-
+- [Official documentation](https://www.gnu.org/software/bash/manual/)
 - [Terminal fundamentals](terminal.md)
 - [Text processing with grep, sed, awk and jq](text-tools.md)
 - [Command-line troubleshooting workflow](troubleshooting.md)
+- [Shell quoting and expansion](shell-expansion.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/bash/)
+
+[Web article](https://omkhalane.github.io/CLI-commands/guides/bash/)

@@ -4,6 +4,10 @@ Install and authenticate gh, clone repositories and inspect GitHub projects.
 
 **Topic:** GitHub · **Level:** Beginner
 
+## Overview
+
+GitHub CLI communicates with GitHub's API and can invoke Git for repository operations. Authentication grants scoped access to an account; Git identity is separate.
+
 ## Before you begin
 
 Install the official GitHub CLI and use gh auth login. GitHub CLI authenticates API requests with a token; SSH can be selected for Git transport.
@@ -58,9 +62,9 @@ gh api user --jq .login
 
 Print the authenticated account login.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Run gh auth status, then list repositories and inspect the selected repository before opening issues or pull requests.
 
 ```text
 gh auth status
@@ -68,16 +72,19 @@ gh repo list --limit 10
 gh api user --jq .login
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If authorization fails, verify the selected account, repository access and organization SSO requirements without printing tokens.
+
+## Safety and portability
 
 Choose appropriate token scopes; never share tokens or gh auth token output. Repository deletion is irreversible in many cases; use the web confirmation flow only after verifying ownership.
 
-## Official reference
+## See also
 
-- https://cli.github.com/manual/
-
-## Related guides
-
+- [Official documentation](https://cli.github.com/manual/)
 - [GitHub issues, pull requests and Actions](github-workflows.md)
+- [GitHub Actions debugging](github-actions.md)
+- [gh auth reference](../reference/gh-auth.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/github-cli/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/github-cli/)

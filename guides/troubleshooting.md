@@ -4,6 +4,10 @@ Diagnose command not found, permissions, failed builds and network errors system
 
 **Topic:** Shell · **Level:** Beginner
 
+## Overview
+
+Diagnose failures from evidence: reproduce, inspect inputs and versions, isolate the failing layer, then change one thing at a time.
+
 ## Before you begin
 
 Start with the exact error and the least invasive diagnostic. Record tool versions and reproduction steps.
@@ -52,9 +56,9 @@ git status -sb
 
 Check repository state before changing code.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Keep the command and exact output. Check working directory, dependencies, permissions and environment before trying configuration changes.
 
 ```text
 pwd
@@ -63,18 +67,21 @@ git --version
 git status -sb
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+If the problem disappears after a change, document what changed and why. Redact private details when sharing a reproduction.
+
+## Safety and portability
 
 Do not fix permission errors by defaulting to sudo or chmod 777. Redact secrets, usernames and private URLs before sharing logs.
 
-## Official reference
+## See also
 
-- https://www.gnu.org/software/bash/manual/
-
-## Related guides
-
+- [Official documentation](https://www.gnu.org/software/bash/manual/)
 - [Terminal fundamentals](terminal.md)
 - [Bash scripting and pipelines](bash.md)
 - [Text processing with grep, sed, awk and jq](text-tools.md)
+- [Shell quoting and expansion](shell-expansion.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/troubleshooting/)
+
+[Web article](https://omkhalane.github.io/CLI-commands/guides/troubleshooting/)

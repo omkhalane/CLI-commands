@@ -4,6 +4,10 @@ Manage issues, PRs, CI workflows and releases from the terminal.
 
 **Topic:** GitHub · **Level:** Intermediate
 
+## Overview
+
+Issues track work; pull requests propose changes; Actions runs automated jobs; releases package named versions. Each uses its own identifier.
+
 ## Before you begin
 
 Run from a GitHub repository clone after authenticating with gh.
@@ -76,9 +80,9 @@ gh cache list
 
 Inspect Actions caches.
 
-## Practical workflow
+## Examples
 
-Run each line in the stated environment, reviewing the output before continuing.
+Inspect a pull request and its checks, then read workflow output before deciding whether to merge or rerun a job.
 
 ```text
 gh pr list
@@ -86,16 +90,19 @@ gh run list --limit 5
 gh workflow list
 ```
 
-## Safety and troubleshooting
+## Troubleshooting
+
+A skipped check, a failed job, and a missing deployment are different states. Inspect the individual job logs instead of assuming a successful build means deployment succeeded.
+
+## Safety and portability
 
 Review code and CI before merging. Gists can contain sensitive data; secret gists are unlisted, not access-controlled. Do not run untrusted pull request code with privileged credentials.
 
-## Official reference
+## See also
 
-- https://cli.github.com/manual/gh
-
-## Related guides
-
+- [Official documentation](https://cli.github.com/manual/gh)
 - [GitHub CLI authentication and repositories](github-cli.md)
+- [GitHub Actions debugging](github-actions.md)
+- [gh pr reference](../reference/gh-pr.md)
 
-[All guides](../README.md) · [Web article](https://omkhalane.github.io/CLI-commands/guides/github-workflows/)
+[Web article](https://omkhalane.github.io/CLI-commands/guides/github-workflows/)

@@ -1057,5 +1057,598 @@
     ],
     "Do not fix permission errors by defaulting to sudo or chmod 777. Redact secrets, usernames and private URLs before sharing logs.",
     "https://www.gnu.org/software/bash/manual/"
+  ],
+  [
+    "shell-expansion",
+    "Shell quoting and expansion",
+    "Shell",
+    "Intermediate",
+    "Understand globbing, quoting, command substitution and word splitting.",
+    "Use Bash in a scratch directory. Expansion happens before a command receives its arguments.",
+    [
+      [
+        "printf '%s\\n' \"$HOME\"",
+        "Double quotes preserve spaces while allowing variable expansion."
+      ],
+      [
+        "printf '%s\\n' '$HOME'",
+        "Single quotes preserve literal text."
+      ],
+      [
+        "printf '%s\\n' ./*.txt",
+        "Expand a filename pattern before invoking printf."
+      ],
+      [
+        "name=$(basename \"$PWD\")",
+        "Capture standard output in a shell variable."
+      ],
+      [
+        "printf '%s\\n' \"${name:-unknown}\"",
+        "Use a fallback when the variable is unset or empty."
+      ]
+    ],
+    [
+      "name='two words'",
+      "printf '<%s>\\n' \"$name\"",
+      "printf '<%s>\\n' $name"
+    ],
+    "Avoid unquoted variables in file operations. Do not use eval to parse arbitrary input.",
+    "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html"
+  ],
+  [
+    "streams",
+    "Standard streams, redirection and pipes",
+    "Shell",
+    "Beginner",
+    "Connect standard input, output and error to files or other commands.",
+    "File descriptors 0, 1 and 2 normally refer to stdin, stdout and stderr.",
+    [
+      [
+        "printf '%s\\n' hello > output.txt",
+        "Redirect output, truncating the destination."
+      ],
+      [
+        "printf '%s\\n' world >> output.txt",
+        "Append without truncating."
+      ],
+      [
+        "wc -l < output.txt",
+        "Read standard input from a file."
+      ],
+      [
+        "ls missing 2> errors.txt",
+        "Capture standard error separately."
+      ],
+      [
+        "ls missing > combined.txt 2>&1",
+        "Send both output streams to one file."
+      ],
+      [
+        "sort output.txt | uniq",
+        "Connect the output of sort to uniq."
+      ]
+    ],
+    [
+      "printf '%s\\n' beta alpha beta > sample.txt",
+      "sort sample.txt | uniq -c",
+      "wc -l < sample.txt"
+    ],
+    "Redirections are evaluated left to right. Never redirect a command's output to the same input file unless the tool explicitly supports safe in-place updates.",
+    "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+  ],
+  [
+    "environment",
+    "Environment variables and PATH",
+    "Shell",
+    "Beginner",
+    "Configure environment variables and understand command lookup.",
+    "Shell variables are not automatically inherited by child processes unless exported.",
+    [
+      [
+        "printf '%s\\n' \"$PATH\"",
+        "Display the executable search path."
+      ],
+      [
+        "export APP_ENV=development",
+        "Export a variable to child processes."
+      ],
+      [
+        "APP_ENV=test printenv APP_ENV",
+        "Set a variable for one command invocation."
+      ],
+      [
+        "unset APP_ENV",
+        "Remove a shell variable."
+      ],
+      [
+        "type -a python3",
+        "Show how Bash resolves a command."
+      ],
+      [
+        "printf '%s\\n' \"$SHELL\"",
+        "Inspect the configured login shell; it need not be the active shell."
+      ]
+    ],
+    [
+      "export APP_ENV=development",
+      "printenv APP_ENV",
+      "unset APP_ENV"
+    ],
+    "Never commit .env files with secrets. Avoid adding writable or untrusted directories to the beginning of PATH.",
+    "https://www.gnu.org/software/bash/manual/html_node/Environment.html"
+  ],
+  [
+    "git-diff",
+    "Git diffs and inspection",
+    "Git",
+    "Intermediate",
+    "Inspect changes between the working tree, index, commits and branches.",
+    "Work inside a repository. Git diff shows different comparisons depending on its arguments.",
+    [
+      [
+        "git diff",
+        "Compare working tree with index."
+      ],
+      [
+        "git diff --cached",
+        "Compare index with HEAD."
+      ],
+      [
+        "git diff HEAD",
+        "Compare tracked working files with HEAD."
+      ],
+      [
+        "git show --stat HEAD",
+        "Inspect the latest commit summary."
+      ],
+      [
+        "git log --graph --oneline --all",
+        "Visualize reachable commit history."
+      ],
+      [
+        "git blame -- notes.txt",
+        "Show the last modifying commit for each line of a tracked file."
+      ]
+    ],
+    [
+      "git status -sb",
+      "git diff",
+      "git diff --cached",
+      "git log --oneline -5"
+    ],
+    "Diffs and logs may contain confidential information. git blame identifies a change, not the person responsible for a defect.",
+    "https://git-scm.com/docs/git-diff"
+  ],
+  [
+    "git-rebase",
+    "Git rebase, conflicts and stashing",
+    "Git",
+    "Advanced",
+    "Understand replaying commits, resolving conflicts and temporarily storing changes.",
+    "Use a personal branch, fetch first and ensure the working tree is clean.",
+    [
+      [
+        "git fetch origin",
+        "Update remote-tracking references."
+      ],
+      [
+        "git rebase origin/main",
+        "Replay current branch commits on the updated base."
+      ],
+      [
+        "git status",
+        "Identify conflicted files during rebase."
+      ],
+      [
+        "git rebase --continue",
+        "Continue after staging resolved files."
+      ],
+      [
+        "git rebase --abort",
+        "Return to the pre-rebase state."
+      ],
+      [
+        "git stash push -u -m 'draft'",
+        "Store changes including untracked files."
+      ],
+      [
+        "git stash list",
+        "List stored work."
+      ],
+      [
+        "git stash apply",
+        "Apply the most recent stash without removing it."
+      ]
+    ],
+    [
+      "git status -sb",
+      "git fetch origin",
+      "git log --oneline --graph --all -15"
+    ],
+    "Rebase changes commit IDs. Do not rebase shared branches without agreement. A stash is local and is not a reliable backup.",
+    "https://git-scm.com/docs/git-rebase"
+  ],
+  [
+    "github-actions",
+    "GitHub Actions debugging",
+    "GitHub",
+    "Intermediate",
+    "Inspect CI failures and download workflow artifacts with gh.",
+    "Authenticate with gh and select a repository where you have access.",
+    [
+      [
+        "gh workflow list",
+        "List repository workflows."
+      ],
+      [
+        "gh run list --limit 10",
+        "Inspect recent runs."
+      ],
+      [
+        "gh run view RUN_ID",
+        "Show jobs and result for a run."
+      ],
+      [
+        "gh run view RUN_ID --log-failed",
+        "Read failed step logs."
+      ],
+      [
+        "gh run download RUN_ID -D artifacts",
+        "Download run artifacts to a directory."
+      ],
+      [
+        "gh run rerun RUN_ID --failed",
+        "Rerun failed jobs if authorized."
+      ]
+    ],
+    [
+      "gh workflow list",
+      "gh run list --limit 5",
+      "gh run view RUN_ID --log-failed"
+    ],
+    "Inspect logs before rerunning. Redact secrets and do not execute untrusted artifacts.",
+    "https://cli.github.com/manual/gh_run"
+  ],
+  [
+    "curl-http",
+    "HTTP requests with curl",
+    "Linux",
+    "Intermediate",
+    "Inspect HTTP status, send JSON and diagnose response headers.",
+    "Examples use public endpoints or localhost; replace placeholder endpoints with services you own.",
+    [
+      [
+        "curl -I https://example.com",
+        "Request response headers with HEAD."
+      ],
+      [
+        "curl -sS -o /dev/null -w '%{http_code}\\n' https://example.com",
+        "Print HTTP status without response body."
+      ],
+      [
+        "curl --fail --show-error --location https://example.com",
+        "Fail on HTTP error and follow redirects."
+      ],
+      [
+        "curl --max-time 10 https://example.com",
+        "Set an overall operation timeout."
+      ],
+      [
+        "curl -H 'Content-Type: application/json' -d '{\"name\":\"demo\"}' http://localhost:8000/api",
+        "Send JSON using POST to a local service."
+      ]
+    ],
+    [
+      "curl -I https://example.com",
+      "curl -sS -o /dev/null -w '%{http_code}\\n' https://example.com"
+    ],
+    "HTTP error responses do not always produce a failing curl exit status without --fail. Never disable certificate verification in production.",
+    "https://curl.se/docs/manpage.html"
+  ],
+  [
+    "make",
+    "Make and task automation",
+    "Development",
+    "Intermediate",
+    "Define reproducible development tasks with Makefiles.",
+    "Install GNU Make. Recipe lines normally require a leading tab.",
+    [
+      [
+        "make",
+        "Run the default target."
+      ],
+      [
+        "make test",
+        "Run a named target."
+      ],
+      [
+        "make -n test",
+        "Print most recipes without running them; recursive recipes may still execute."
+      ],
+      [
+        "make -j4",
+        "Run up to four jobs in parallel."
+      ],
+      [
+        "make -f Build.mk",
+        "Select an alternative makefile."
+      ]
+    ],
+    [
+      "make --version",
+      "make -n"
+    ],
+    "Inspect Makefiles before executing recipes. Declare non-file tasks with .PHONY and ensure parallel targets have correct dependencies.",
+    "https://www.gnu.org/software/make/manual/"
+  ],
+  [
+    "rust",
+    "Rust and Cargo",
+    "Development",
+    "Beginner",
+    "Create, build, test and format Rust projects.",
+    "Install a Rust toolchain and Cargo using official instructions.",
+    [
+      [
+        "cargo new hello-cli",
+        "Create a binary package."
+      ],
+      [
+        "cargo check",
+        "Check compilation without producing a final executable."
+      ],
+      [
+        "cargo run",
+        "Build and run the package."
+      ],
+      [
+        "cargo test",
+        "Run tests."
+      ],
+      [
+        "cargo fmt --check",
+        "Check formatting with rustfmt."
+      ],
+      [
+        "cargo clippy",
+        "Run Clippy lints."
+      ],
+      [
+        "cargo build --release",
+        "Build an optimized release artifact."
+      ]
+    ],
+    [
+      "cargo new hello-cli",
+      "cd hello-cli",
+      "cargo check",
+      "cargo test"
+    ],
+    "Cargo builds can run dependency build scripts. Review unfamiliar crates and preserve Cargo.lock for executable projects.",
+    "https://doc.rust-lang.org/cargo/commands/"
+  ],
+  [
+    "go",
+    "Go command-line tooling",
+    "Development",
+    "Beginner",
+    "Initialize Go modules, format source, run tests and build binaries.",
+    "Install Go and work in a dedicated module directory.",
+    [
+      [
+        "go version",
+        "Print toolchain version."
+      ],
+      [
+        "go mod init example.com/demo",
+        "Initialize a new module."
+      ],
+      [
+        "go fmt ./...",
+        "Format Go packages in the current module."
+      ],
+      [
+        "go test ./...",
+        "Run package tests."
+      ],
+      [
+        "go vet ./...",
+        "Report suspicious constructs."
+      ],
+      [
+        "go build ./...",
+        "Compile packages."
+      ],
+      [
+        "go mod tidy",
+        "Reconcile module requirements with source imports."
+      ]
+    ],
+    [
+      "mkdir -p go-demo",
+      "cd go-demo",
+      "go mod init example.com/demo",
+      "go version"
+    ],
+    "go mod tidy modifies module files. Review changes and keep dependencies from trusted sources.",
+    "https://go.dev/doc/cmd"
+  ],
+  [
+    "postgres",
+    "PostgreSQL psql reference",
+    "Development",
+    "Intermediate",
+    "Connect to a PostgreSQL database and inspect schemas using psql.",
+    "Use a local test database and valid credentials. Backslash commands run inside psql.",
+    [
+      [
+        "psql -d practice",
+        "Connect to a local practice database."
+      ],
+      [
+        "\\conninfo",
+        "Show the active connection."
+      ],
+      [
+        "\\dt",
+        "List visible tables."
+      ],
+      [
+        "\\d table_name",
+        "Describe a table."
+      ],
+      [
+        "SELECT current_database();",
+        "Inspect the connected database."
+      ],
+      [
+        "\\timing on",
+        "Display statement execution time."
+      ],
+      [
+        "\\q",
+        "Exit the interactive shell."
+      ]
+    ],
+    [
+      "psql -d practice",
+      "\\conninfo",
+      "\\dt",
+      "\\q"
+    ],
+    "Verify the database and role before modifying data. Avoid putting passwords in shell command arguments.",
+    "https://www.postgresql.org/docs/current/app-psql.html"
+  ],
+  [
+    "logs",
+    "Reading and troubleshooting logs",
+    "DevOps",
+    "Intermediate",
+    "Inspect service logs, follow updates and filter errors.",
+    "Use local application logs or services you are authorized to inspect.",
+    [
+      [
+        "tail -n 100 app.log",
+        "Read the last 100 lines."
+      ],
+      [
+        "tail -F app.log",
+        "Follow a file, retrying when it is replaced."
+      ],
+      [
+        "grep -n -i error app.log",
+        "Find error messages and line numbers."
+      ],
+      [
+        "journalctl -b -p warning",
+        "Read current-boot warnings and more severe logs."
+      ],
+      [
+        "journalctl -u ssh --since '1 hour ago'",
+        "Filter a systemd service by time."
+      ],
+      [
+        "docker logs --since 10m CONTAINER",
+        "Inspect recent container output."
+      ]
+    ],
+    [
+      "printf '%s\\n' 'INFO started' 'ERROR failed' > app.log",
+      "grep -n -i error app.log",
+      "tail -n 10 app.log"
+    ],
+    "Logs may expose secrets or personal information. Redact sensitive fields before sharing, and preserve relevant logs before restarting services.",
+    "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+  ],
+  [
+    "macos",
+    "macOS terminal and Homebrew",
+    "Development",
+    "Beginner",
+    "Navigate macOS and manage developer packages with Homebrew.",
+    "Use macOS Terminal and install Homebrew from its official website if needed.",
+    [
+      [
+        "sw_vers",
+        "Inspect macOS version."
+      ],
+      [
+        "uname -m",
+        "Inspect processor architecture."
+      ],
+      [
+        "xcode-select -p",
+        "Print the active developer tools path."
+      ],
+      [
+        "brew search ripgrep",
+        "Find a Homebrew formula."
+      ],
+      [
+        "brew info ripgrep",
+        "Inspect formula details."
+      ],
+      [
+        "brew install ripgrep",
+        "Install ripgrep."
+      ],
+      [
+        "brew outdated",
+        "List outdated packages."
+      ]
+    ],
+    [
+      "sw_vers",
+      "uname -m",
+      "brew --version"
+    ],
+    "macOS includes BSD variants of common tools; GNU flags may differ. Do not assume Linux-specific commands exist.",
+    "https://docs.brew.sh/Manpage"
+  ],
+  [
+    "containers-compose",
+    "Docker Compose applications",
+    "DevOps",
+    "Intermediate",
+    "Understand multi-container services, networks and persistent volumes.",
+    "Install Docker with the Compose plugin and use a reviewed compose.yaml.",
+    [
+      [
+        "docker compose config",
+        "Render and validate resolved configuration."
+      ],
+      [
+        "docker compose up -d",
+        "Start services in the background."
+      ],
+      [
+        "docker compose ps",
+        "Inspect service state."
+      ],
+      [
+        "docker compose logs --tail 50",
+        "Read recent service logs."
+      ],
+      [
+        "docker compose exec SERVICE sh",
+        "Open a shell in a running service that provides sh."
+      ],
+      [
+        "docker compose stop",
+        "Stop services without removing containers."
+      ],
+      [
+        "docker compose down",
+        "Remove project containers and networks, retaining named volumes by default."
+      ]
+    ],
+    [
+      "docker compose config",
+      "docker compose up -d",
+      "docker compose ps",
+      "docker compose logs --tail 50"
+    ],
+    "Inspect resolved config privately because it may contain secrets. Do not use down -v unless volume deletion is intentional.",
+    "https://docs.docker.com/reference/cli/docker/compose/"
   ]
 ]
