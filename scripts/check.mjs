@@ -1,3 +1,4 @@
+import './cloud-auth-flow-test.mjs';
 import './assistant-data-test.mjs';
 import './advanced-engines-test.mjs';
 import './module-project-test.mjs';

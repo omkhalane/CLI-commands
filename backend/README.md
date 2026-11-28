@@ -23,3 +23,9 @@ Apply `backend/002-profile-moderation.sql` after schema.sql. Profiles are privat
 ## Migration 003: conflict-safe backups
 
 Apply `backend/003-backup-revision.sql`. Direct writes to the backup table are revoked for authenticated users; the save/delete RPCs enforce ownership and compare-and-swap revision checks. Check or download the remote revision before uploading. On a conflict, download the newer copy, review differences locally, and explicitly reconcile before retrying. No automatic merge is performed. The signed-in password change uses Supabase Auth; password recovery, OAuth and account deletion are not implemented here. Verify live provider behavior before production.
+
+## Migration 004 and Auth PKCE
+
+Apply `backend/004-community.sql` after the first three migrations. It adds moderated comments, per-account reactions, moderator audit history and private account-deletion requests. Comments require approval; each user can post up to 20 in a day. The operator must explicitly review deletion requests in `public.ad_account_deletion_request` and use the Auth administration API/console to delete the account. The client does not use a service-role key or claim the account is deleted merely because a request exists.
+
+Enable Google/GitHub providers in Supabase Auth, configure their credentials, and allow the exact AutoDocs cloud page URL as an Auth redirect. Email recovery and confirmation require working email delivery and PKCE-compatible templates. The verifier is temporary in sessionStorage; open email links in the same browser tab. Access tokens remain in memory only, and implicit token redirects are rejected. The integration uses the documented Supabase Auth REST flow; live OAuth and recovery are not verified by mock PostgreSQL or browser tests. See https://supabase.com/docs/guides/auth/sessions/pkce-flow and https://github.com/supabase/auth/blob/master/openapi.yaml.
