@@ -3,7 +3,7 @@
 GitHub Pages serves evidence search without a model. To enable streaming model answers, build the repository and start the loopback-only gateway:
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npm run build
 AUTODOCS_AI_PROVIDER=ollama AUTODOCS_AI_MODEL=your-installed-model node scripts/assistant-server.mjs
 ```
