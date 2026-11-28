@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {validateBundle,validateGraph,layoutGraph,validateAssessment,gradeAssessment} from './schemas.mjs';
+import {renderMarkdown} from './library-engine.mjs';
+import {parseFrontmatter,importOpenAPI} from './import-content.mjs';
+const doc={path:['api','hello'],title:'Fixture',markdown:'# Heading\n\n<script>alert(1)</script>\n\n## Heading\n\n[unsafe](javascript:alert(1))',source:'https://example.com/docs',license:'MIT'};
+const bundle={schemaVersion:1,libraries:[{id:'fixture',title:'Fixture',versions:[{id:'1.0',locales:[{id:'en',documents:[doc]}]}]}]};
+assert.equal(validateBundle(bundle).libraries[0].versions[0].locales[0].documents.length,1);
+assert.throws(()=>validateBundle({...bundle,libraries:[{...bundle.libraries[0],id:'../bad'}]}));
+const duplicate=structuredClone(bundle);duplicate.libraries[0].versions[0].locales[0].documents.push(doc);assert.throws(()=>validateBundle(duplicate));
+const md=renderMarkdown(doc.markdown);assert.ok(!md.html.includes('<script>'));assert.ok(!md.html.includes('href="javascript:'));assert.deepEqual(md.headings.map(x=>x.id),['heading','heading-2']);assert.equal(parseFrontmatter('---\ntitle: Test\n---\n# Body').meta.title,'Test');
+assert.equal(importOpenAPI({openapi:'3.0.3',paths:{'/health':{get:{responses:{200:{description:'OK'}}}}}},{id:'fixture',version:'1',locale:'en',source:'https://example.com',license:'MIT'}).libraries[0].versions[0].locales[0].documents.length,1);
+const graph={schemaVersion:1,title:'Fixture',nodes:[{id:'a',title:'A'},{id:'b',title:'B'}],edges:[{from:'a',to:'b'}]};assert.ok(layoutGraph(graph).nodes[1].y>layoutGraph(graph).nodes[0].y);assert.throws(()=>validateGraph({...graph,edges:[...graph.edges,{from:'b',to:'a'}]}));
+const quiz={schemaVersion:1,title:'Fixture',questions:[{id:'q1',type:'single',prompt:'Single',options:['A','B'],answer:0},{id:'q2',type:'multiple',prompt:'Multi',options:['A','B','C'],answer:[0,2]},{id:'q3',type:'boolean',prompt:'Bool',answer:false},{id:'q4',type:'text',prompt:'Text',answer:'hello'},{id:'q5',type:'matching',prompt:'Match',answer:[['A','1'],['B','2']]},{id:'q6',type:'output',prompt:'Output',answer:'42'}]};
+assert.equal(validateAssessment(quiz).questions.length,6);assert.equal(gradeAssessment(quiz,{q1:0,q2:[2,0],q3:false,q4:' Hello ',q5:[['B','2'],['A','1']],q6:'42'}).score,6);assert.equal(gradeAssessment(quiz,{}).score,0);
+console.log('Platform schema, safe Markdown, import, graph DAG, auto-layout and six assessment question types passed.');
