@@ -1650,5 +1650,395 @@
     ],
     "Inspect resolved config privately because it may contain secrets. Do not use down -v unless volume deletion is intentional.",
     "https://docs.docker.com/reference/cli/docker/compose/"
+  ],
+  [
+    "html-basics",
+    "HTML document structure",
+    "Web",
+    "Beginner",
+    "Structure web pages with semantic elements.",
+    "HTML describes content and document structure.",
+    [
+      [
+        "<main><h1>Hello</h1><p>Welcome.</p></main>",
+        "Use a main landmark and a meaningful heading."
+      ],
+      [
+        "<label for=\"email\">Email</label><input id=\"email\" type=\"email\">",
+        "Associate labels with inputs."
+      ],
+      [
+        "<button type=\"button\">Save</button>",
+        "Use native buttons for actions."
+      ]
+    ],
+    [
+      "<main>",
+      "<h1>Hello, developer</h1>",
+      "<p>Semantic HTML gives content meaning.</p>",
+      "</main>"
+    ],
+    "Use native semantics and text alternatives. Avoid injecting untrusted HTML.",
+    "https://html.spec.whatwg.org/"
+  ],
+  [
+    "css-basics",
+    "CSS selectors and cascade",
+    "Web",
+    "Beginner",
+    "Style pages with selectors, declarations and responsive rules.",
+    "The cascade resolves competing declarations by origin, importance, layers, specificity and source order.",
+    [
+      [
+        "body { font-family: system-ui; }",
+        "Set inherited typography."
+      ],
+      [
+        ".card { padding: 1rem; border: 1px solid #aaa; }",
+        "Style matching class names."
+      ],
+      [
+        "a:focus-visible { outline: 3px solid royalblue; }",
+        "Keep keyboard focus visible."
+      ]
+    ],
+    [
+      ".card { padding: 2rem; background: #e0edff; border-radius: 12px; }",
+      ".card h2 { color: #1758ba; }"
+    ],
+    "Avoid removing focus indicators and unnecessary !important rules.",
+    "https://www.w3.org/TR/css-cascade-5/"
+  ],
+  [
+    "css-layout",
+    "CSS Flexbox and Grid",
+    "Web",
+    "Intermediate",
+    "Create adaptable layouts with flexible rows and grid tracks.",
+    "Flexbox is one-dimensional; grid manages rows and columns.",
+    [
+      [
+        ".row { display: flex; gap: 1rem; }",
+        "Lay items out in a row."
+      ],
+      [
+        ".grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }",
+        "Create responsive grid columns."
+      ],
+      [
+        ".center { display: grid; place-items: center; }",
+        "Center an item on both axes."
+      ]
+    ],
+    [
+      ".grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }",
+      ".grid > div { padding: 24px; background: #dbeafe; }"
+    ],
+    "Preserve logical reading order and test small screens.",
+    "https://www.w3.org/TR/css-grid-2/"
+  ],
+  [
+    "javascript-basics",
+    "JavaScript language fundamentals",
+    "JavaScript",
+    "Beginner",
+    "Learn variables, values, operators and control flow.",
+    "ECMAScript defines the language; browser APIs are supplied by its host.",
+    [
+      [
+        "const name = 'Developer';\nconsole.log(`Hello, ${name}!`);",
+        "Declare a binding and interpolate a string."
+      ],
+      [
+        "let count = 0;\ncount += 1;\nconsole.log(count);",
+        "Update a mutable binding."
+      ],
+      [
+        "for (const n of [1,2,3]) console.log(n);",
+        "Iterate over values."
+      ],
+      [
+        "console.log(85 >= 60 ? 'Pass' : 'Retry');",
+        "Choose a value conditionally."
+      ]
+    ],
+    [
+      "const prices = [12, 20, 8];",
+      "let total = 0;",
+      "for (const price of prices) total += price;",
+      "console.log(total);"
+    ],
+    "Prefer const when reassignment is unnecessary; avoid executing untrusted strings.",
+    "https://tc39.es/ecma262/"
+  ],
+  [
+    "javascript-functions",
+    "JavaScript functions and closures",
+    "JavaScript",
+    "Intermediate",
+    "Define functions, use callbacks and retain lexical bindings.",
+    "Functions are values; closures retain access to their lexical environment.",
+    [
+      [
+        "function add(a,b) { return a+b; }\nconsole.log(add(2,3));",
+        "Declare and invoke a function."
+      ],
+      [
+        "const double = n => n*2;\nconsole.log(double(4));",
+        "Create an arrow function."
+      ],
+      [
+        "function counter(){let n=0;return ()=>++n;}\nconst next=counter();console.log(next(),next());",
+        "Retain a private binding."
+      ]
+    ],
+    [
+      "const multiply = factor => value => factor * value;",
+      "const triple = multiply(3);",
+      "console.log(triple(7));"
+    ],
+    "Arrow functions do not have their own this or arguments.",
+    "https://tc39.es/ecma262/"
+  ],
+  [
+    "javascript-arrays",
+    "JavaScript arrays and collections",
+    "JavaScript",
+    "Beginner",
+    "Transform, filter and aggregate collections.",
+    "Array methods can return a new array or mutate the original; check which behavior applies.",
+    [
+      [
+        "console.log([1,2,3].map(n=>n*2));",
+        "Transform values."
+      ],
+      [
+        "console.log([1,2,3,4].filter(n=>n%2===0));",
+        "Select matching values."
+      ],
+      [
+        "console.log([10,20,30].reduce((a,b)=>a+b,0));",
+        "Aggregate using an initial value."
+      ],
+      [
+        "console.log(new Set(['a','b','a']).size);",
+        "Count distinct values."
+      ]
+    ],
+    [
+      "const items=[{name:'Keyboard',price:45},{name:'Mouse',price:20}];",
+      "console.log(items.filter(x=>x.price>25).map(x=>x.name));"
+    ],
+    "Spread copies are shallow; sort mutates the input array.",
+    "https://tc39.es/ecma262/"
+  ],
+  [
+    "javascript-objects",
+    "JavaScript objects and classes",
+    "JavaScript",
+    "Intermediate",
+    "Use properties, destructuring, prototypes and classes.",
+    "Objects associate keys with values; class methods live on prototypes.",
+    [
+      [
+        "const user={name:'Ada',active:true};\nconsole.log(user.name);",
+        "Read a named property."
+      ],
+      [
+        "const {name}={name:'Ada'};\nconsole.log(name);",
+        "Destructure a property."
+      ],
+      [
+        "class Counter { #n=0; increment(){return ++this.#n;} }\nconsole.log(new Counter().increment());",
+        "Define a private field and method."
+      ]
+    ],
+    [
+      "const defaults={theme:'light',size:14};",
+      "console.log({...defaults,theme:'dark'});"
+    ],
+    "Avoid merging arbitrary input into privileged objects.",
+    "https://tc39.es/ecma262/"
+  ],
+  [
+    "javascript-async",
+    "JavaScript promises and async functions",
+    "JavaScript",
+    "Intermediate",
+    "Compose asynchronous operations and handle rejections.",
+    "A promise eventually fulfills or rejects. Await pauses the surrounding async function.",
+    [
+      [
+        "Promise.resolve(42).then(console.log);",
+        "Attach a fulfillment handler."
+      ],
+      [
+        "async function run(){console.log(await Promise.resolve('ready'));}\nawait run();",
+        "Await a promise."
+      ],
+      [
+        "console.log(await Promise.all([Promise.resolve(1),Promise.resolve(2)]));",
+        "Wait for all fulfillments."
+      ],
+      [
+        "console.log(await Promise.allSettled([Promise.resolve('ok'),Promise.reject('failed')]));",
+        "Inspect every outcome."
+      ]
+    ],
+    [
+      "const results = await Promise.all([Promise.resolve(2),Promise.resolve(3)]);",
+      "console.log(results.reduce((a,b)=>a+b,0));"
+    ],
+    "Promise.all does not cancel other tasks when one rejects.",
+    "https://tc39.es/ecma262/"
+  ],
+  [
+    "javascript-errors",
+    "JavaScript errors and debugging",
+    "JavaScript",
+    "Intermediate",
+    "Handle exceptions and inspect failures.",
+    "A thrown exception interrupts normal control flow until caught.",
+    [
+      [
+        "try { JSON.parse('{invalid}'); } catch(e) { console.log(e.name); }",
+        "Catch invalid JSON."
+      ],
+      [
+        "console.log(new Error('Example').message);",
+        "Inspect an error message."
+      ],
+      [
+        "console.assert(2+2===4,'Arithmetic failed');",
+        "Assert an expectation."
+      ]
+    ],
+    [
+      "try {",
+      "  const config=JSON.parse('{\"port\":3000}');",
+      "  console.log(config.port);",
+      "} catch(e) { console.error(e.message); }"
+    ],
+    "Do not expose private stack traces in production.",
+    "https://tc39.es/ecma262/"
+  ],
+  [
+    "dom",
+    "DOM and events",
+    "Web",
+    "Intermediate",
+    "Select elements and respond to user interactions.",
+    "The DOM represents the document as a tree of objects.",
+    [
+      [
+        "<button id=\"count\">0</button>",
+        "Provide an interactive control."
+      ],
+      [
+        "document.querySelector('button')",
+        "Select a button."
+      ],
+      [
+        "document.querySelector('h1').textContent = 'Updated';",
+        "Update text safely."
+      ]
+    ],
+    [
+      "<button id=\"counter\">0</button>",
+      "<script>let count=0;document.querySelector('#counter').addEventListener('click',e=>e.currentTarget.textContent=++count);</script>"
+    ],
+    "Prefer textContent for untrusted input. Preserve keyboard accessibility.",
+    "https://dom.spec.whatwg.org/"
+  ],
+  [
+    "http",
+    "HTTP requests and responses",
+    "Web",
+    "Intermediate",
+    "Understand methods, status codes, headers and web APIs.",
+    "HTTP uses request and response messages between clients and servers.",
+    [
+      [
+        "GET /articles HTTP/1.1\nHost: example.com",
+        "Illustrative request."
+      ],
+      [
+        "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"ok\":true}",
+        "Illustrative JSON response."
+      ],
+      [
+        "curl -I https://example.com",
+        "Inspect response headers."
+      ]
+    ],
+    [
+      "const response = new Response(JSON.stringify({ok:true}),{status:200});",
+      "console.log(response.status,response.ok);",
+      "console.log(await response.json());"
+    ],
+    "Fetch does not reject for ordinary HTTP errors; inspect response.ok. Do not bypass TLS or CORS.",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+  ],
+  [
+    "python-language",
+    "Python language essentials",
+    "Programming",
+    "Beginner",
+    "Learn values, loops, functions and collections in Python.",
+    "Python uses indentation to define blocks.",
+    [
+      [
+        "print('Hello, developer')",
+        "Print text."
+      ],
+      [
+        "for n in range(3):\n    print(n)",
+        "Iterate over integers."
+      ],
+      [
+        "def add(a,b):\n    return a+b\nprint(add(2,3))",
+        "Define a function."
+      ],
+      [
+        "print([n*n for n in range(5)])",
+        "Use a list comprehension."
+      ]
+    ],
+    [
+      "def total(values):",
+      "    return sum(values)",
+      "print(total([12,20,8]))"
+    ],
+    "Use a local Python runtime; avoid executing untrusted code.",
+    "https://docs.python.org/3/tutorial/"
+  ],
+  [
+    "sql-basics",
+    "SQL queries and relational data",
+    "Programming",
+    "Beginner",
+    "Select, filter, aggregate and join records.",
+    "SQL describes the result you need. Engine-specific dialects vary.",
+    [
+      [
+        "SELECT name, price FROM products WHERE price > 20;",
+        "Filter rows."
+      ],
+      [
+        "SELECT category, COUNT(*) FROM products GROUP BY category;",
+        "Aggregate groups."
+      ],
+      [
+        "SELECT p.name,c.name FROM products p JOIN categories c ON p.category_id=c.id;",
+        "Join related tables."
+      ]
+    ],
+    [
+      "CREATE TABLE products (name TEXT, price INTEGER);",
+      "INSERT INTO products VALUES ('Keyboard',45),('Mouse',20);",
+      "SELECT name,price FROM products WHERE price>20;"
+    ],
+    "Use bound parameters and practise on a disposable database.",
+    "https://www.sqlite.org/lang.html"
   ]
 ]

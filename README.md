@@ -1,12 +1,12 @@
-<p align="center"><img src="docs/assets/logo.svg" width="70" alt="CLI Commands"></p>
-<h1 align="center">CLI Commands</h1>
+<p align="center"><img src="docs/assets/logo.svg" width="70" alt="DevField"></p>
+<h1 align="center">DevField</h1>
 <p align="center">Independent command-line documentation for developers.</p>
 
 [Documentation website](https://omkhalane.is-a.dev/CLI-commands/) · [Command reference](https://omkhalane.is-a.dev/CLI-commands/reference/) · [Learning paths](https://omkhalane.is-a.dev/CLI-commands/learn/) · [Glossary](https://omkhalane.is-a.dev/CLI-commands/glossary/)
 
 ## Documentation
 
-36 guides · 29 individual command references · 257 command examples in guides · 24 glossary entries.
+49 guides · 32 individual command references · 300 command examples in guides · 24 glossary entries.
 
 ### Shell
 
@@ -62,6 +62,28 @@
 - [PostgreSQL psql reference](guides/postgres.md)
 - [macOS terminal and Homebrew](guides/macos.md)
 
+### Web
+
+- [HTML document structure](guides/html-basics.md)
+- [CSS selectors and cascade](guides/css-basics.md)
+- [CSS Flexbox and Grid](guides/css-layout.md)
+- [DOM and events](guides/dom.md)
+- [HTTP requests and responses](guides/http.md)
+
+### JavaScript
+
+- [JavaScript language fundamentals](guides/javascript-basics.md)
+- [JavaScript functions and closures](guides/javascript-functions.md)
+- [JavaScript arrays and collections](guides/javascript-arrays.md)
+- [JavaScript objects and classes](guides/javascript-objects.md)
+- [JavaScript promises and async functions](guides/javascript-async.md)
+- [JavaScript errors and debugging](guides/javascript-errors.md)
+
+### Programming
+
+- [Python language essentials](guides/python-language.md)
+- [SQL queries and relational data](guides/sql-basics.md)
+
 ## Command reference
 
 - [ls](reference/ls.md)
@@ -93,6 +115,9 @@
 - [npm ci](reference/npm-ci.md)
 - [ps](reference/ps.md)
 - [journalctl](reference/journalctl.md)
+- [Array.prototype.map()](reference/js-array-map.md)
+- [Promise.all()](reference/js-promise-all.md)
+- [JSON.parse()](reference/js-json-parse.md)
 
 ## Local setup
 

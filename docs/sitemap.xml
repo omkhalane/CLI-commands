@@ -9,9 +9,13 @@
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/topics/github/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/topics/devops/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/topics/development/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/topics/web/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/topics/javascript/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/topics/programming/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/learn/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/glossary/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/about/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/playground/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/terminal/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/linux-files/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/permissions/</loc></url>
@@ -48,6 +52,19 @@
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/logs/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/macos/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/containers-compose/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/html-basics/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/css-basics/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/css-layout/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/javascript-basics/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/javascript-functions/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/javascript-arrays/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/javascript-objects/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/javascript-async/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/javascript-errors/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/dom/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/http/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/python-language/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/guides/sql-basics/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/ls/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/find/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/chmod/</loc></url>
@@ -77,4 +94,7 @@
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/npm-ci/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/ps/</loc></url>
   <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/journalctl/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/js-array-map/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/js-promise-all/</loc></url>
+  <url><loc>https://omkhalane.is-a.dev/CLI-commands/reference/js-json-parse/</loc></url>
 </urlset>
