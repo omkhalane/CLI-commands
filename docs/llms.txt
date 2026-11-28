@@ -1,0 +1,93 @@
+# AutoDocs
+
+> Independent developer documentation for humans and AI agents. Verify version-specific behavior with official sources.
+
+## Guides
+- [Terminal fundamentals](https://omkhalane.is-a.dev/CLI-commands/raw/guides/terminal.md): Learn the command line, paths, quoting, help and command exit status.
+- [Linux files and directories](https://omkhalane.is-a.dev/CLI-commands/raw/guides/linux-files.md): Navigate, inspect, copy, move, find and remove files on Linux.
+- [Linux permissions and ownership](https://omkhalane.is-a.dev/CLI-commands/raw/guides/permissions.md): Understand chmod, chown, groups and least-privilege file access.
+- [Linux processes, services and disk usage](https://omkhalane.is-a.dev/CLI-commands/raw/guides/processes.md): Inspect running processes, system resources and systemd services.
+- [Networking and HTTP commands](https://omkhalane.is-a.dev/CLI-commands/raw/guides/networking.md): Diagnose DNS, network interfaces, ports and HTTP requests.
+- [Linux package management](https://omkhalane.is-a.dev/CLI-commands/raw/guides/packages.md): Install and inspect packages using APT, DNF and Pacman.
+- [Archives and compression](https://omkhalane.is-a.dev/CLI-commands/raw/guides/archives.md): Create and inspect tar, gzip and ZIP archives safely.
+- [Git basics and commits](https://omkhalane.is-a.dev/CLI-commands/raw/guides/git-basics.md): Learn git init, status, add, commit, diff and log with a local workflow.
+- [Git branches, merges and remotes](https://omkhalane.is-a.dev/CLI-commands/raw/guides/git-branches.md): Create branches, synchronize remotes and resolve merge conflicts.
+- [Git undo, reset and recovery](https://omkhalane.is-a.dev/CLI-commands/raw/guides/git-recovery.md): Unstage files, undo published commits and recover local history safely.
+- [GitHub CLI authentication and repositories](https://omkhalane.is-a.dev/CLI-commands/raw/guides/github-cli.md): Install and authenticate gh, clone repositories and inspect GitHub projects.
+- [GitHub issues, pull requests and Actions](https://omkhalane.is-a.dev/CLI-commands/raw/guides/github-workflows.md): Manage issues, PRs, CI workflows and releases from the terminal.
+- [Bash scripting and pipelines](https://omkhalane.is-a.dev/CLI-commands/raw/guides/bash.md): Write small Bash scripts with variables, loops, pipes and error handling.
+- [Text processing with grep, sed, awk and jq](https://omkhalane.is-a.dev/CLI-commands/raw/guides/text-tools.md): Search logs, transform text and extract structured JSON data.
+- [SSH and secure file transfer](https://omkhalane.is-a.dev/CLI-commands/raw/guides/ssh.md): Connect to remote servers, configure keys and transfer files with OpenSSH.
+- [Docker containers and images](https://omkhalane.is-a.dev/CLI-commands/raw/guides/docker.md): Run containers, inspect logs, build images and use Docker Compose.
+- [Kubernetes kubectl essentials](https://omkhalane.is-a.dev/CLI-commands/raw/guides/kubernetes.md): Inspect contexts, workloads, logs and rollout status using kubectl.
+- [Python and pip command line](https://omkhalane.is-a.dev/CLI-commands/raw/guides/python.md): Create isolated Python environments, install dependencies and run scripts.
+- [Node.js and npm commands](https://omkhalane.is-a.dev/CLI-commands/raw/guides/node.md): Work with package.json, npm dependencies, scripts and reproducible installs.
+- [Windows PowerShell essentials](https://omkhalane.is-a.dev/CLI-commands/raw/guides/powershell.md): Navigate files and use object pipelines with PowerShell.
+- [SQLite command-line database](https://omkhalane.is-a.dev/CLI-commands/raw/guides/sqlite.md): Inspect a local SQLite database, create tables and export query results.
+- [Command-line troubleshooting workflow](https://omkhalane.is-a.dev/CLI-commands/raw/guides/troubleshooting.md): Diagnose command not found, permissions, failed builds and network errors systematically.
+- [Shell quoting and expansion](https://omkhalane.is-a.dev/CLI-commands/raw/guides/shell-expansion.md): Understand globbing, quoting, command substitution and word splitting.
+- [Standard streams, redirection and pipes](https://omkhalane.is-a.dev/CLI-commands/raw/guides/streams.md): Connect standard input, output and error to files or other commands.
+- [Environment variables and PATH](https://omkhalane.is-a.dev/CLI-commands/raw/guides/environment.md): Configure environment variables and understand command lookup.
+- [Git diffs and inspection](https://omkhalane.is-a.dev/CLI-commands/raw/guides/git-diff.md): Inspect changes between the working tree, index, commits and branches.
+- [Git rebase, conflicts and stashing](https://omkhalane.is-a.dev/CLI-commands/raw/guides/git-rebase.md): Understand replaying commits, resolving conflicts and temporarily storing changes.
+- [GitHub Actions debugging](https://omkhalane.is-a.dev/CLI-commands/raw/guides/github-actions.md): Inspect CI failures and download workflow artifacts with gh.
+- [HTTP requests with curl](https://omkhalane.is-a.dev/CLI-commands/raw/guides/curl-http.md): Inspect HTTP status, send JSON and diagnose response headers.
+- [Make and task automation](https://omkhalane.is-a.dev/CLI-commands/raw/guides/make.md): Define reproducible development tasks with Makefiles.
+- [Rust and Cargo](https://omkhalane.is-a.dev/CLI-commands/raw/guides/rust.md): Create, build, test and format Rust projects.
+- [Go command-line tooling](https://omkhalane.is-a.dev/CLI-commands/raw/guides/go.md): Initialize Go modules, format source, run tests and build binaries.
+- [PostgreSQL psql reference](https://omkhalane.is-a.dev/CLI-commands/raw/guides/postgres.md): Connect to a PostgreSQL database and inspect schemas using psql.
+- [Reading and troubleshooting logs](https://omkhalane.is-a.dev/CLI-commands/raw/guides/logs.md): Inspect service logs, follow updates and filter errors.
+- [macOS terminal and Homebrew](https://omkhalane.is-a.dev/CLI-commands/raw/guides/macos.md): Navigate macOS and manage developer packages with Homebrew.
+- [Docker Compose applications](https://omkhalane.is-a.dev/CLI-commands/raw/guides/containers-compose.md): Understand multi-container services, networks and persistent volumes.
+- [HTML document structure](https://omkhalane.is-a.dev/CLI-commands/raw/guides/html-basics.md): Structure web pages with semantic elements.
+- [CSS selectors and cascade](https://omkhalane.is-a.dev/CLI-commands/raw/guides/css-basics.md): Style pages with selectors, declarations and responsive rules.
+- [CSS Flexbox and Grid](https://omkhalane.is-a.dev/CLI-commands/raw/guides/css-layout.md): Create adaptable layouts with flexible rows and grid tracks.
+- [JavaScript language fundamentals](https://omkhalane.is-a.dev/CLI-commands/raw/guides/javascript-basics.md): Learn variables, values, operators and control flow.
+- [JavaScript functions and closures](https://omkhalane.is-a.dev/CLI-commands/raw/guides/javascript-functions.md): Define functions, use callbacks and retain lexical bindings.
+- [JavaScript arrays and collections](https://omkhalane.is-a.dev/CLI-commands/raw/guides/javascript-arrays.md): Transform, filter and aggregate collections.
+- [JavaScript objects and classes](https://omkhalane.is-a.dev/CLI-commands/raw/guides/javascript-objects.md): Use properties, destructuring, prototypes and classes.
+- [JavaScript promises and async functions](https://omkhalane.is-a.dev/CLI-commands/raw/guides/javascript-async.md): Compose asynchronous operations and handle rejections.
+- [JavaScript errors and debugging](https://omkhalane.is-a.dev/CLI-commands/raw/guides/javascript-errors.md): Handle exceptions and inspect failures.
+- [DOM and events](https://omkhalane.is-a.dev/CLI-commands/raw/guides/dom.md): Select elements and respond to user interactions.
+- [HTTP requests and responses](https://omkhalane.is-a.dev/CLI-commands/raw/guides/http.md): Understand methods, status codes, headers and web APIs.
+- [Python language essentials](https://omkhalane.is-a.dev/CLI-commands/raw/guides/python-language.md): Learn values, loops, functions and collections in Python.
+- [SQL queries and relational data](https://omkhalane.is-a.dev/CLI-commands/raw/guides/sql-basics.md): Select, filter, aggregate and join records.
+
+## References
+- [ls](https://omkhalane.is-a.dev/CLI-commands/raw/reference/ls.md): List directory entries.
+- [find](https://omkhalane.is-a.dev/CLI-commands/raw/reference/find.md): Search directory trees using expressions.
+- [chmod](https://omkhalane.is-a.dev/CLI-commands/raw/reference/chmod.md): Change file mode permissions.
+- [grep](https://omkhalane.is-a.dev/CLI-commands/raw/reference/grep.md): Search input for matching lines.
+- [sed](https://omkhalane.is-a.dev/CLI-commands/raw/reference/sed.md): Transform text with a stream editor.
+- [awk](https://omkhalane.is-a.dev/CLI-commands/raw/reference/awk.md): Process text records and fields.
+- [jq](https://omkhalane.is-a.dev/CLI-commands/raw/reference/jq.md): Filter and transform JSON data.
+- [curl](https://omkhalane.is-a.dev/CLI-commands/raw/reference/curl.md): Transfer data using URLs.
+- [tar](https://omkhalane.is-a.dev/CLI-commands/raw/reference/tar.md): Create, list and extract archives.
+- [git status](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-status.md): Show working tree and index state.
+- [git add](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-add.md): Stage content for the next commit.
+- [git commit](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-commit.md): Record staged changes in repository history.
+- [git diff](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-diff.md): Compare changes between Git states.
+- [git log](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-log.md): Inspect commit history.
+- [git switch](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-switch.md): Switch or create branches.
+- [git reset](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-reset.md): Move a branch or update the index.
+- [git revert](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-revert.md): Create a commit reversing an earlier commit.
+- [git fetch](https://omkhalane.is-a.dev/CLI-commands/raw/reference/git-fetch.md): Download objects and update remote-tracking refs.
+- [gh auth](https://omkhalane.is-a.dev/CLI-commands/raw/reference/gh-auth.md): Manage GitHub CLI authentication.
+- [gh pr](https://omkhalane.is-a.dev/CLI-commands/raw/reference/gh-pr.md): Work with GitHub pull requests.
+- [gh run](https://omkhalane.is-a.dev/CLI-commands/raw/reference/gh-run.md): Inspect and manage Actions workflow runs.
+- [ssh](https://omkhalane.is-a.dev/CLI-commands/raw/reference/ssh.md): Open a secure remote session.
+- [docker run](https://omkhalane.is-a.dev/CLI-commands/raw/reference/docker-run.md): Create and start a container from an image.
+- [docker compose](https://omkhalane.is-a.dev/CLI-commands/raw/reference/docker-compose.md): Manage a multi-service Compose project.
+- [kubectl get](https://omkhalane.is-a.dev/CLI-commands/raw/reference/kubectl-get.md): Display Kubernetes resources.
+- [python -m pip](https://omkhalane.is-a.dev/CLI-commands/raw/reference/pip.md): Manage Python packages for a selected interpreter.
+- [npm ci](https://omkhalane.is-a.dev/CLI-commands/raw/reference/npm-ci.md): Install a locked dependency tree for automated environments.
+- [ps](https://omkhalane.is-a.dev/CLI-commands/raw/reference/ps.md): Show a snapshot of active processes.
+- [journalctl](https://omkhalane.is-a.dev/CLI-commands/raw/reference/journalctl.md): Query the systemd journal.
+- [Array.prototype.map()](https://omkhalane.is-a.dev/CLI-commands/raw/reference/js-array-map.md): Transform each array element into a new array.
+- [Promise.all()](https://omkhalane.is-a.dev/CLI-commands/raw/reference/js-promise-all.md): Fulfill when every input fulfills or reject when any rejects.
+- [JSON.parse()](https://omkhalane.is-a.dev/CLI-commands/raw/reference/js-json-parse.md): Parse JSON text into a JavaScript value.
+
+## Optional
+- [Full corpus](https://omkhalane.is-a.dev/CLI-commands/llms-full.txt)
+- [JSON catalog](https://omkhalane.is-a.dev/CLI-commands/api/v1/index.json)
+- [Sitemap](https://omkhalane.is-a.dev/CLI-commands/sitemap.xml)

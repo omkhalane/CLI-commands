@@ -1,5 +1,5 @@
-<p align="center"><img src="docs/assets/logo.svg" width="70" alt="DevField"></p>
-<h1 align="center">DevField</h1>
+<p align="center"><img src="docs/assets/logo.svg" width="70" alt="AutoDocs"></p>
+<h1 align="center">AutoDocs</h1>
 <p align="center">Independent command-line documentation for developers.</p>
 
 [Documentation website](https://omkhalane.is-a.dev/CLI-commands/) · [Command reference](https://omkhalane.is-a.dev/CLI-commands/reference/) · [Learning paths](https://omkhalane.is-a.dev/CLI-commands/learn/) · [Glossary](https://omkhalane.is-a.dev/CLI-commands/glossary/)
@@ -128,6 +128,15 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 Open http://127.0.0.1:8000/. Node.js 20+ is recommended. No runtime dependencies or API keys are required. GitHub Pages publishes the static docs directory via GitHub Actions after Pages is enabled.
+
+## AI and crawler access
+
+- [llms.txt](https://omkhalane.is-a.dev/CLI-commands/llms.txt)
+- [Full corpus](https://omkhalane.is-a.dev/CLI-commands/llms-full.txt)
+- [JSON catalog](https://omkhalane.is-a.dev/CLI-commands/api/v1/index.json)
+- [AI access guide](https://omkhalane.is-a.dev/CLI-commands/agents/)
+
+The build regenerates all website pages and machine-readable exports. Run the build before serving a local checkout.
 
 ## Contributing
 
