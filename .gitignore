@@ -4,3 +4,6 @@ test-results/
 .env
 .env.*
 !.env.example
+
+.autodocs-vectors.json
+.autodocs-vectors.json.tmp
