@@ -1,0 +1,1061 @@
+[
+  [
+    "terminal",
+    "Terminal fundamentals",
+    "Shell",
+    "Beginner",
+    "Learn the command line, paths, quoting, help and command exit status.",
+    "Start in a disposable directory. Commands are interpreted by your shell; examples use Bash on Linux unless stated otherwise.",
+    [
+      [
+        "pwd",
+        "Print the current working directory."
+      ],
+      [
+        "ls -lah",
+        "List hidden files with human-readable sizes."
+      ],
+      [
+        "cd \"$HOME\"",
+        "Move to your home directory; quote paths containing spaces."
+      ],
+      [
+        "command -v git",
+        "Find how the shell resolves a command."
+      ],
+      [
+        "man ls",
+        "Open the local manual; press q to exit."
+      ],
+      [
+        "printf '%s\\n' \"$?\"",
+        "Inspect the preceding command's exit status: zero usually means success."
+      ]
+    ],
+    [
+      "mkdir -p ~/cli-practice",
+      "cd ~/cli-practice",
+      "printf '%s\\n' 'Hello terminal' > hello.txt",
+      "cat hello.txt"
+    ],
+    "A shell expands variables, globs and substitutions before running commands. Quote variable expansions unless splitting is intentional. Redirection with > overwrites files.",
+    "https://www.gnu.org/software/bash/manual/"
+  ],
+  [
+    "linux-files",
+    "Linux files and directories",
+    "Linux",
+    "Beginner",
+    "Navigate, inspect, copy, move, find and remove files on Linux.",
+    "Use a scratch directory when practising operations that change files.",
+    [
+      [
+        "mkdir -p project/src",
+        "Create directories including missing parents."
+      ],
+      [
+        "touch notes.txt",
+        "Create an empty file or update its timestamps."
+      ],
+      [
+        "cp -i notes.txt backup.txt",
+        "Copy a file, prompting before overwrite."
+      ],
+      [
+        "mv -i backup.txt archive.txt",
+        "Rename a file, prompting before overwrite."
+      ],
+      [
+        "find . -type f -name '*.txt'",
+        "Find files recursively; quote the pattern."
+      ],
+      [
+        "stat notes.txt",
+        "Show timestamps, permissions and other metadata."
+      ],
+      [
+        "rm -i archive.txt",
+        "Prompt before deleting the file."
+      ],
+      [
+        "du -sh .",
+        "Show total disk usage for this directory."
+      ]
+    ],
+    [
+      "mkdir -p practice",
+      "cd practice",
+      "touch notes.txt",
+      "cp -i notes.txt backup.txt",
+      "ls -lah"
+    ],
+    "Deletion is normally permanent. Review the exact path; avoid recursive force deletion and never use it on unverified variables.",
+    "https://www.gnu.org/software/coreutils/manual/"
+  ],
+  [
+    "permissions",
+    "Linux permissions and ownership",
+    "Linux",
+    "Intermediate",
+    "Understand chmod, chown, groups and least-privilege file access.",
+    "Permissions apply to owner, group and others. Directory execute permission controls traversal.",
+    [
+      [
+        "ls -ld .",
+        "Inspect directory permissions and ownership."
+      ],
+      [
+        "id",
+        "Display your user and group identities."
+      ],
+      [
+        "chmod 600 secrets.txt",
+        "Allow only the owner to read and write a private file."
+      ],
+      [
+        "chmod 644 notes.txt",
+        "Owner can write; everyone can read."
+      ],
+      [
+        "chmod u+x script.sh",
+        "Add execute permission for the owner."
+      ],
+      [
+        "umask",
+        "Inspect the default permission mask."
+      ],
+      [
+        "chown user:group file.txt",
+        "Change ownership; replace user and group with real names and use elevated privileges only if authorized."
+      ]
+    ],
+    [
+      "touch private.txt",
+      "chmod 600 private.txt",
+      "ls -l private.txt"
+    ],
+    "Avoid chmod 777 as a troubleshooting shortcut. Changing ownership or permissions can expose data or break services.",
+    "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+  ],
+  [
+    "processes",
+    "Linux processes, services and disk usage",
+    "Linux",
+    "Intermediate",
+    "Inspect running processes, system resources and systemd services.",
+    "These examples target Linux; systemctl and journalctl require systemd.",
+    [
+      [
+        "ps aux",
+        "List processes with CPU and memory information."
+      ],
+      [
+        "top",
+        "Open a live process monitor."
+      ],
+      [
+        "free -h",
+        "Display memory and swap usage."
+      ],
+      [
+        "df -h",
+        "Show free space on mounted filesystems."
+      ],
+      [
+        "lsblk",
+        "List block devices without modifying them."
+      ],
+      [
+        "systemctl status ssh",
+        "Inspect a service; some distributions name it sshd."
+      ],
+      [
+        "journalctl -u ssh -n 50",
+        "Read recent service logs if permitted."
+      ],
+      [
+        "kill -TERM PID",
+        "Request graceful termination of a process you own; replace PID."
+      ]
+    ],
+    [
+      "uptime",
+      "free -h",
+      "df -h",
+      "ps aux | head -n 10"
+    ],
+    "Check the PID and ownership before sending a signal. SIGKILL prevents cleanup; use only if graceful termination fails. Avoid changing production services without authorization.",
+    "https://www.freedesktop.org/software/systemd/man/latest/"
+  ],
+  [
+    "networking",
+    "Networking and HTTP commands",
+    "Linux",
+    "Intermediate",
+    "Diagnose DNS, network interfaces, ports and HTTP requests.",
+    "Use these diagnostic commands on systems and endpoints you are authorized to access.",
+    [
+      [
+        "ip addr",
+        "Inspect local network addresses on Linux."
+      ],
+      [
+        "ip route",
+        "Display routing information."
+      ],
+      [
+        "ping -c 4 example.com",
+        "Test ICMP reachability; blocked ICMP does not prove a host is down."
+      ],
+      [
+        "dig example.com",
+        "Query DNS (requires dig)."
+      ],
+      [
+        "curl -I https://example.com",
+        "Request HTTP response headers."
+      ],
+      [
+        "curl --fail --location https://example.com -o page.html",
+        "Download a response, following redirects and failing on HTTP errors."
+      ],
+      [
+        "ss -tuln",
+        "List listening TCP and UDP sockets on Linux."
+      ]
+    ],
+    [
+      "ip route",
+      "dig example.com",
+      "curl -I https://example.com"
+    ],
+    "Do not disable TLS verification to solve certificate problems. Never paste credentials into URLs or public logs.",
+    "https://curl.se/docs/manpage.html"
+  ],
+  [
+    "packages",
+    "Linux package management",
+    "Linux",
+    "Beginner",
+    "Install and inspect packages using APT, DNF and Pacman.",
+    "Choose the package manager for your distribution. Installation changes the system and usually requires administrator privileges.",
+    [
+      [
+        "apt search ripgrep",
+        "Search Debian/Ubuntu packages."
+      ],
+      [
+        "sudo apt update",
+        "Refresh APT package indexes."
+      ],
+      [
+        "sudo apt install ripgrep",
+        "Install ripgrep on Debian/Ubuntu."
+      ],
+      [
+        "dnf info ripgrep",
+        "Inspect Fedora package information."
+      ],
+      [
+        "sudo dnf install ripgrep",
+        "Install on Fedora."
+      ],
+      [
+        "pacman -Ss ripgrep",
+        "Search Arch Linux packages."
+      ],
+      [
+        "sudo pacman -Syu ripgrep",
+        "Perform a full upgrade and install on Arch; review the transaction."
+      ]
+    ],
+    [
+      "apt search ripgrep",
+      "apt show ripgrep"
+    ],
+    "Do not mix package managers or install random scripts with root privileges. Review upgrades and package removals before approving.",
+    "https://manpages.debian.org/apt"
+  ],
+  [
+    "archives",
+    "Archives and compression",
+    "Linux",
+    "Beginner",
+    "Create and inspect tar, gzip and ZIP archives safely.",
+    "Archiving combines files; compression reduces their size. A .tar.gz does both.",
+    [
+      [
+        "tar -czf backup.tar.gz project/",
+        "Create a gzip-compressed tar archive."
+      ],
+      [
+        "tar -tzf backup.tar.gz",
+        "List archive contents before extracting."
+      ],
+      [
+        "mkdir -p restored",
+        "Prepare an extraction directory."
+      ],
+      [
+        "tar -xzf backup.tar.gz -C restored",
+        "Extract into the dedicated directory."
+      ],
+      [
+        "zip -r backup.zip project/",
+        "Create a ZIP archive (requires zip)."
+      ],
+      [
+        "unzip -l backup.zip",
+        "List ZIP archive contents."
+      ],
+      [
+        "gzip -k notes.txt",
+        "Compress a file while retaining the original."
+      ]
+    ],
+    [
+      "mkdir -p project",
+      "touch project/notes.txt",
+      "tar -czf backup.tar.gz project/",
+      "tar -tzf backup.tar.gz"
+    ],
+    "Inspect untrusted archives for unexpected paths, symlinks and excessive size. Extract as an unprivileged user into an empty directory.",
+    "https://www.gnu.org/software/tar/manual/"
+  ],
+  [
+    "git-basics",
+    "Git basics and commits",
+    "Git",
+    "Beginner",
+    "Learn git init, status, add, commit, diff and log with a local workflow.",
+    "Git tracks snapshots. The staging area selects what goes into the next commit. Configure author identity separately from authentication.",
+    [
+      [
+        "git --version",
+        "Check the installed Git version."
+      ],
+      [
+        "git config --global user.name \"Your Name\"",
+        "Set your default commit author name."
+      ],
+      [
+        "git config --global user.email \"you@example.com\"",
+        "Set your default commit author email; use a verified or private email if needed."
+      ],
+      [
+        "git init -b main",
+        "Initialize a repository with main as its initial branch (Git 2.28+)."
+      ],
+      [
+        "git status -sb",
+        "Show concise status and branch information."
+      ],
+      [
+        "git add notes.txt",
+        "Stage changes to a named file."
+      ],
+      [
+        "git diff --cached",
+        "Review staged changes before committing."
+      ],
+      [
+        "git commit -m \"Add notes\"",
+        "Create a commit from the index."
+      ],
+      [
+        "git log --oneline -n 5",
+        "List up to five recent commits."
+      ]
+    ],
+    [
+      "git init -b main",
+      "printf '%s\\n' 'Notes' > notes.txt",
+      "git add notes.txt",
+      "git diff --cached",
+      "git commit -m \"Add notes\""
+    ],
+    "The initial branch name is configurable. A commit sign-off (-s) is not a code review or cryptographic signature. Avoid committing secrets.",
+    "https://git-scm.com/docs"
+  ],
+  [
+    "git-branches",
+    "Git branches, merges and remotes",
+    "Git",
+    "Intermediate",
+    "Create branches, synchronize remotes and resolve merge conflicts.",
+    "Run in an existing repository. Remote examples assume origin and a main branch.",
+    [
+      [
+        "git branch -a",
+        "List local and remote-tracking branches."
+      ],
+      [
+        "git switch -c feature/docs",
+        "Create and switch to a new branch."
+      ],
+      [
+        "git switch main",
+        "Switch to main."
+      ],
+      [
+        "git merge feature/docs",
+        "Merge a feature into the current branch."
+      ],
+      [
+        "git fetch --prune origin",
+        "Update remote-tracking refs and remove stale ones."
+      ],
+      [
+        "git pull --ff-only",
+        "Fetch and update only when fast-forward is possible."
+      ],
+      [
+        "git push -u origin feature/docs",
+        "Push the branch and establish upstream tracking."
+      ],
+      [
+        "git cherry-pick COMMIT",
+        "Apply the changes introduced by a specific commit."
+      ]
+    ],
+    [
+      "git fetch origin",
+      "git switch main",
+      "git pull --ff-only",
+      "git switch -c feature/docs"
+    ],
+    "If a merge conflicts, inspect git status, edit conflict markers, stage resolutions and commit. Use git merge --abort to abandon an in-progress merge. Do not force push shared branches.",
+    "https://git-scm.com/docs/git-merge"
+  ],
+  [
+    "git-recovery",
+    "Git undo, reset and recovery",
+    "Git",
+    "Intermediate",
+    "Unstage files, undo published commits and recover local history safely.",
+    "Distinguish the working tree, staging area and commit history before choosing an undo command.",
+    [
+      [
+        "git restore --staged notes.txt",
+        "Unstage changes while preserving the working file."
+      ],
+      [
+        "git diff",
+        "Inspect unstaged changes."
+      ],
+      [
+        "git revert COMMIT",
+        "Create a new commit reversing a previous commit; replace COMMIT."
+      ],
+      [
+        "git reflog",
+        "Inspect local reference history for recoverable commits."
+      ],
+      [
+        "git branch rescue COMMIT",
+        "Create a recovery branch at a known commit."
+      ],
+      [
+        "git reset --soft HEAD~1",
+        "Move the branch back one commit while retaining staged changes."
+      ],
+      [
+        "git stash push -u -m \"work in progress\"",
+        "Temporarily store tracked and untracked changes."
+      ]
+    ],
+    [
+      "git status",
+      "git log --oneline -n 5",
+      "git reflog"
+    ],
+    "git reset --hard and git restore without --staged can discard local work. Prefer revert on shared history. Reflog is local and cannot guarantee recovery of uncommitted data.",
+    "https://git-scm.com/docs/git-reset"
+  ],
+  [
+    "github-cli",
+    "GitHub CLI authentication and repositories",
+    "GitHub",
+    "Beginner",
+    "Install and authenticate gh, clone repositories and inspect GitHub projects.",
+    "Install the official GitHub CLI and use gh auth login. GitHub CLI authenticates API requests with a token; SSH can be selected for Git transport.",
+    [
+      [
+        "gh --version",
+        "Check the CLI version."
+      ],
+      [
+        "gh auth login",
+        "Start interactive authentication."
+      ],
+      [
+        "gh auth status",
+        "Inspect authenticated accounts without printing tokens."
+      ],
+      [
+        "gh repo clone OWNER/REPO",
+        "Clone a repository you can access."
+      ],
+      [
+        "gh repo view --web",
+        "Open the current repository in your browser."
+      ],
+      [
+        "gh repo list OWNER --limit 20",
+        "List repositories belonging to an owner."
+      ],
+      [
+        "gh repo create",
+        "Interactively create a repository."
+      ],
+      [
+        "gh api user --jq .login",
+        "Print the authenticated account login."
+      ]
+    ],
+    [
+      "gh auth status",
+      "gh repo list --limit 10",
+      "gh api user --jq .login"
+    ],
+    "Choose appropriate token scopes; never share tokens or gh auth token output. Repository deletion is irreversible in many cases; use the web confirmation flow only after verifying ownership.",
+    "https://cli.github.com/manual/"
+  ],
+  [
+    "github-workflows",
+    "GitHub issues, pull requests and Actions",
+    "GitHub",
+    "Intermediate",
+    "Manage issues, PRs, CI workflows and releases from the terminal.",
+    "Run from a GitHub repository clone after authenticating with gh.",
+    [
+      [
+        "gh issue list",
+        "List open issues."
+      ],
+      [
+        "gh issue create",
+        "Create an issue interactively."
+      ],
+      [
+        "gh pr list",
+        "List open pull requests."
+      ],
+      [
+        "gh pr create --fill",
+        "Create a PR using commit information."
+      ],
+      [
+        "gh pr checks 123",
+        "Inspect checks for PR 123."
+      ],
+      [
+        "gh pr checkout 123",
+        "Check out a PR locally."
+      ],
+      [
+        "gh run list --limit 5",
+        "List recent Actions runs."
+      ],
+      [
+        "gh run watch 123",
+        "Watch a run using its run ID."
+      ],
+      [
+        "gh release list",
+        "List repository releases."
+      ],
+      [
+        "gh gist list",
+        "List your gists."
+      ],
+      [
+        "gh cache list",
+        "Inspect Actions caches."
+      ]
+    ],
+    [
+      "gh pr list",
+      "gh run list --limit 5",
+      "gh workflow list"
+    ],
+    "Review code and CI before merging. Gists can contain sensitive data; secret gists are unlisted, not access-controlled. Do not run untrusted pull request code with privileged credentials.",
+    "https://cli.github.com/manual/gh"
+  ],
+  [
+    "bash",
+    "Bash scripting and pipelines",
+    "Shell",
+    "Intermediate",
+    "Write small Bash scripts with variables, loops, pipes and error handling.",
+    "Use Bash for these examples; POSIX sh does not support every Bash feature.",
+    [
+      [
+        "bash -n script.sh",
+        "Check script syntax without executing it."
+      ],
+      [
+        "printf '%s\\n' \"$HOME\"",
+        "Print a quoted variable."
+      ],
+      [
+        "grep -n 'ERROR' app.log | head -n 10",
+        "Filter log lines and show the first ten."
+      ],
+      [
+        "for f in ./*.txt; do [ -f \"$f\" ] && printf '%s\\n' \"$f\"; done",
+        "Iterate through matching files while handling an unmatched glob."
+      ],
+      [
+        "read -r -p 'Name: ' name",
+        "Read a line without interpreting backslashes."
+      ],
+      [
+        "bash script.sh",
+        "Execute a reviewed script using Bash."
+      ]
+    ],
+    [
+      "printf '%s\\n' ok ERROR ok > app.log",
+      "grep -n 'ERROR' app.log",
+      "bash -c 'set -euo pipefail; printf \"%s\\n\" ready'"
+    ],
+    "Quote expansions and use -- when tools support it for filenames beginning with a hyphen. set -e has exceptions; explicitly handle expected failures. Avoid eval on untrusted strings.",
+    "https://www.gnu.org/software/bash/manual/"
+  ],
+  [
+    "text-tools",
+    "Text processing with grep, sed, awk and jq",
+    "Shell",
+    "Intermediate",
+    "Search logs, transform text and extract structured JSON data.",
+    "Examples use GNU-style tools where noted; jq and ripgrep may need installation.",
+    [
+      [
+        "grep -n -i 'error' app.log",
+        "Search case-insensitively with line numbers."
+      ],
+      [
+        "rg 'TODO' .",
+        "Search project files with ripgrep."
+      ],
+      [
+        "sed 's/old/new/g' input.txt",
+        "Print replacements without changing the file."
+      ],
+      [
+        "awk '{print $1}' input.txt",
+        "Print the first whitespace-separated field."
+      ],
+      [
+        "sort input.txt | uniq -c",
+        "Count occurrences of identical lines."
+      ],
+      [
+        "jq '.name' data.json",
+        "Extract a JSON property."
+      ],
+      [
+        "jq -r '.items[] | .name' data.json",
+        "Print names from an array of objects."
+      ]
+    ],
+    [
+      "printf '%s\\n' '{\"name\":\"CLI\"}' > data.json",
+      "jq -r '.name' data.json"
+    ],
+    "Review output before using in-place editing. Use a CSV-aware parser for quoted CSV fields; awk field splitting alone is not sufficient.",
+    "https://jqlang.org/manual/"
+  ],
+  [
+    "ssh",
+    "SSH and secure file transfer",
+    "DevOps",
+    "Intermediate",
+    "Connect to remote servers, configure keys and transfer files with OpenSSH.",
+    "Only connect to hosts and accounts you are permitted to use.",
+    [
+      [
+        "ssh-keygen -t ed25519 -C \"work-key\"",
+        "Generate a key pair; use a passphrase and avoid overwriting existing keys."
+      ],
+      [
+        "ssh user@host",
+        "Open a remote shell; replace user and host."
+      ],
+      [
+        "ssh -p 2222 user@host",
+        "Connect on a custom SSH port."
+      ],
+      [
+        "ssh-add ~/.ssh/id_ed25519",
+        "Add an existing private key to the running agent."
+      ],
+      [
+        "scp notes.txt user@host:~/",
+        "Copy a local file to the remote home directory."
+      ],
+      [
+        "rsync -av --dry-run project/ user@host:~/project/",
+        "Preview synchronization; requires rsync at both ends."
+      ]
+    ],
+    [
+      "ssh -V",
+      "ssh-keygen -lf ~/.ssh/id_ed25519.pub"
+    ],
+    "Verify new host fingerprints through a trusted channel. Keep private keys private; do not bypass host-key verification or enable agent forwarding unnecessarily.",
+    "https://www.openssh.com/manual.html"
+  ],
+  [
+    "docker",
+    "Docker containers and images",
+    "DevOps",
+    "Intermediate",
+    "Run containers, inspect logs, build images and use Docker Compose.",
+    "Install and start Docker. Examples assume a local Docker engine.",
+    [
+      [
+        "docker version",
+        "Inspect client and server versions."
+      ],
+      [
+        "docker run --rm hello-world",
+        "Run a test container and remove it when it exits."
+      ],
+      [
+        "docker ps -a",
+        "List running and stopped containers."
+      ],
+      [
+        "docker images",
+        "List local images."
+      ],
+      [
+        "docker build -t my-app:local .",
+        "Build an image from the current Dockerfile."
+      ],
+      [
+        "docker logs --tail 50 CONTAINER",
+        "Read recent container logs."
+      ],
+      [
+        "docker compose config",
+        "Validate and render Compose configuration."
+      ],
+      [
+        "docker compose up -d",
+        "Start Compose services in the background."
+      ],
+      [
+        "docker compose down",
+        "Stop and remove Compose containers and networks."
+      ]
+    ],
+    [
+      "docker version",
+      "docker run --rm hello-world",
+      "docker ps -a"
+    ],
+    "Docker socket access is effectively privileged. Avoid untrusted images, privileged containers and broad host mounts. Volume removal can destroy persistent data.",
+    "https://docs.docker.com/reference/cli/docker/"
+  ],
+  [
+    "kubernetes",
+    "Kubernetes kubectl essentials",
+    "DevOps",
+    "Intermediate",
+    "Inspect contexts, workloads, logs and rollout status using kubectl.",
+    "Use a test cluster and confirm your current context and namespace before making changes.",
+    [
+      [
+        "kubectl config current-context",
+        "Print the selected cluster context."
+      ],
+      [
+        "kubectl get namespaces",
+        "List namespaces."
+      ],
+      [
+        "kubectl get pods -n default",
+        "List pods in the default namespace."
+      ],
+      [
+        "kubectl describe pod POD -n default",
+        "Inspect pod details and events."
+      ],
+      [
+        "kubectl logs POD -n default --tail=50",
+        "Read recent pod logs."
+      ],
+      [
+        "kubectl get deployments -n default",
+        "List deployments."
+      ],
+      [
+        "kubectl rollout status deployment/APP -n default",
+        "Watch deployment rollout status."
+      ],
+      [
+        "kubectl diff -f manifest.yaml",
+        "Preview differences against a manifest."
+      ]
+    ],
+    [
+      "kubectl config current-context",
+      "kubectl get pods -n default",
+      "kubectl get events -n default"
+    ],
+    "Avoid applying manifests from unknown sources. Check contexts and RBAC; logs and manifests may contain secrets. kubectl diff returns 1 when differences exist.",
+    "https://kubernetes.io/docs/reference/kubectl/"
+  ],
+  [
+    "python",
+    "Python and pip command line",
+    "Development",
+    "Beginner",
+    "Create isolated Python environments, install dependencies and run scripts.",
+    "Examples use Python 3 and Bash. On Windows, activate with .venv\\Scripts\\Activate.ps1 in PowerShell.",
+    [
+      [
+        "python3 --version",
+        "Check the Python version."
+      ],
+      [
+        "python3 -m venv .venv",
+        "Create an isolated virtual environment."
+      ],
+      [
+        "source .venv/bin/activate",
+        "Activate the environment in Bash."
+      ],
+      [
+        "python -m pip install -r requirements.txt",
+        "Install declared project dependencies."
+      ],
+      [
+        "python -m pip list",
+        "List installed packages."
+      ],
+      [
+        "python -m unittest discover",
+        "Run standard-library unit tests."
+      ],
+      [
+        "python -m http.server 8000 --bind 127.0.0.1",
+        "Serve the current directory locally for development."
+      ],
+      [
+        "deactivate",
+        "Leave the virtual environment."
+      ]
+    ],
+    [
+      "python3 -m venv .venv",
+      "source .venv/bin/activate",
+      "python --version",
+      "deactivate"
+    ],
+    "Install packages from trusted sources and pin dependencies for reproducibility. The development HTTP server is not a production server; serve only a dedicated public directory.",
+    "https://docs.python.org/3/tutorial/venv.html"
+  ],
+  [
+    "node",
+    "Node.js and npm commands",
+    "Development",
+    "Beginner",
+    "Work with package.json, npm dependencies, scripts and reproducible installs.",
+    "Install Node.js and npm. Run project commands in the directory containing package.json.",
+    [
+      [
+        "node --version",
+        "Check Node.js version."
+      ],
+      [
+        "npm --version",
+        "Check npm version."
+      ],
+      [
+        "npm init -y",
+        "Initialize package.json with defaults."
+      ],
+      [
+        "npm install",
+        "Install dependencies and update the lockfile if needed."
+      ],
+      [
+        "npm ci",
+        "Install exactly from a compatible package-lock.json."
+      ],
+      [
+        "npm run",
+        "List available package scripts."
+      ],
+      [
+        "npm test",
+        "Run the project's configured test script."
+      ],
+      [
+        "npm audit",
+        "Inspect known dependency advisories."
+      ],
+      [
+        "npm outdated",
+        "Inspect available dependency updates."
+      ]
+    ],
+    [
+      "npm ci",
+      "npm run",
+      "npm test"
+    ],
+    "Dependencies and lifecycle scripts may execute code. Review unfamiliar packages and never apply npm audit fix --force blindly; it can introduce breaking changes.",
+    "https://docs.npmjs.com/cli/"
+  ],
+  [
+    "powershell",
+    "Windows PowerShell essentials",
+    "Development",
+    "Beginner",
+    "Navigate files and use object pipelines with PowerShell.",
+    "Examples target PowerShell 7 or Windows PowerShell where supported; some commands are Windows-specific.",
+    [
+      [
+        "Get-Location",
+        "Print the current location."
+      ],
+      [
+        "Get-ChildItem -Force",
+        "List files including hidden items."
+      ],
+      [
+        "Set-Location $HOME",
+        "Move to the home directory."
+      ],
+      [
+        "Get-Content .\\notes.txt",
+        "Read a text file."
+      ],
+      [
+        "Select-String -Path .\\notes.txt -Pattern 'error'",
+        "Search text for a pattern."
+      ],
+      [
+        "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5",
+        "Show processes sorted by CPU time."
+      ],
+      [
+        "Get-Help Get-ChildItem -Examples",
+        "Read command examples."
+      ],
+      [
+        "Remove-Item .\\notes.txt -WhatIf",
+        "Preview deletion without removing the file."
+      ]
+    ],
+    [
+      "Get-Location",
+      "Get-ChildItem",
+      "Get-Help Get-Process -Examples"
+    ],
+    "Use -WhatIf when supported to preview changes. Do not bypass execution policy or run scripts from untrusted sources.",
+    "https://learn.microsoft.com/powershell/"
+  ],
+  [
+    "sqlite",
+    "SQLite command-line database",
+    "Development",
+    "Beginner",
+    "Inspect a local SQLite database, create tables and export query results.",
+    "Install the sqlite3 CLI. Use a throwaway database for practice.",
+    [
+      [
+        "sqlite3 practice.db",
+        "Open or create a database."
+      ],
+      [
+        ".tables",
+        "List tables inside the interactive SQLite shell."
+      ],
+      [
+        ".schema",
+        "Show table definitions inside the shell."
+      ],
+      [
+        "SELECT sqlite_version();",
+        "Display SQLite version inside the shell."
+      ],
+      [
+        ".headers on",
+        "Enable column headers in the shell."
+      ],
+      [
+        ".mode column",
+        "Display results in aligned columns."
+      ],
+      [
+        ".quit",
+        "Exit the interactive shell."
+      ],
+      [
+        "sqlite3 practice.db '.backup backup.db'",
+        "Create a database backup from the operating-system shell."
+      ]
+    ],
+    [
+      "sqlite3 practice.db",
+      "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, body TEXT);",
+      "INSERT INTO notes(body) VALUES ('hello');",
+      "SELECT * FROM notes;",
+      ".quit"
+    ],
+    "Back up valuable databases before destructive SQL. Parameterize queries in application code; never concatenate user input into SQL.",
+    "https://sqlite.org/cli.html"
+  ],
+  [
+    "troubleshooting",
+    "Command-line troubleshooting workflow",
+    "Shell",
+    "Beginner",
+    "Diagnose command not found, permissions, failed builds and network errors systematically.",
+    "Start with the exact error and the least invasive diagnostic. Record tool versions and reproduction steps.",
+    [
+      [
+        "command -v python3",
+        "Check whether a command resolves in PATH."
+      ],
+      [
+        "printf '%s\\n' \"$PATH\"",
+        "Inspect PATH entries."
+      ],
+      [
+        "ls -l script.sh",
+        "Check script permissions and ownership."
+      ],
+      [
+        "bash -n script.sh",
+        "Validate Bash syntax."
+      ],
+      [
+        "df -h",
+        "Check available disk space."
+      ],
+      [
+        "curl -I https://example.com",
+        "Check an HTTP endpoint and response headers."
+      ],
+      [
+        "git status -sb",
+        "Check repository state before changing code."
+      ]
+    ],
+    [
+      "pwd",
+      "command -v git",
+      "git --version",
+      "git status -sb"
+    ],
+    "Do not fix permission errors by defaulting to sudo or chmod 777. Redact secrets, usernames and private URLs before sharing logs.",
+    "https://www.gnu.org/software/bash/manual/"
+  ]
+]
