@@ -1,0 +1,5 @@
+# Data-driven learning contracts
+
+Course studio loads a schemaVersion 1 bundle with course ID, title, version, modules and lessons. Each lesson can include a description, HTTPS resource URL, estimated minutes and prerequisite IDs. Dependencies must form a directed acyclic graph. Completion is recalculated when prerequisite progress changes. Existing courses can be loaded as fixtures; the public content registry remains unchanged.
+
+A coding exercise contract contains schemaVersion 1, ID, title, allowlisted language, optional comparison mode (exact or trim), and a list of test IDs, stdin, stdout and optional points. Run `node scripts/grade-local.mjs exercise.json solution.py` with the corresponding Docker runtime already pulled. The local runner executes trusted code only and retains its resource restrictions. Tests are visible; no hidden server-side grading, proctoring or accredited certification is claimed.

@@ -2,7 +2,7 @@ name: Local runner verification
 on:
   push:
     branches: [main]
-    paths: ['scripts/run-local.mjs','.github/workflows/local-runner.yml']
+    paths: ['scripts/run-local.mjs','scripts/grade-local.mjs','scripts/learning-contracts.mjs','.github/workflows/local-runner.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +35,7 @@ jobs:
           set -e
           test "$rc" = 124
           test "$(wc -c </tmp/ad-output.txt)" -le 32768
+      - name: Verify data-driven Python grading adapter
+        run: |
+          printf '%s\n' '{"schemaVersion":1,"id":"fixture","title":"Fixture","language":"python","tests":[{"id":"one","stdin":"21\n","stdout":"42\n"}]}' > /tmp/ad-exercise.json
+          node scripts/grade-local.mjs /tmp/ad-exercise.json /tmp/ad.py

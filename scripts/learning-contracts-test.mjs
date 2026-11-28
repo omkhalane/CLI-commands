@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import {validateCourse,courseProgress,validateExercise,gradeExercise} from './learning-contracts.mjs';
+const c={schemaVersion:1,id:'sample',title:'Fixture',modules:[{id:'m1',title:'Module',lessons:[{id:'a',title:'A'},{id:'b',title:'B',prerequisites:['a'],minutes:15}]}]};
+assert.deepEqual(courseProgress(c,['b']).completed,[]);assert.deepEqual(courseProgress(c,['a']).available,['b']);assert.equal(courseProgress(c,['a','b']).remainingMinutes,0);const loop=structuredClone(c);loop.modules[0].lessons[0].prerequisites=['b'];assert.throws(()=>validateCourse(loop));
+const ex={schemaVersion:1,id:'fixture',title:'Fixture',language:'python',tests:[{id:'one',stdin:'1\n',stdout:'2\n'},{id:'two',stdin:'2\n',stdout:'4\n'}]};assert.throws(()=>validateExercise({...ex,language:'invalid'}));const result=await gradeExercise(ex,({stdin})=>({exitCode:0,stdout:String(Number(stdin)*2)+'\n'}));assert.equal(result.score,2);assert.equal((await gradeExercise(ex,()=>({exitCode:1,stdout:''}))).score,0);console.log('Nested course dependency and multi-runtime grading contract tests passed.');
