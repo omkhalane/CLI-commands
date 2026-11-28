@@ -1,12 +1,20 @@
 <p align="center"><img src="docs/assets/logo.svg" width="70" alt="AutoDocs"></p>
 <h1 align="center">AutoDocs</h1>
-<p align="center">Independent command-line documentation for developers.</p>
+<p align="center">An open developer knowledge workspace for documentation, learning paths, coding practice and developer tools.</p>
 
 [Documentation website](https://omkhalane.is-a.dev/CLI-commands/) · [Command reference](https://omkhalane.is-a.dev/CLI-commands/reference/) · [Learning paths](https://omkhalane.is-a.dev/CLI-commands/learn/) · [Glossary](https://omkhalane.is-a.dev/CLI-commands/glossary/)
 
+## Platform capabilities
+
+- [Documentation libraries](https://omkhalane.is-a.dev/CLI-commands/library/) and searchable guides.
+- [Roadmaps](https://omkhalane.is-a.dev/CLI-commands/roadmaps/), [courses](https://omkhalane.is-a.dev/CLI-commands/courses/) and practice assessments.
+- [Browser workspace](https://omkhalane.is-a.dev/CLI-commands/workspace/) and [playground](https://omkhalane.is-a.dev/CLI-commands/playground/) for trusted snippets.
+- [Personal dashboard](https://omkhalane.is-a.dev/CLI-commands/dashboard/) with device-local data.
+- [Platform status](https://omkhalane.is-a.dev/CLI-commands/status/) for capability limitations. Browser execution is not a security boundary for untrusted code.
+
 ## Documentation
 
-49 guides · 32 individual command references · 300 command examples in guides · 24 glossary entries.
+Browse the [live documentation catalog](https://omkhalane.is-a.dev/CLI-commands/) for current coverage. The links below are a selection of the original reference material.
 
 ### Shell
 
@@ -122,12 +130,13 @@
 ## Local setup
 
 ```sh
-node scripts/build.mjs
-node scripts/build.mjs --check
+npm ci
+npm test
+npm run audit
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open http://127.0.0.1:8000/. Node.js 20+ is recommended. No runtime dependencies or API keys are required. GitHub Pages publishes the static docs directory via GitHub Actions after Pages is enabled.
+Open http://127.0.0.1:8000/. Node.js 20+ is recommended. The static website requires no API keys. Build dependencies are installed with npm; optional cloud accounts, hosted AI and remote execution require separate infrastructure. GitHub Pages publishes the static docs directory via GitHub Actions after Pages is enabled.
 
 ## AI and crawler access
 
