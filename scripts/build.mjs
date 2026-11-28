@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {enhance} from './autodocs.mjs';
+import {addRoadmaps} from './roadmaps.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -48,5 +49,6 @@ files["README.md"]=`<p align="center"><img src="docs/assets/logo.svg" width="70"
 return files;
 }
 for(const [name,rows] of [['guides',data.articles],['reference',data.refdata]]){const slugs=new Set();for(const row of rows){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row[0])||slugs.has(row[0]))throw Error('Invalid '+name+' slug: '+row[0]);slugs.add(row[0]);}}for(const r of data.refdata)if(!data.articles.some(a=>a[0]===r[9]))throw Error('Missing guide for '+r[0]);
-const files=enhance(generate(data,site,github,css,js,logo),data,site);const check=process.argv.includes('--check');const errors=[];for(const [p,body] of Object.entries(files)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==body)errors.push('Stale: '+p);}else{fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,body);}}
+const roadmapData=JSON.parse(fs.readFileSync(path.join(root,'content/roadmaps.json'),'utf8'));
+const files=addRoadmaps(enhance(generate(data,site,github,css,js,logo),data,site),site,roadmapData.roadmaps,roadmapData.quizzes);const check=process.argv.includes('--check');const errors=[];for(const [p,body] of Object.entries(files)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==body)errors.push('Stale: '+p);}else{fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,body);}}
 for(const [p,body] of Object.entries(files)){if(!p.endsWith('.html'))continue;for(const m of body.matchAll(/(?:href|src|action)="([^"]+)"/g)){let u=m[1];if(/^(https?:|#|mailto:)/.test(u))continue;u=u.split('#')[0].split('?')[0];let target=u.startsWith('/CLI-commands/')?path.join(root,'docs',u.slice('/CLI-commands/'.length)):path.resolve(root,path.dirname(p),u);if(u.endsWith('/'))target=path.join(target,'index.html');if(!fs.existsSync(target))errors.push(p+' -> '+u);}}if(!fs.existsSync(path.join(root,'docs/assets/og.png')))errors.push('Missing OG image');if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log('Validated '+data.articles.length+' guides, '+data.refdata.length+' references and '+Object.keys(files).length+' generated files.');

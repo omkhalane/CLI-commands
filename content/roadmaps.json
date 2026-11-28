@@ -1,0 +1,1154 @@
+{
+  "roadmaps": [
+    [
+      "frontend",
+      "Frontend Developer",
+      "Role",
+      "Build accessible, responsive browser interfaces.",
+      [
+        [
+          "Web fundamentals",
+          "http",
+          "Understand requests, responses and browser loading."
+        ],
+        [
+          "Semantic HTML",
+          "html-basics",
+          "Structure a page with landmarks and meaningful controls."
+        ],
+        [
+          "CSS fundamentals",
+          "css-basics",
+          "Understand cascade, selectors and typography."
+        ],
+        [
+          "Responsive layout",
+          "css-layout",
+          "Build adaptable grid and flex layouts."
+        ],
+        [
+          "JavaScript",
+          "javascript-basics",
+          "Work with variables, values and control flow."
+        ],
+        [
+          "DOM and events",
+          "dom",
+          "Respond to user interactions."
+        ],
+        [
+          "Version control",
+          "git-basics",
+          "Commit and review changes."
+        ],
+        [
+          "Accessibility",
+          "https://www.w3.org/WAI/fundamentals/",
+          "Test keyboard access and semantic markup."
+        ],
+        [
+          "Frameworks",
+          "https://react.dev/learn",
+          "Choose one framework after learning the platform."
+        ],
+        [
+          "Testing and performance",
+          "https://web.dev/learn/performance/",
+          "Measure performance and test real user flows."
+        ]
+      ],
+      "Build a responsive documentation search interface with keyboard navigation."
+    ],
+    [
+      "backend",
+      "Backend Developer",
+      "Role",
+      "Design dependable services, data models and APIs.",
+      [
+        [
+          "Terminal",
+          "terminal",
+          "Navigate and run commands."
+        ],
+        [
+          "Programming",
+          "python-language",
+          "Write functions and handle data."
+        ],
+        [
+          "HTTP",
+          "http",
+          "Understand requests, responses and status codes."
+        ],
+        [
+          "SQL",
+          "sql-basics",
+          "Query and model relational data."
+        ],
+        [
+          "PostgreSQL",
+          "postgres",
+          "Inspect and manage a database."
+        ],
+        [
+          "API design",
+          "https://www.rfc-editor.org/rfc/rfc9110",
+          "Define resource behavior and error responses."
+        ],
+        [
+          "Authentication",
+          "https://cheatsheetseries.owasp.org/",
+          "Study authentication, authorization and input validation."
+        ],
+        [
+          "Testing",
+          "https://docs.python.org/3/library/unittest.html",
+          "Test success, validation and error paths."
+        ],
+        [
+          "Containers",
+          "docker",
+          "Package a service reproducibly."
+        ],
+        [
+          "Operations",
+          "logs",
+          "Inspect logs and diagnose failures."
+        ]
+      ],
+      "Build a task API with validation, persistent storage and automated tests."
+    ],
+    [
+      "full-stack",
+      "Full Stack Developer",
+      "Role",
+      "Connect browser interfaces to tested services.",
+      [
+        [
+          "HTML",
+          "html-basics",
+          "Create semantic interfaces."
+        ],
+        [
+          "CSS",
+          "css-layout",
+          "Make responsive layouts."
+        ],
+        [
+          "JavaScript",
+          "javascript-arrays",
+          "Transform data for display."
+        ],
+        [
+          "HTTP APIs",
+          "http",
+          "Exchange data over HTTP."
+        ],
+        [
+          "Server tooling",
+          "node",
+          "Manage project scripts and dependencies."
+        ],
+        [
+          "Database",
+          "sql-basics",
+          "Design tables and queries."
+        ],
+        [
+          "Git workflows",
+          "git-branches",
+          "Collaborate through branches."
+        ],
+        [
+          "Deployment",
+          "docker",
+          "Package the application."
+        ],
+        [
+          "CI",
+          "github-actions",
+          "Automate build and test checks."
+        ]
+      ],
+      "Build a personal reading tracker with a web interface and API."
+    ],
+    [
+      "devops",
+      "DevOps Engineer",
+      "Role",
+      "Automate reliable builds, deployment and operations.",
+      [
+        [
+          "Linux",
+          "linux-files",
+          "Navigate files and directories."
+        ],
+        [
+          "Permissions",
+          "permissions",
+          "Use least privilege."
+        ],
+        [
+          "Networking",
+          "networking",
+          "Diagnose connectivity."
+        ],
+        [
+          "Shell scripting",
+          "bash",
+          "Automate repeatable operations."
+        ],
+        [
+          "Git",
+          "git-basics",
+          "Track configuration and scripts."
+        ],
+        [
+          "CI/CD",
+          "github-actions",
+          "Inspect workflow runs."
+        ],
+        [
+          "Docker",
+          "docker",
+          "Build reproducible images."
+        ],
+        [
+          "Compose",
+          "containers-compose",
+          "Run multi-service applications."
+        ],
+        [
+          "Kubernetes",
+          "kubernetes",
+          "Understand workload orchestration."
+        ],
+        [
+          "Observability",
+          "logs",
+          "Investigate logs and service health."
+        ]
+      ],
+      "Deploy a small containerized app with automated checks and documented rollback."
+    ],
+    [
+      "ai-engineer",
+      "AI Engineer",
+      "Role",
+      "Build and evaluate model-powered applications.",
+      [
+        [
+          "Python",
+          "python-language",
+          "Write reusable functions."
+        ],
+        [
+          "Environments",
+          "python",
+          "Isolate dependencies."
+        ],
+        [
+          "HTTP APIs",
+          "http",
+          "Consume model endpoints safely."
+        ],
+        [
+          "Data formats",
+          "text-tools",
+          "Inspect and transform structured data."
+        ],
+        [
+          "Model fundamentals",
+          "https://huggingface.co/learn",
+          "Understand tokens, inference and model limitations."
+        ],
+        [
+          "Retrieval",
+          "https://www.pinecone.io/learn/retrieval-augmented-generation/",
+          "Study retrieval and grounded answers."
+        ],
+        [
+          "Evaluation",
+          "https://platform.openai.com/docs/guides/evals",
+          "Measure task quality with test cases."
+        ],
+        [
+          "Agent safety",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "Treat external content as untrusted and bound tool permissions."
+        ],
+        [
+          "Deployment",
+          "docker",
+          "Package a model-backed service."
+        ]
+      ],
+      "Build a documentation assistant with citations and a small evaluation dataset."
+    ],
+    [
+      "data-analyst",
+      "Data Analyst",
+      "Role",
+      "Turn structured data into explainable findings.",
+      [
+        [
+          "Python",
+          "python-language",
+          "Write data transformations."
+        ],
+        [
+          "SQL",
+          "sql-basics",
+          "Filter, aggregate and join data."
+        ],
+        [
+          "SQLite",
+          "sqlite",
+          "Explore local datasets."
+        ],
+        [
+          "Data cleaning",
+          "https://pandas.pydata.org/docs/getting_started/",
+          "Handle missing values and types."
+        ],
+        [
+          "Statistics",
+          "https://www.itl.nist.gov/div898/handbook/",
+          "Understand distributions and uncertainty."
+        ],
+        [
+          "Visualization",
+          "https://matplotlib.org/stable/tutorials/",
+          "Choose charts suited to the question."
+        ],
+        [
+          "Reporting",
+          "https://quarto.org/docs/guide/",
+          "Make reproducible reports."
+        ]
+      ],
+      "Analyze a public dataset and publish a reproducible report with limitations."
+    ],
+    [
+      "security",
+      "Cybersecurity Foundations",
+      "Role",
+      "Learn defensive security and secure engineering.",
+      [
+        [
+          "Linux",
+          "linux-files",
+          "Understand system layout."
+        ],
+        [
+          "Permissions",
+          "permissions",
+          "Review access controls."
+        ],
+        [
+          "Networking",
+          "networking",
+          "Understand network layers."
+        ],
+        [
+          "SSH",
+          "ssh",
+          "Manage trusted remote access."
+        ],
+        [
+          "Web security",
+          "https://owasp.org/www-project-top-ten/",
+          "Study common application risks."
+        ],
+        [
+          "Secure coding",
+          "https://cheatsheetseries.owasp.org/",
+          "Use validation and secure defaults."
+        ],
+        [
+          "Logging",
+          "logs",
+          "Review diagnostic evidence."
+        ],
+        [
+          "Dependency hygiene",
+          "node",
+          "Review dependency manifests and audits."
+        ]
+      ],
+      "Audit a local test application and document mitigations without targeting third parties."
+    ],
+    [
+      "qa",
+      "QA Engineer",
+      "Role",
+      "Build repeatable test strategies and evidence.",
+      [
+        [
+          "Git",
+          "git-basics",
+          "Track test fixtures and changes."
+        ],
+        [
+          "Web behavior",
+          "http",
+          "Understand browser and service boundaries."
+        ],
+        [
+          "JavaScript",
+          "javascript-errors",
+          "Diagnose exceptions."
+        ],
+        [
+          "Testing fundamentals",
+          "https://testing-library.com/docs/",
+          "Test observable behavior."
+        ],
+        [
+          "Browser automation",
+          "https://playwright.dev/docs/intro",
+          "Automate critical flows."
+        ],
+        [
+          "API testing",
+          "curl-http",
+          "Inspect HTTP responses."
+        ],
+        [
+          "CI",
+          "github-actions",
+          "Run tests in a pipeline."
+        ],
+        [
+          "Bug reporting",
+          "troubleshooting",
+          "Capture precise reproductions."
+        ]
+      ],
+      "Write a test suite for a demo app with failure screenshots and a reproducible issue report."
+    ],
+    [
+      "javascript",
+      "JavaScript",
+      "Skill",
+      "Learn the language before frameworks.",
+      [
+        [
+          "Values and variables",
+          "javascript-basics",
+          "Use bindings, operators and loops."
+        ],
+        [
+          "Functions",
+          "javascript-functions",
+          "Understand lexical scope."
+        ],
+        [
+          "Arrays",
+          "javascript-arrays",
+          "Transform collections."
+        ],
+        [
+          "Objects",
+          "javascript-objects",
+          "Model records and classes."
+        ],
+        [
+          "Async",
+          "javascript-async",
+          "Compose promises."
+        ],
+        [
+          "Errors",
+          "javascript-errors",
+          "Handle failures."
+        ],
+        [
+          "DOM",
+          "dom",
+          "Build interactions."
+        ]
+      ],
+      "Create a browser quiz with score calculation and keyboard controls."
+    ],
+    [
+      "python",
+      "Python",
+      "Skill",
+      "Learn language foundations and tooling.",
+      [
+        [
+          "Syntax",
+          "python-language",
+          "Write loops, functions and collections."
+        ],
+        [
+          "Environments",
+          "python",
+          "Use virtual environments."
+        ],
+        [
+          "Files",
+          "https://docs.python.org/3/tutorial/inputoutput.html",
+          "Read and write files safely."
+        ],
+        [
+          "Exceptions",
+          "https://docs.python.org/3/tutorial/errors.html",
+          "Handle expected failures."
+        ],
+        [
+          "Modules",
+          "https://docs.python.org/3/tutorial/modules.html",
+          "Organize code into modules."
+        ],
+        [
+          "Testing",
+          "https://docs.python.org/3/library/unittest.html",
+          "Test functions and edge cases."
+        ],
+        [
+          "SQL",
+          "sqlite",
+          "Persist structured records."
+        ]
+      ],
+      "Build a command-line inventory tracker with tests."
+    ],
+    [
+      "git",
+      "Git and GitHub",
+      "Skill",
+      "Manage changes and collaborate effectively.",
+      [
+        [
+          "Basics",
+          "git-basics",
+          "Stage and commit changes."
+        ],
+        [
+          "Diffs",
+          "git-diff",
+          "Review changed lines."
+        ],
+        [
+          "Branches",
+          "git-branches",
+          "Integrate feature work."
+        ],
+        [
+          "Undo",
+          "git-recovery",
+          "Recover without destroying shared history."
+        ],
+        [
+          "Rebase",
+          "git-rebase",
+          "Understand replaying local commits."
+        ],
+        [
+          "GitHub CLI",
+          "github-cli",
+          "Authenticate and inspect repositories."
+        ],
+        [
+          "Pull requests",
+          "github-workflows",
+          "Review and collaborate."
+        ],
+        [
+          "CI",
+          "github-actions",
+          "Debug failed checks."
+        ]
+      ],
+      "Create a feature branch, review a diff, open a PR and resolve a conflict in a practice repo."
+    ],
+    [
+      "linux",
+      "Linux and Shell",
+      "Skill",
+      "Become comfortable with a Unix-like terminal.",
+      [
+        [
+          "Terminal",
+          "terminal",
+          "Understand commands and paths."
+        ],
+        [
+          "Files",
+          "linux-files",
+          "Inspect, copy and move files."
+        ],
+        [
+          "Permissions",
+          "permissions",
+          "Apply access modes."
+        ],
+        [
+          "Processes",
+          "processes",
+          "Inspect resource use."
+        ],
+        [
+          "Streams",
+          "streams",
+          "Redirect standard input and output."
+        ],
+        [
+          "Bash",
+          "bash",
+          "Write small scripts."
+        ],
+        [
+          "Text tools",
+          "text-tools",
+          "Filter and transform data."
+        ],
+        [
+          "Networking",
+          "networking",
+          "Diagnose network issues."
+        ],
+        [
+          "SSH",
+          "ssh",
+          "Connect securely."
+        ]
+      ],
+      "Create a script that summarizes local logs and writes a timestamped report."
+    ],
+    [
+      "docker",
+      "Docker",
+      "Skill",
+      "Learn images, containers and multi-service development.",
+      [
+        [
+          "Linux",
+          "terminal",
+          "Understand command-line basics."
+        ],
+        [
+          "Images and containers",
+          "docker",
+          "Run and inspect containers."
+        ],
+        [
+          "Dockerfiles",
+          "https://docs.docker.com/reference/dockerfile/",
+          "Build a reproducible image."
+        ],
+        [
+          "Compose",
+          "containers-compose",
+          "Connect services."
+        ],
+        [
+          "Volumes",
+          "https://docs.docker.com/engine/storage/volumes/",
+          "Understand persistent data."
+        ],
+        [
+          "Security",
+          "https://docs.docker.com/engine/security/",
+          "Review permissions and image trust."
+        ],
+        [
+          "CI",
+          "github-actions",
+          "Automate build checks."
+        ]
+      ],
+      "Containerize a small service and database using Compose."
+    ],
+    [
+      "sql",
+      "SQL and Databases",
+      "Skill",
+      "Develop reliable relational data skills.",
+      [
+        [
+          "SQL basics",
+          "sql-basics",
+          "Select and filter rows."
+        ],
+        [
+          "SQLite",
+          "sqlite",
+          "Create local test databases."
+        ],
+        [
+          "PostgreSQL",
+          "postgres",
+          "Inspect a server database."
+        ],
+        [
+          "Constraints",
+          "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "Enforce data integrity."
+        ],
+        [
+          "Indexes",
+          "https://www.postgresql.org/docs/current/indexes.html",
+          "Understand lookup tradeoffs."
+        ],
+        [
+          "Transactions",
+          "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+          "Group related writes."
+        ],
+        [
+          "Query plans",
+          "https://www.postgresql.org/docs/current/using-explain.html",
+          "Inspect query execution."
+        ]
+      ],
+      "Model a library database with constraints and reporting queries."
+    ],
+    [
+      "html-css",
+      "HTML and CSS",
+      "Skill",
+      "Build semantic, responsive and readable pages.",
+      [
+        [
+          "HTML structure",
+          "html-basics",
+          "Use native document semantics."
+        ],
+        [
+          "CSS cascade",
+          "css-basics",
+          "Understand specificity and source order."
+        ],
+        [
+          "Layout",
+          "css-layout",
+          "Use flexbox and grid."
+        ],
+        [
+          "Forms",
+          "https://html.spec.whatwg.org/multipage/forms.html",
+          "Create labeled form controls."
+        ],
+        [
+          "Accessibility",
+          "https://www.w3.org/WAI/fundamentals/",
+          "Review keyboard and screen reader behavior."
+        ],
+        [
+          "Performance",
+          "https://web.dev/learn/performance/",
+          "Measure page loading."
+        ]
+      ],
+      "Build a responsive portfolio without a framework."
+    ],
+    [
+      "system-design",
+      "System Design",
+      "Skill",
+      "Understand tradeoffs behind reliable distributed services.",
+      [
+        [
+          "HTTP",
+          "http",
+          "Understand protocol semantics."
+        ],
+        [
+          "Databases",
+          "sql-basics",
+          "Model persistent data."
+        ],
+        [
+          "Caching",
+          "https://redis.io/docs/latest/",
+          "Understand freshness and eviction."
+        ],
+        [
+          "Networking",
+          "networking",
+          "Inspect connectivity and routing."
+        ],
+        [
+          "Reliability",
+          "https://sre.google/sre-book/table-of-contents/",
+          "Define service objectives."
+        ],
+        [
+          "Containers",
+          "docker",
+          "Understand deployment units."
+        ],
+        [
+          "Observability",
+          "logs",
+          "Design diagnostic signals."
+        ]
+      ],
+      "Write a system design for a reading-list service, covering failures and tradeoffs."
+    ],
+    [
+      "api-practices",
+      "API Design and Security",
+      "Best practices",
+      "Design predictable and defensible HTTP APIs.",
+      [
+        [
+          "HTTP semantics",
+          "http",
+          "Choose appropriate methods and status codes."
+        ],
+        [
+          "Validation",
+          "https://cheatsheetseries.owasp.org/",
+          "Validate inputs and enforce authorization."
+        ],
+        [
+          "Testing",
+          "curl-http",
+          "Check success and failure cases."
+        ],
+        [
+          "API contracts",
+          "https://spec.openapis.org/oas/latest.html",
+          "Document request and response schemas."
+        ],
+        [
+          "Logging",
+          "logs",
+          "Record useful non-sensitive diagnostics."
+        ],
+        [
+          "Review",
+          "git-diff",
+          "Review changes before release."
+        ]
+      ],
+      "Write an OpenAPI contract and test invalid inputs and authorization boundaries."
+    ],
+    [
+      "code-review",
+      "Code Review",
+      "Best practices",
+      "Review correctness, readability and maintainability.",
+      [
+        [
+          "Diffs",
+          "git-diff",
+          "Inspect changes and context."
+        ],
+        [
+          "Collaboration",
+          "github-workflows",
+          "Use review and CI workflows."
+        ],
+        [
+          "Error handling",
+          "javascript-errors",
+          "Check failure paths."
+        ],
+        [
+          "Tests",
+          "https://testing-library.com/docs/",
+          "Review observable behavior."
+        ],
+        [
+          "Security",
+          "https://cheatsheetseries.owasp.org/",
+          "Look for unsafe defaults and data exposure."
+        ],
+        [
+          "Feedback",
+          "https://google.github.io/eng-practices/review/",
+          "Give specific, actionable feedback."
+        ]
+      ],
+      "Review a sample pull request and propose actionable improvements."
+    ],
+    [
+      "kubernetes",
+      "Kubernetes",
+      "Skill",
+      "Learn deployment, services and troubleshooting.",
+      [
+        [
+          "Containers",
+          "docker",
+          "Understand images and container lifecycle."
+        ],
+        [
+          "Networking",
+          "networking",
+          "Understand ports and DNS."
+        ],
+        [
+          "Cluster basics",
+          "kubernetes",
+          "Inspect contexts and pods."
+        ],
+        [
+          "Workloads",
+          "https://kubernetes.io/docs/concepts/workloads/",
+          "Understand deployment and job controllers."
+        ],
+        [
+          "Services",
+          "https://kubernetes.io/docs/concepts/services-networking/service/",
+          "Understand stable service endpoints."
+        ],
+        [
+          "Configuration",
+          "https://kubernetes.io/docs/concepts/configuration/",
+          "Manage configuration and secrets."
+        ],
+        [
+          "Observability",
+          "logs",
+          "Investigate workload logs."
+        ]
+      ],
+      "Deploy a local test app and diagnose an intentionally misconfigured service."
+    ],
+    [
+      "typescript",
+      "TypeScript",
+      "Skill",
+      "Add static types to JavaScript applications.",
+      [
+        [
+          "JavaScript",
+          "javascript-basics",
+          "Know runtime JavaScript."
+        ],
+        [
+          "Functions",
+          "javascript-functions",
+          "Understand functions and scope."
+        ],
+        [
+          "Types",
+          "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+          "Use unions and object types."
+        ],
+        [
+          "Narrowing",
+          "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+          "Refine types through checks."
+        ],
+        [
+          "Generics",
+          "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+          "Model reusable typed operations."
+        ],
+        [
+          "Tooling",
+          "node",
+          "Run package scripts and type checks."
+        ]
+      ],
+      "Convert a small JavaScript utility library to TypeScript and test it."
+    ]
+  ],
+  "quizzes": [
+    [
+      "git",
+      "What does git add do?",
+      [
+        "Stages selected content",
+        "Pushes commits",
+        "Deletes a branch"
+      ],
+      0,
+      "git add updates the index; commit records its staged snapshot."
+    ],
+    [
+      "git",
+      "Which operation normally preserves published history when undoing a commit?",
+      [
+        "Hard reset",
+        "Revert",
+        "Delete .git"
+      ],
+      1,
+      "Revert creates a new inverse commit."
+    ],
+    [
+      "javascript",
+      "Which array method creates a transformed array?",
+      [
+        "push",
+        "sort",
+        "map"
+      ],
+      2,
+      "map returns a new array of callback results."
+    ],
+    [
+      "javascript",
+      "What happens when Promise.all sees a rejection?",
+      [
+        "It rejects",
+        "It cancels every input",
+        "It returns only successes"
+      ],
+      0,
+      "It rejects; remaining tasks are not automatically canceled."
+    ],
+    [
+      "frontend",
+      "Which HTML control is best for a native action?",
+      [
+        "div",
+        "button",
+        "span"
+      ],
+      1,
+      "A button provides native interaction and semantics."
+    ],
+    [
+      "frontend",
+      "Which CSS system defines rows and columns?",
+      [
+        "Grid",
+        "Float",
+        "Text alignment"
+      ],
+      0,
+      "Grid defines two-dimensional tracks."
+    ],
+    [
+      "backend",
+      "How should untrusted SQL parameters be passed?",
+      [
+        "String concatenation",
+        "Bound parameters",
+        "HTML escaping"
+      ],
+      1,
+      "Bound parameters separate data from query syntax."
+    ],
+    [
+      "backend",
+      "What does HTTP 404 indicate?",
+      [
+        "Not found",
+        "Successful creation",
+        "Server overload"
+      ],
+      0,
+      "404 indicates the requested resource was not found."
+    ],
+    [
+      "linux",
+      "Which command prints the current directory?",
+      [
+        "chmod",
+        "pwd",
+        "grep"
+      ],
+      1,
+      "pwd prints the working directory."
+    ],
+    [
+      "linux",
+      "Which stream normally carries diagnostic output?",
+      [
+        "stdin",
+        "stdout",
+        "stderr"
+      ],
+      2,
+      "stderr is file descriptor 2."
+    ],
+    [
+      "docker",
+      "What is a container image?",
+      [
+        "A running process only",
+        "A template for containers",
+        "A DNS record"
+      ],
+      1,
+      "An image provides the filesystem and metadata for a container."
+    ],
+    [
+      "devops",
+      "What should you inspect first when a workflow job fails?",
+      [
+        "Job logs",
+        "Billing settings",
+        "Delete the repository"
+      ],
+      0,
+      "Logs show the failing step and diagnostic details."
+    ],
+    [
+      "sql",
+      "Which clause groups rows for aggregation?",
+      [
+        "ORDER BY",
+        "WHERE",
+        "GROUP BY"
+      ],
+      2,
+      "GROUP BY defines groups for aggregate calculations."
+    ],
+    [
+      "python",
+      "What isolates Python project dependencies?",
+      [
+        "A virtual environment",
+        "A Git branch",
+        "A browser tab"
+      ],
+      0,
+      "A virtual environment has its own installed packages."
+    ],
+    [
+      "security",
+      "What is least privilege?",
+      [
+        "Give every user admin",
+        "Grant only necessary access",
+        "Disable logging"
+      ],
+      1,
+      "Grant the minimum permissions required."
+    ],
+    [
+      "ai-engineer",
+      "Why evaluate a retrieval assistant with known test cases?",
+      [
+        "To measure grounded answer quality",
+        "To guarantee zero errors",
+        "To avoid source verification"
+      ],
+      0,
+      "Evaluation measures quality and reveals failures."
+    ],
+    [
+      "system-design",
+      "Why define a service-level objective?",
+      [
+        "To eliminate monitoring",
+        "To specify a reliability target",
+        "To remove backups"
+      ],
+      1,
+      "An SLO specifies a measurable reliability target."
+    ],
+    [
+      "typescript",
+      "Does TypeScript's type annotation generally validate runtime input?",
+      [
+        "Always",
+        "Only in CSS",
+        "No"
+      ],
+      2,
+      "Types are erased; runtime validation is separate."
+    ]
+  ]
+}
