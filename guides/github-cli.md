@@ -87,4 +87,4 @@ Choose appropriate token scopes; never share tokens or gh auth token output. Rep
 - [GitHub Actions debugging](github-actions.md)
 - [gh auth reference](../reference/gh-auth.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/github-cli/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/github-cli/)

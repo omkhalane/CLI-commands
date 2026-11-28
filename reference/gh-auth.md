@@ -42,4 +42,4 @@ Never publish gh auth token output. SSH Git transport and API authentication are
 - [Official documentation](https://cli.github.com/manual/gh_auth)
 - [GitHub CLI authentication and repositories](../guides/github-cli.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/gh-auth/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/gh-auth/)

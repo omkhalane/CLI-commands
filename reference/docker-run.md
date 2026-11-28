@@ -43,4 +43,4 @@ Images may execute untrusted code. Avoid privileged mode and broad host mounts.
 - [Official documentation](https://docs.docker.com/reference/cli/docker/container/run/)
 - [Docker containers and images](../guides/docker.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/docker-run/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/docker-run/)

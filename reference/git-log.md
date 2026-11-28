@@ -42,4 +42,4 @@ Commit timestamps and author identity are metadata, not proof of actual identity
 - [Official documentation](https://git-scm.com/docs/git-log)
 - [Git basics and commits](../guides/git-basics.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-log/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-log/)

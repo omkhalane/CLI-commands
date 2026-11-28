@@ -42,4 +42,4 @@ The command is a snapshot, not live monitoring. Command arguments may contain se
 - [Official documentation](https://man7.org/linux/man-pages/man1/ps.1.html)
 - [Linux processes, services and disk usage](../guides/processes.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/ps/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/ps/)

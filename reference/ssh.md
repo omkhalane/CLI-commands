@@ -42,4 +42,4 @@ Verify the server host key through a trusted channel. Do not disable host-key ve
 - [Official documentation](https://man.openbsd.org/ssh)
 - [SSH and secure file transfer](../guides/ssh.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/ssh/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/ssh/)

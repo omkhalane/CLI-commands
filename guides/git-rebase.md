@@ -89,4 +89,4 @@ Rebase changes commit IDs. Do not rebase shared branches without agreement. A st
 - [Git diffs and inspection](git-diff.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/git-rebase/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/git-rebase/)

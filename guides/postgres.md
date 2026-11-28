@@ -84,4 +84,4 @@ Verify the database and role before modifying data. Avoid putting passwords in s
 - [SQLite command-line database](sqlite.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/postgres/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/postgres/)

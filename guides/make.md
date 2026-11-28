@@ -70,4 +70,4 @@ Inspect Makefiles before executing recipes. Declare non-file tasks with .PHONY a
 - [SQLite command-line database](sqlite.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/make/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/make/)

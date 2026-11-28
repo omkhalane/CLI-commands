@@ -43,4 +43,4 @@ Extract untrusted archives into an empty directory as an unprivileged user. Insp
 - [Official documentation](https://www.gnu.org/software/tar/manual/)
 - [Archives and compression](../guides/archives.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/tar/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/tar/)

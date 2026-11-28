@@ -42,4 +42,4 @@ Review git diff --cached after staging. Never stage secrets simply because they 
 - [Official documentation](https://git-scm.com/docs/git-add)
 - [Git basics and commits](../guides/git-basics.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-add/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-add/)

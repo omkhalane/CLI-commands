@@ -91,4 +91,4 @@ Back up valuable databases before destructive SQL. Parameterize queries in appli
 - [Make and task automation](make.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/sqlite/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/sqlite/)

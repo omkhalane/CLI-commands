@@ -85,4 +85,4 @@ Review output before using in-place editing. Use a CSV-aware parser for quoted C
 - [awk reference](../reference/awk.md)
 - [jq reference](../reference/jq.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/text-tools/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/text-tools/)

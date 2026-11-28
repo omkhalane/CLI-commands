@@ -76,4 +76,4 @@ Verify new host fingerprints through a trusted channel. Keep private keys privat
 - [Docker Compose applications](containers-compose.md)
 - [ssh reference](../reference/ssh.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/ssh/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/ssh/)

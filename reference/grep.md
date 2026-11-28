@@ -42,4 +42,4 @@ Exit status 0 means a match, 1 means no match, and 2 normally indicates an error
 - [Official documentation](https://www.gnu.org/software/grep/manual/)
 - [Text processing with grep, sed, awk and jq](../guides/text-tools.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/grep/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/grep/)

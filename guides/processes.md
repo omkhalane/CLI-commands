@@ -90,4 +90,4 @@ Check the PID and ownership before sending a signal. SIGKILL prevents cleanup; u
 - [Linux package management](packages.md)
 - [ps reference](../reference/ps.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/processes/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/processes/)

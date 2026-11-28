@@ -77,4 +77,4 @@ Logs may expose secrets or personal information. Redact sensitive fields before 
 - [Docker Compose applications](containers-compose.md)
 - [journalctl reference](../reference/journalctl.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/logs/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/logs/)

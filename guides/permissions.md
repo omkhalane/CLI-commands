@@ -83,4 +83,4 @@ Avoid chmod 777 as a troubleshooting shortcut. Changing ownership or permissions
 - [Linux package management](packages.md)
 - [chmod reference](../reference/chmod.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/permissions/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/permissions/)

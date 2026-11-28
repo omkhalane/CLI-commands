@@ -89,4 +89,4 @@ Avoid applying manifests from unknown sources. Check contexts and RBAC; logs and
 - [Docker Compose applications](containers-compose.md)
 - [kubectl get reference](../reference/kubectl-get.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/kubernetes/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/kubernetes/)

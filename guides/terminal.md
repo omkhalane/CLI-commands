@@ -78,4 +78,4 @@ A shell expands variables, globs and substitutions before running commands. Quot
 - [Shell quoting and expansion](shell-expansion.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/terminal/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/terminal/)

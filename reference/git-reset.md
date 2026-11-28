@@ -41,4 +41,4 @@ Hard reset can destroy uncommitted changes. Prefer revert on published branches;
 - [Official documentation](https://git-scm.com/docs/git-reset)
 - [Git undo, reset and recovery](../guides/git-recovery.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-reset/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-reset/)

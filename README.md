@@ -2,7 +2,7 @@
 <h1 align="center">CLI Commands</h1>
 <p align="center">Independent command-line documentation for developers.</p>
 
-[Documentation website](https://omkhalane.github.io/CLI-commands/) · [Command reference](https://omkhalane.github.io/CLI-commands/reference/) · [Learning paths](https://omkhalane.github.io/CLI-commands/learn/) · [Glossary](https://omkhalane.github.io/CLI-commands/glossary/)
+[Documentation website](https://omkhalane.is-a.dev/CLI-commands/) · [Command reference](https://omkhalane.is-a.dev/CLI-commands/reference/) · [Learning paths](https://omkhalane.is-a.dev/CLI-commands/learn/) · [Glossary](https://omkhalane.is-a.dev/CLI-commands/glossary/)
 
 ## Documentation
 

@@ -92,4 +92,4 @@ Deletion is normally permanent. Review the exact path; avoid recursive force del
 - [ls reference](../reference/ls.md)
 - [find reference](../reference/find.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/linux-files/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/linux-files/)

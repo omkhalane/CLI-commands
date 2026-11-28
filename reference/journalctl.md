@@ -43,4 +43,4 @@ Logs may include private details. Read-only access may depend on group membershi
 - [Official documentation](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html)
 - [Reading and troubleshooting logs](../guides/logs.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/journalctl/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/journalctl/)

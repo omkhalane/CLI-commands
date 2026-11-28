@@ -42,4 +42,4 @@ Field splitting alone is not a CSV parser. Use an appropriate CSV library for qu
 - [Official documentation](https://www.gnu.org/software/gawk/manual/)
 - [Text processing with grep, sed, awk and jq](../guides/text-tools.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/awk/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/awk/)

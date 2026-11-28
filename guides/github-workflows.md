@@ -105,4 +105,4 @@ Review code and CI before merging. Gists can contain sensitive data; secret gist
 - [GitHub Actions debugging](github-actions.md)
 - [gh pr reference](../reference/gh-pr.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/github-workflows/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/github-workflows/)

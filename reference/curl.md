@@ -43,4 +43,4 @@ Without -f, a 404 can still yield exit code 0. Keep certificate verification ena
 - [Official documentation](https://curl.se/docs/manpage.html)
 - [HTTP requests with curl](../guides/curl-http.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/curl/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/curl/)

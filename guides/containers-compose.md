@@ -84,4 +84,4 @@ Inspect resolved config privately because it may contain secrets. Do not use dow
 - [Reading and troubleshooting logs](logs.md)
 - [docker compose reference](../reference/docker-compose.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/containers-compose/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/containers-compose/)

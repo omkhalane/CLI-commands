@@ -40,4 +40,4 @@ Removes existing node_modules before installation. Fails if package.json and the
 - [Official documentation](https://docs.npmjs.com/cli/commands/npm-ci)
 - [Node.js and npm commands](../guides/node.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/npm-ci/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/npm-ci/)

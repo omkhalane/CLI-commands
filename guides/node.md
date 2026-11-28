@@ -95,4 +95,4 @@ Dependencies and lifecycle scripts may execute code. Review unfamiliar packages 
 - [Make and task automation](make.md)
 - [npm ci reference](../reference/npm-ci.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/node/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/node/)

@@ -41,4 +41,4 @@ Fetching does not normally update your checked-out files. Inspect differences be
 - [Official documentation](https://git-scm.com/docs/git-fetch)
 - [Git branches, merges and remotes](../guides/git-branches.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-fetch/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-fetch/)

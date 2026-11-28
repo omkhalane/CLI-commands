@@ -95,4 +95,4 @@ Docker socket access is effectively privileged. Avoid untrusted images, privileg
 - [Docker Compose applications](containers-compose.md)
 - [docker run reference](../reference/docker-run.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/docker/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/docker/)

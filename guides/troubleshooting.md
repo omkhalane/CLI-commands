@@ -84,4 +84,4 @@ Do not fix permission errors by defaulting to sudo or chmod 777. Redact secrets,
 - [Shell quoting and expansion](shell-expansion.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/troubleshooting/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/troubleshooting/)

@@ -41,4 +41,4 @@ Commit or stash conflicting local changes before switching. Detached HEAD commit
 - [Official documentation](https://git-scm.com/docs/git-switch)
 - [Git branches, merges and remotes](../guides/git-branches.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-switch/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-switch/)

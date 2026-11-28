@@ -84,4 +84,4 @@ git reset --hard and git restore without --staged can discard local work. Prefer
 - [git reset reference](../reference/git-reset.md)
 - [git revert reference](../reference/git-revert.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/git-recovery/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/git-recovery/)

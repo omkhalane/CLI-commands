@@ -43,4 +43,4 @@ Run IDs are not job IDs. Review logs before retrying, and treat artifacts from u
 - [Official documentation](https://cli.github.com/manual/gh_run)
 - [GitHub Actions debugging](../guides/github-actions.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/gh-run/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/gh-run/)

@@ -84,4 +84,4 @@ Cargo builds can run dependency build scripts. Review unfamiliar crates and pres
 - [SQLite command-line database](sqlite.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/rust/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/rust/)

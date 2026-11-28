@@ -71,4 +71,4 @@ Avoid unquoted variables in file operations. Do not use eval to parse arbitrary 
 - [Command-line troubleshooting workflow](troubleshooting.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/shell-expansion/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/shell-expansion/)

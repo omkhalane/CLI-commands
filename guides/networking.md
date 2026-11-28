@@ -83,4 +83,4 @@ Do not disable TLS verification to solve certificate problems. Never paste crede
 - [Linux package management](packages.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/networking/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/networking/)

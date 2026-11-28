@@ -43,4 +43,4 @@ down -v removes volumes; avoid it unless you intend to delete their data.
 - [Official documentation](https://docs.docker.com/reference/cli/docker/compose/)
 - [Docker Compose applications](../guides/containers-compose.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/docker-compose/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/docker-compose/)

@@ -89,4 +89,4 @@ Use -WhatIf when supported to preview changes. Do not bypass execution policy or
 - [Make and task automation](make.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/powershell/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/powershell/)

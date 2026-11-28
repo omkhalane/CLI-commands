@@ -90,4 +90,4 @@ Install packages from trusted sources and pin dependencies for reproducibility. 
 - [Make and task automation](make.md)
 - [python -m pip reference](../reference/pip.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/python/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/python/)

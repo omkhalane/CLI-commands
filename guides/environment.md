@@ -77,4 +77,4 @@ Never commit .env files with secrets. Avoid adding writable or untrusted directo
 - [Command-line troubleshooting workflow](troubleshooting.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/environment/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/environment/)

@@ -42,4 +42,4 @@ Amending changes commit identity. A sign-off is not a cryptographic signature or
 - [Official documentation](https://git-scm.com/docs/git-commit)
 - [Git basics and commits](../guides/git-basics.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-commit/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-commit/)

@@ -41,4 +41,4 @@ Preview transformations before in-place edits. Backreferences and regex dialects
 - [Official documentation](https://www.gnu.org/software/sed/manual/sed.html)
 - [Text processing with grep, sed, awk and jq](../guides/text-tools.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/sed/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/sed/)

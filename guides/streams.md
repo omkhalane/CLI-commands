@@ -77,4 +77,4 @@ Redirections are evaluated left to right. Never redirect a command's output to t
 - [Command-line troubleshooting workflow](troubleshooting.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/streams/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/streams/)

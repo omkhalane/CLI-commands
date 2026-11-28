@@ -41,4 +41,4 @@ Status does not stage or commit changes. Check ignored files separately when dia
 - [Official documentation](https://git-scm.com/docs/git-status)
 - [Git basics and commits](../guides/git-basics.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-status/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-status/)

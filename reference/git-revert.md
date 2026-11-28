@@ -41,4 +41,4 @@ Reverting merge commits requires selecting a mainline parent. Review effects and
 - [Official documentation](https://git-scm.com/docs/git-revert)
 - [Git undo, reset and recovery](../guides/git-recovery.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-revert/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-revert/)

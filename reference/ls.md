@@ -42,4 +42,4 @@ Exit status is zero on successful listing; nonzero indicates a problem. Filename
 - [Official documentation](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
 - [Linux files and directories](../guides/linux-files.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/ls/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/ls/)

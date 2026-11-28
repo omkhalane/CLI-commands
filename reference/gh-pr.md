@@ -43,4 +43,4 @@ Review untrusted PR code before running it locally. Merge only after required re
 - [Official documentation](https://cli.github.com/manual/gh_pr)
 - [GitHub issues, pull requests and Actions](../guides/github-workflows.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/gh-pr/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/gh-pr/)

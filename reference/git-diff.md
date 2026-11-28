@@ -42,4 +42,4 @@ Untracked files are not included in ordinary git diff output. Redact confidentia
 - [Official documentation](https://git-scm.com/docs/git-diff)
 - [Git diffs and inspection](../guides/git-diff.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/git-diff/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/git-diff/)

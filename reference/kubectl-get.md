@@ -42,4 +42,4 @@ Confirm context before running commands. YAML output may expose sensitive config
 - [Official documentation](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/)
 - [Kubernetes kubectl essentials](../guides/kubernetes.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/kubectl-get/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/kubectl-get/)

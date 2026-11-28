@@ -82,4 +82,4 @@ Do not mix package managers or install random scripts with root privileges. Revi
 - [Networking and HTTP commands](networking.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/packages/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/packages/)

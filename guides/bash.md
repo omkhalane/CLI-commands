@@ -77,4 +77,4 @@ Quote expansions and use -- when tools support it for filenames beginning with a
 - [Shell quoting and expansion](shell-expansion.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/bash/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/bash/)

@@ -42,4 +42,4 @@ Quote globs so find receives the pattern. Inspect matches before using -delete o
 - [Official documentation](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
 - [Linux files and directories](../guides/linux-files.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/find/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/find/)

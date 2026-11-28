@@ -100,4 +100,4 @@ The initial branch name is configurable. A commit sign-off (-s) is not a code re
 - [git commit reference](../reference/git-commit.md)
 - [git log reference](../reference/git-log.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/git-basics/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/git-basics/)

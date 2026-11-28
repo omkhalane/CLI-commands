@@ -84,4 +84,4 @@ go mod tidy modifies module files. Review changes and keep dependencies from tru
 - [SQLite command-line database](sqlite.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/go/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/go/)

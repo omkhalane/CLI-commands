@@ -42,4 +42,4 @@ A directory's execute bit allows traversal. Avoid chmod 777 and blind recursive 
 - [Official documentation](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
 - [Linux permissions and ownership](../guides/permissions.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/chmod/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/chmod/)

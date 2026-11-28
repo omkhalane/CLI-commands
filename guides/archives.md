@@ -84,4 +84,4 @@ Inspect untrusted archives for unexpected paths, symlinks and excessive size. Ex
 - [Networking and HTTP commands](networking.md)
 - [tar reference](../reference/tar.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/archives/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/archives/)

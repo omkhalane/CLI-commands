@@ -70,4 +70,4 @@ HTTP error responses do not always produce a failing curl exit status without --
 - [Networking and HTTP commands](networking.md)
 - [curl reference](../reference/curl.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/curl-http/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/curl-http/)

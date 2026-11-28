@@ -83,4 +83,4 @@ macOS includes BSD variants of common tools; GNU flags may differ. Do not assume
 - [SQLite command-line database](sqlite.md)
 
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/macos/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/macos/)

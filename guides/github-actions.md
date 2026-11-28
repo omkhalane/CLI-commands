@@ -75,4 +75,4 @@ Inspect logs before rerunning. Redact secrets and do not execute untrusted artif
 - [GitHub issues, pull requests and Actions](github-workflows.md)
 - [gh run reference](../reference/gh-run.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/github-actions/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/github-actions/)

@@ -91,4 +91,4 @@ If a merge conflicts, inspect git status, edit conflict markers, stage resolutio
 - [git switch reference](../reference/git-switch.md)
 - [git fetch reference](../reference/git-fetch.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/git-branches/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/git-branches/)

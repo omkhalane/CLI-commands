@@ -78,4 +78,4 @@ Diffs and logs may contain confidential information. git blame identifies a chan
 - [Git rebase, conflicts and stashing](git-rebase.md)
 - [git diff reference](../reference/git-diff.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/guides/git-diff/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/guides/git-diff/)

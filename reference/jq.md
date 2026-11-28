@@ -42,4 +42,4 @@ Quote filters for the shell. Missing keys may produce null; use -e or explicit v
 - [Official documentation](https://jqlang.org/manual/)
 - [Text processing with grep, sed, awk and jq](../guides/text-tools.md)
 
-[Web article](https://omkhalane.github.io/CLI-commands/reference/jq/)
+[Web article](https://omkhalane.is-a.dev/CLI-commands/reference/jq/)
