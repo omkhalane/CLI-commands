@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {validateBundle,validateGraph,layoutGraph,validateAssessment,gradeAssessment} from './schemas.mjs';
-import {renderMarkdown,addLibrary} from './library-engine.mjs';
+import {renderMarkdown,addLibrary,resolveDocLink} from './library-engine.mjs';
 import {parseFrontmatter,importOpenAPI} from './import-content.mjs';
 const doc={path:['api','hello'],title:'Fixture',markdown:'# Heading\n\n<script>alert(1)</script>\n\n## Heading\n\n[unsafe](javascript:alert(1))',source:'https://example.com/docs',license:'MIT'};
 const bundle={schemaVersion:1,libraries:[{id:'fixture',title:'Fixture',versions:[{id:'1.0',locales:[{id:'en',documents:[doc]}]}]}]};
@@ -14,3 +14,8 @@ const quiz={schemaVersion:1,title:'Fixture',questions:[{id:'q1',type:'single',pr
 assert.equal(validateAssessment(quiz).questions.length,6);assert.equal(gradeAssessment(quiz,{q1:0,q2:[2,0],q3:false,q4:' Hello ',q5:[['B','2'],['A','1']],q6:'42'}).score,6);assert.equal(gradeAssessment(quiz,{}).score,0);
 const files={'docs/sitemap.xml':'<urlset></urlset>','docs/llms.txt':'# Test','docs/api/v1/index.json':'{}'};addLibrary(files,'https://example.com/docs/',bundle);const page=files['docs/library/fixture/1.0/en/api/hello/index.html'];assert.ok(page.includes('Version / language'));assert.ok(page.includes('MIT'));assert.ok(!page.includes('<script>alert(1)</script>'));assert.ok(files['docs/raw/library/fixture/1.0/en/api/hello.md']);assert.equal(JSON.parse(files['docs/api/v1/libraries.json']).documents[0].id,'library:fixture:1.0:en:api/hello');assert.throws(()=>validateGraph({...graph,nodes:[{id:'constructor',title:'Forbidden'}],edges:[]}));
 console.log('Platform schema, safe Markdown, import, graph DAG, auto-layout and six assessment question types passed.');
+
+const rich=renderMarkdown('~~~js\nconst x = 1;\n~~~\n\n~~~math\nx^2\n~~~\n\nText[^1].\n\n[^1]: Note.');
+assert.ok(rich.html.includes('hljs-keyword'));assert.ok(rich.html.includes('<math'));assert.ok(rich.html.includes('footnotes'));
+const entry={library:'fixture',version:'1',locale:'en',source:'https://github.com/a/b/blob/123/docs/start.md'},other={...entry,source:'https://github.com/a/b/blob/123/docs/next.md',path:'library/fixture/1/en/next/'};
+assert.equal(resolveDocLink('next.md#heading',false,entry,[other],'https://example.com/'),'https://example.com/library/fixture/1/en/next/#heading');assert.equal(resolveDocLink('img.png',true,entry,[],'https://example.com/'),'https://raw.githubusercontent.com/a/b/123/docs/img.png');

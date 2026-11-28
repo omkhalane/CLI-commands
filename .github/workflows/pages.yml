@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --package-lock=false playwright@1.51.1 @axe-core/playwright@4.10.2 @mdn/browser-compat-data@8.1.10 markdown-it@14.1.0 yaml@2.8.1 jszip@3.10.1
+      - run: npm install --no-save --package-lock=false playwright@1.51.1 @axe-core/playwright@4.10.2 @mdn/browser-compat-data@8.1.10 markdown-it@14.1.0 yaml@2.8.1 jszip@3.10.1 highlight.js@11.11.1 katex@0.16.22 markdown-it-footnote@4.0.0
       - run: node scripts/build.mjs
       - run: node scripts/build.mjs --check
       - run: node scripts/check.mjs

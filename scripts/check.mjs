@@ -1,3 +1,4 @@
+import './source-adapter-test.mjs';
 import './hybrid-test.mjs';
 import './zip-test.mjs';
 import './foundation-test.mjs';
